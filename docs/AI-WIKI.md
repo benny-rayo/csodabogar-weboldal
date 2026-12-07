@@ -168,13 +168,13 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 
 ## 7. Következő lépések
 
-2. **Margaréta megerősíti az 5. munkamenet alapértelmezett döntéseit** (Merész Macska 10 év, Klára, csapat, „Simon” 2021, portré, „tartósan nyomott hangulat”, iskolaelőkészítő gyakorisága, Merész Macska alkalmai stb.). A lista: `docs/valtoztatasok-2026-10.md` „Nem érthető” és „Végrehajtás állapota”, plusz a cetlik (`docs/hianyzo-adatok.md`).
-3. Fotók: szülői engedélyek (`docs/fotok.md` E)); hiányzó képek (Margaréta munka közben, tópart, lovarda, Barátságtábor hero stb.); a kérdéses szerzői jogú képek tisztázása.
-4. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
-5. Supabase-projekt (Frankfurt) + migráció; Vercel-környezeti változók (README 2-4. lépés), Resend-kulcs és domain-ellenőrzés. Ettől működik az űrlap.
-6. Jogi oldalak: hiányzó cégadatok, szakértői átnézés, DPA-k. Ha gyerekfotók kerülnek ki, a tájékoztatóba is kell róla pont.
-7. Domain (`tataifejlesztes.hu`) bekötése, régi URL-ek átirányítása, Search Console + sitemap.
-8. Apróság: a `.steps--stairs` és `.stairs-cat` CSS már sehol nincs használva (a Merész Macska oldalról kikerült), törölhető.
+1. **Margaréta megerősíti az 5. munkamenet alapértelmezett döntéseit** (Merész Macska 10 év, Klára, csapat, „Simon” 2021, portré, „tartósan nyomott hangulat”, iskolaelőkészítő gyakorisága, Merész Macska alkalmai stb.). A lista: `docs/valtoztatasok-2026-10.md` „Nem érthető” és „Végrehajtás állapota”, plusz a cetlik (`docs/hianyzo-adatok.md`).
+2. Fotók: szülői engedélyek (`docs/fotok.md` E)); hiányzó képek (Margaréta munka közben, tópart, lovarda, Barátságtábor hero stb.); a kérdéses szerzői jogú képek tisztázása.
+3. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
+4. Supabase-projekt (Frankfurt) + migráció; Vercel-környezeti változók (README 2-4. lépés), Resend-kulcs és domain-ellenőrzés. Ettől működik az űrlap.
+5. Jogi oldalak: hiányzó cégadatok, szakértői átnézés, DPA-k. Ha gyerekfotók kerülnek ki, a tájékoztatóba is kell róla pont.
+6. Domain (`tataifejlesztes.hu`) bekötése, régi URL-ek átirányítása, Search Console + sitemap.
+7. Apróság: a `.steps--stairs` és `.stairs-cat` CSS már sehol nincs használva (a Merész Macska oldalról kikerült), törölhető.
 
 ---
 
