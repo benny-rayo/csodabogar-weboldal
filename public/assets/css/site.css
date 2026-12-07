@@ -1553,3 +1553,6 @@ body.todos-hidden .symbol--unknown{display:none}
 .notfound__inner p{margin-inline:auto}
 .notfound__bug{width:clamp(130px,22vw,180px);margin:0 auto 1rem}
 .notfound__actions{justify-content:center}
+
+/* ===== Főoldal: végzettséglista részletei (A agent, 2026-12) ===== */
+.creds small{flex-basis:100%;font-size:var(--fs-small);font-weight:400;color:var(--tinta-2);line-height:1.35;padding-left:calc(36px + .6rem)}
