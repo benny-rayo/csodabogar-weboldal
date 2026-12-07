@@ -11,13 +11,13 @@ Kedves Margaréta! Ez a lista az oldal összes sárga cetlijét tartalmazza, old
 
 Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beépítjük. Ami nem releváns, azt nyugodtan húzza át.
 
-**Összesen: 64 hiányzó adat és 51 ellenőrizendő pont.**
+**Összesen: 64 hiányzó adat és 53 ellenőrizendő pont.**
 
 ## Tartalom
 
 - [Minden oldalon (lábléc)](#minden-oldalon-lábléc) (2)
-- [Főoldal](#főoldal) (12)
-- [Rólunk](#rólunk) (16)
+- [Főoldal](#főoldal) (13)
+- [Rólunk](#rólunk) (17)
 - [Programok (áttekintő)](#programok-áttekintő) (2)
 - [Egyéni fejlesztés](#egyéni-fejlesztés) (9)
 - [Iskolaelőkészítő](#iskolaelőkészítő) (5)
@@ -55,6 +55,8 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
   <br><sub>Az oldalon: „Margó”</sub>
 - [ ] *Adat kell:* Pl. MOZAIK, szimbólumterápia, Merész Macska, állatasszisztált terápia, egyéb
   <br><sub>Az oldalon: „További képzések”</sub>
+- [ ] *Ellenőrizendő:* Ez a fotó Margarétát ábrázolja, és kikerülhet a weboldalra?
+  <br><sub>Az oldalon: „Margaréta”</sub>
 
 **Megismerkedünk.**
 
@@ -104,6 +106,8 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
   <br><sub>Az oldalon: „További képzések”</sub>
 - [ ] *Adat kell:* Korábbi munkahelyek, ha szeretné közölni (pl. szakszolgálat, iskola)
   <br><sub>Az oldalon: „Korábbi munkahelyek”</sub>
+- [ ] *Ellenőrizendő:* Ez a fotó Margarétát ábrázolja, és kikerülhet a weboldalra?
+  <br><sub>Az oldalon: „Margaréta”</sub>
 
 **Így lett a Csodabogár**
 

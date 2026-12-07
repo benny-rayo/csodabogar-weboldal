@@ -20,7 +20,8 @@ A projekt „emlékezete”. Minden munkamenet ezzel kezd (a `CLAUDE.md` után),
 | Margaréta változtatási kérései (2026. okt., e-mail + PDF) | `docs/valtoztatasok-2026-10.md` |
 | Hiányzó / ellenőrizendő tartalom (automatikus, a cetlikből) | `docs/hianyzo-adatok.md` |
 | Rövid kérdéslista Margarétának | `docs/kerdesek-margaretanak.md` |
-| Fotók: melyik kép hol van, honnan jött | `docs/fotok.md` |
+| Fotók: melyik kép hol van, honnan jött, mi vár engedélyre | `docs/fotok.md` |
+| Margaréta eredeti fotói (nincs a repóban, gitignore) | `_foto-eredeti/` (újra letölthető a Gmailből, az üzenet-id-k a `docs/fotok.md` B) részében) |
 | Élesítés lépései (GitHub, Supabase, Resend, Vercel, domain) | `README.md` |
 | Egy oldal szövege | `src/build/pages/<slug>.html` (a `public/` generált, ne szerkeszd) |
 | Közös fejléc / lábléc / CTA-sáv | `src/build/partials/` |
@@ -112,6 +113,17 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 | 2026-12-07 (4.) | Vercel-projekt a GitHub-repóhoz kötve (Antal csapat), demó a `csodabogar-weboldal.vercel.app` címen | A felhasználó kérte a demó kirakását; a Git-kapcsolat miatt minden push automatikusan frissíti. |
 | 2026-12-07 (4.) | Javaslat: Vercel-védelem csak az előnézeti linkekre, az éles vercel.app link legyen nyilvános (még NINCS átállítva) | A demót Margarétának Vercel-fiók nélkül kell megnyitnia. Az átállítást az AI-ügynök jogosultsági rendszere biztonsági beállításként letiltotta, ezért a felhasználó dönt róla. |
 | 2026-12-07 (4.) | `X-Robots-Tag: noindex, nofollow` minden `*.vercel.app` címre (`vercel.json`) | A félkész, cetlis demó ne kerüljön be a Google-be; a saját domainre nem vonatkozik. |
+| 2026-12-07 (5.) | Merész Macska: **10 éves kortól** (korábban 12) | Margaréta későbbi e-mailjei (E6, E8) háromszor is 10-et írnak. `CLAUDE.md` tény frissítve, minden oldalon átírva (meta, JSON-LD is). |
+| 2026-12-07 (5.) | Margaréta töredékes/ellentmondó kéréseinél alapértelmezett értelmezés + sárga cetli, nem visszakérdezés | Haladni kellett; a döntések visszafordíthatók, a cetlik miatt Margaréta látja őket. Lista: `docs/valtoztatasok-2026-10.md` „Nem érthető” + „Végrehajtás állapota”. |
+| 2026-12-07 (5.) | Ha két e-mail ellentmond, a későbbi érvényes (pl. E9 felülírja E7-et a Rólunk oldalon) | Margaréta menet közben pontosított. |
+| 2026-12-07 (5.) | Egyéni fejlesztés: bekerült Margaréta eszközös mondata | Az ügyfél kifejezett kérése felülírja a „ne legyen aprólékos eszközfelsorolás” stílusszabályt (egy mondat, nem lista). |
+| 2026-12-07 (5.) | Klára kikerült a csapatból; az idővonalon, a partnercsíkban és az idézetnél cetlivel marad | Margaréta csak a csapatból kérte törölni; a többi előfordulásról ő döntsön. |
+| 2026-12-07 (5.) | A „Kedves Szülők...” blokk nem került be külön blokként, csak egy mondata a Kapcsolat bevezetőjébe | Nincs egyértelmű helye: a CTA-sáv minden oldalon közös. |
+| 2026-12-07 (5.) | A csak e-mailben lévő, félbeszakadt MOZAIK-bekezdés kimaradt | Nem derül ki, mi lett volna a folytatása; ne találjunk ki tartalmat. |
+| 2026-12-07 (5.) | **Felismerhető gyerekarc nem kerül ki szülői engedély nélkül**; ahol lehet, arcmentes kivágás | Gyerekek személyes adata, Margaréta is kérte (MOZAIK). Engedélyre váró képek: `docs/fotok.md` E). |
+| 2026-12-07 (5.) | A valódinak látszó AI/stock gyerekképek (`gyerekek-kezek-csillag`, `gyerekek-zafirral`) törölve, helyükre Margaréta fotói | Valódi műhely, valódi Zafír hitelesebb; AI-gyerek egy fejlesztő műhely oldalán félrevezető. Az AI-illusztrációk (`ceruzas-fiu`, `mozaik-kor-*`) maradnak. |
+| 2026-12-07 (5.) | Fotók: csak webp a repóban (`public/assets/img/foto/<slug>-700/-1400.webp`, EXIF nélkül, felnagyítás nélkül), az eredetik gitignore-olt `_foto-eredeti/` mappában | Kis méret, nincs GPS-adat a nyilvános képekben, az eredetik a Gmailben megvannak. |
+| 2026-12-07 (5.) | Végzettséglista jelölése egységes: `<span class="creds__text">cím <small>részlet</small></span>` (Főoldal + Rólunk) | Két agent eltérő CSS-t írt ugyanarra; egy jelölés, egy szabály. |
 
 ---
 
@@ -130,29 +142,38 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - **A Vercel az üres `installCommand`-ot is lefuttatja** (`npm install`, „up to date”): ártalmatlan, mert nincs függőség.
 - **Szövegírás:** hosszú gondolatjel (– —) tilos, a szülőket magázzuk. Új szöveg után: `grep -rn "–\|—" src/build docs`.
 - **Hangfelvételből jövő kérések:** a felhasználó gyakran diktál, a leirat torz lehet. Írd le, hogyan értelmezed a kérést, és ha nem egyértelmű, kérdezz vissza.
+- **Párhuzamos oldal-agentek és a közös CSS:** az agentek nem írnak a `site.css`-be, hanem a scratchpadba (`css-<csoport>.css`), a fő munkamenet fűzi hozzá. Így nincs ütközés, de ha két agent ugyanazt a komponenst érinti, a fő munkamenetnek össze kell hangolnia (lásd `.creds__text`).
+- **Teljes build agent közben:** ha egy agent `python3 src/build/build.py`-t futtat (pl. partial változott), az összes `public/*.html` újraíródik, a még dolgozó agentek félkész oldalaival együtt. Részcommitnál ezért csak a kész agent saját fájljait add hozzá (pathspec), ne `git add -A`-t.
+- **Fotós agent:** kontaktlapokkal (PIL, sok kép egy JPG-n) nézzen, ne egyenként, így a kontextus kicsi marad. A Gmail-csatolmányok között vannak „(1)” végű duplikátumok, és ugyanaz a kép több levélben is jöhet.
+- **Gmail-csatolmány letöltés:** `mcp__Gmail__download_gmail_attachment` (ToolSearch-csel töltendő be); az üzenet-id-k a `docs/fotok.md`-ben.
+- **Az ügyfél töredékes kérései:** először egy subagent kigyűjti tételenként (Hol / Mit kér / Teendő / Bizonytalan) egy `docs/` fájlba, a végrehajtók csak a saját soraikat olvassák (`sed -n`). Ez sok kontextust spórolt.
 
 ---
 
-## 6. Jelenlegi állapot (2026-12-07)
+## 6. Jelenlegi állapot (2026-12-07, 5. munkamenet vége)
 
 - 15 oldal kész: főoldal, programok + 7 programoldal, rólunk, galéria, kapcsolat, adatkezelési tájékoztató, impresszum, 404.
+- **Margaréta 2026. októberi kérései beépítve** (`docs/valtoztatasok-2026-10.md`, a végén tételenkénti állapot). A bizonytalan pontokon cetli van.
+- **Valódi fotók az oldalakon:** 26 kép, 47 helyen, 11 oldalon (`docs/fotok.md`). 15 kép szülői engedélyre vár (felismerhető gyerekarc), 3 szerzői jog miatt kérdéses. Ahol nincs jó kép, maradt a fotóhely. Margaréta portréja kint van, „Ellenőrizendő: portré” cetlivel.
 - Tesztek zöldek (30/30 nézet, 6/6 API-teszt).
 - Kód: `github.com/benny-rayo/csodabogar-weboldal`, ág: `claude/determined-volta-vmsoax` (még nincs `main`).
-- **Demó kint van a Vercelen:** https://csodabogar-weboldal.vercel.app (Vercel csapat: „Antal” / `antal1`, projekt: `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). A GitHub-repóhoz van kötve: minden push új verziót tesz ki. A Vercel a `claude/determined-volta-vmsoax` ágat vette production ágnak (mert ez a repó alapértelmezett ága).
-- **A demó még nem nyilvános:** a projekten be van kapcsolva a Vercel Authentication (`all_except_custom_domains`), így a link Vercel-bejelentkezést kér. Az átállítást (csak előnézetekre) a felhasználónak kell elvégeznie vagy engedélyeznie (lásd Tanulságok). A vercel.app címekre `noindex` fejléc megy (ellenőrizve). A sárga cetlik látszanak rajta (vercel.app = előnézet).
-- **Az űrlap a demón nem küld:** nincs Supabase-projekt, és nincsenek Vercel-környezeti változók, ezért a küldés hibaüzenetet ad (a telefon és az e-mail link működik).
-- Tartalom: 85 hiányzó adat és 57 ellenőrizendő pont (`docs/hianyzo-adatok.md`). A képek ideiglenes AI-képek és fotóhelyek.
+- **Demó a Vercelen:** https://csodabogar-weboldal.vercel.app (Vercel csapat: „Antal” / `antal1`, projekt: `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). A GitHub-repóhoz van kötve: minden push új verziót tesz ki (production ág: `claude/determined-volta-vmsoax`).
+- **A demó még nem nyilvános:** Vercel Authentication (`all_except_custom_domains`) be van kapcsolva, a link bejelentkezést kér; az átállítás a felhasználóé (lásd Tanulságok). A vercel.app címekre `noindex` fejléc megy. A sárga cetlik látszanak rajta.
+- **Az űrlap a demón nem küld:** nincs Supabase-projekt és nincsenek Vercel-környezeti változók.
+- Tartalom: 64 hiányzó adat és 53 ellenőrizendő pont (`docs/hianyzo-adatok.md`).
 
 ---
 
 ## 7. Következő lépések
 
 1. A Vercel-védelem átállítása, hogy a demó-link bejelentkezés nélkül megnyíljon (Settings → Deployment Protection → Vercel Authentication: „Only Preview Deployments”).
-2. Margaréta átnézi a demót és a `docs/hianyzo-adatok.md` listát; a válaszai alapján a cetlik kiváltása, valódi fotók.
-3. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
-4. Supabase-projekt (Frankfurt) + migráció; a Vercel-projektbe a környezeti változók (README 2-4. lépés), Resend-kulcs és domain-ellenőrzés. Ettől működik az űrlap.
-5. Jogi oldalak: hiányzó cégadatok, szakértői átnézés, DPA-k.
-6. Domain (`tataifejlesztes.hu`) bekötése a Vercel-projekthez, régi URL-ek átirányítása, Search Console + sitemap.
+2. **Margaréta megerősíti az 5. munkamenet alapértelmezett döntéseit** (Merész Macska 10 év, Klára, csapat, „Simon” 2021, portré, „tartósan nyomott hangulat”, iskolaelőkészítő gyakorisága, Merész Macska alkalmai stb.). A lista: `docs/valtoztatasok-2026-10.md` „Nem érthető” és „Végrehajtás állapota”, plusz a cetlik (`docs/hianyzo-adatok.md`).
+3. Fotók: szülői engedélyek (`docs/fotok.md` E)); hiányzó képek (Margaréta munka közben, tópart, lovarda, Barátságtábor hero stb.); a kérdéses szerzői jogú képek tisztázása.
+4. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
+5. Supabase-projekt (Frankfurt) + migráció; Vercel-környezeti változók (README 2-4. lépés), Resend-kulcs és domain-ellenőrzés. Ettől működik az űrlap.
+6. Jogi oldalak: hiányzó cégadatok, szakértői átnézés, DPA-k. Ha gyerekfotók kerülnek ki, a tájékoztatóba is kell róla pont.
+7. Domain (`tataifejlesztes.hu`) bekötése, régi URL-ek átirányítása, Search Console + sitemap.
+8. Apróság: a `.steps--stairs` és `.stairs-cat` CSS már sehol nincs használva (a Merész Macska oldalról kikerült), törölhető.
 
 ---
 
@@ -180,6 +201,13 @@ Legújabb alul. Minden munkamenet egy bejegyzés: mit kértek, mit csináltunk, 
 - Új: Vercel-projekt (`csodabogar-weboldal`, Antal csapat) a GitHub-repóhoz kötve, két sikeres deploy; `noindex` a vercel.app címekre (ellenőrizve, a 404 és a tiszta URL-ek is működnek).
 - A Vercel-védelem átállítását a jogosultsági rendszer letiltotta, ezért a demó-link még bejelentkezést kér.
 - Nyitott: a védelem átállítása (felhasználó); az űrlap nem működik a demón (nincs Supabase és nincsenek környezeti változók); `main` ág; a felhasználó e-mailjei még nem érkeztek meg.
+
+### 2026-12-07 · 5. munkamenet (Margaréta októberi kérései, valódi fotók)
+- Kérés: subagentekkel, kontextust spórolva dolgozzunk (CLAUDE.md + wiki 1. rész); a wiki pontokba szedve mutassa, hol mit keress; építsük be Margaréta kéréseit (PDF + „weboldal 1” Gmail-szál, okt. 2-4.), jól megfogalmazva; a fotókat cseréljük, ahol jól néznek ki, és mondjuk meg, ahol nem.
+- Kigyűjtés: egy subagent a PDF-ből és a 10 e-mailből megírta a `docs/valtoztatasok-2026-10.md`-t (tételenként, 14 „Nem érthető” ponttal).
+- Végrehajtás: 5 párhuzamos oldalcsoport-agent (A főoldal + partialok, B rólunk, C programok + egyéni + iskola, D MOZAIK + Merész Macska, E kutyás + tábor + szülő + galéria + kapcsolat) és 1 fotós agent (letöltés, értékelés, webp, `docs/fotok.md`, majd elhelyezés). A fő munkamenet: CSS összefésülés, teljes build, tesztek, commitok.
+- Eredmény: minden szöveges kérés beépítve vagy cetlivel jelölve; 26 valódi fotó 47 helyen; az AI-gyerekképek törölve; Merész Macska 10 éves kortól mindenhol.
+- Nyitott: Margaréta megerősítései (7. rész 2. pont), engedélyek a gyerekarcos képekhez, Vercel-védelem, Supabase, `main` ág.
 
 ---
 

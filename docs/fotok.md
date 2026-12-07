@@ -178,112 +178,114 @@ Készült: 2026-12-07, fotós subagent, 1. fázis (csak előkészítés és java
 
 ## C) Elhelyezési javaslat
 
+**Állapot (2. fázis, 2026-12-07):** a jelölések: **[ELHELYEZVE]** = bekerült a forrásba (`src/build/pages`), **[MARAD]** = helyőrző vagy régi kép maradt, **[ELTÉRÉS]** = másképp került be, mint a javaslat. A végleges alt szövegek és feliratok a forrásban vannak, néhol rövidebbek az itteni javaslatnál. Új CSS nem kellett: a meglévő `.polaroid img` (object-fit: cover) és `.ratio-*` osztályok elegendők. A Galéria hero-lapjai `aria-hidden` konténerben vannak, ezért ott `alt=""` maradt, srcset nélkül, ahogy a régi kép is volt.
+
 Formátum: oldal → hely (sor a forrásban) → most → új fájl → alt szöveg. A `data-caption` és a látható felirat több helyen igazítandó az új képhez (jelölve: **felirat**).
 
 ### Főoldal
-- 99 hero → `gyerekek-kezek-csillag` (AI) → `zafir-tabor-polok` → „Zafír a gyerekek között a műhely szőnyegén”. Ha megjön az engedély, jobb lenne az `a8f00ddf` (tábori túra).
-- 263 portré → fotóhely → `margareta-portre` (**megerősítés után**) → „Píri Margaréta, a Csodabogár Fejlesztő Műhely vezetője”.
-- 270 tetőtéri szoba → fotóhely → `tetoteri-szoba-ugroiskola` → „A tetőtéri foglalkoztató ugróiskola-szőnyeggel és puha ülőpárnákkal”.
-- 267, 273, 276 (Margaréta munka közben, Zafírral, táborban) → marad fotóhely, nincs ilyen kép (lásd D).
-- 320 Zafír polaroid → `gyerekek-zafirral` (AI) → `zafir-simogatas-kezek` → „Gyerekkezek simogatják Zafír bundáját”.
-- 324 `zafir.webp` → marad (ha valódi Zafír). Alternatíva nincs, mert ez kivágott, átlátszó hátterű kép.
-- 399 mozaik nagy → `gyerekek-zafirral` (AI) → `kutyas-karikak-zafir` → „Karikákon átbújós játék, a háttérben Zafír figyel”. **felirat**
-- 402 mozaik széles → `mozaik-kor-gyerekek` (AI) → marad illusztrációnak, vagy `mozaik-kollazs-felulrol` → „Közös kollázs készül a MOZAIK csoportban”. **felirat**
-- 407 „MOZAIK csoport közösen festett erdője” → fotóhely → `mozaik-uvegfestes-kezek` → „Üveglapra festett közös erdő, két gyerekkéz ecsettel” (Margaréta kérése, E6).
-- 406 „gumikkal és tüskés labdával” → fotóhely → `iskolaelokeszito-hajgumi-ujjak` → „Színes gumik az ujjakon, ügyességi feladat”. **felirat**
-- 405, 408-410 (gyöngyfűzés, tábor, betűfüzér, önarcképek) → marad fotóhely.
+- **[ELHELYEZVE]** 99 hero → `gyerekek-kezek-csillag` (AI) → `zafir-tabor-polok` → „Zafír a gyerekek között a műhely szőnyegén”. Ha megjön az engedély, jobb lenne az `a8f00ddf` (tábori túra).
+- **[ELHELYEZVE]** 263 portré → fotóhely → `margareta-portre` (**megerősítés után**) → „Píri Margaréta, a Csodabogár Fejlesztő Műhely vezetője”.
+- **[ELHELYEZVE]** 270 tetőtéri szoba → fotóhely → `tetoteri-szoba-ugroiskola` → „A tetőtéri foglalkoztató ugróiskola-szőnyeggel és puha ülőpárnákkal”.
+- **[MARAD]** 267, 273, 276 (Margaréta munka közben, Zafírral, táborban) → marad fotóhely, nincs ilyen kép (lásd D).
+- **[ELHELYEZVE]** 320 Zafír polaroid → `gyerekek-zafirral` (AI) → `zafir-simogatas-kezek` → „Gyerekkezek simogatják Zafír bundáját”.
+- **[MARAD]** 324 `zafir.webp` → marad (ha valódi Zafír). Alternatíva nincs, mert ez kivágott, átlátszó hátterű kép.
+- **[ELHELYEZVE]** 399 mozaik nagy → `gyerekek-zafirral` (AI) → `kutyas-karikak-zafir` → „Karikákon átbújós játék, a háttérben Zafír figyel”. **felirat**
+- **[MARAD]** 402 mozaik széles → `mozaik-kor-gyerekek` (AI) → marad illusztrációnak, vagy `mozaik-kollazs-felulrol` → „Közös kollázs készül a MOZAIK csoportban”. **felirat** Az AI illusztráció maradt.
+- **[ELHELYEZVE]** 407 „MOZAIK csoport közösen festett erdője” → fotóhely → `mozaik-uvegfestes-kezek` → „Üveglapra festett közös erdő, két gyerekkéz ecsettel” (Margaréta kérése, E6).
+- **[ELHELYEZVE]** 406 „gumikkal és tüskés labdával” → fotóhely → `iskolaelokeszito-hajgumi-ujjak` → „Színes gumik az ujjakon, ügyességi feladat”. **felirat**
+- **[MARAD]** 405, 408-410 (gyöngyfűzés, tábor, betűfüzér, önarcképek) → marad fotóhely.
 
 ### Programok
-- 45 hero mini → fotóhely → `ceruzak-bogre` → „Színes ceruzák bögrében a foglalkoztató asztalán”.
-- 75 Egyéni fejlesztés → fotóhely → `egyeni-formak-feladatlap` → „Gyerekkezek formákat válogatnak egy feladatlapon”.
-- 96 Iskolaelőkészítő → `ceruzas-fiu` (AI) → `iskolaelokeszito-golyos-szamolo` → „Golyós számoló és számkártya az iskolaelőkészítőn”.
-- 116 MOZAIK → `mozaik-kor-gyerekek` (AI) → `mozaik-uvegfestes-kezek` → „A MOZAIK csoport üveglapra festett közös erdője”.
-- 138 Merész Macska → marad fotóhely vagy illusztráció (ezeken nem fotóznak; a 4f0600f8 szerzői jog miatt nem jó).
-- 159 Kutyás → `gyerekek-zafirral` (AI) → `zafir-tabor-polok` → „Zafír a gyerekek között a műhely szőnyegén”.
-- 180 Barátságtábor → fotóhely → átmenetileg `tabor-polok-kanalak` → „Kanalas ügyességi játék katicás pólóban a táborban”. Engedéllyel `a8f00ddf`.
-- 201 Szülőkonzultáció → fotóhely → `pihenosarok-fotel-parnak` → „Kényelmes fotel és párnák a beszélgetős sarokban”.
+- **[ELHELYEZVE]** 45 hero mini → fotóhely → `ceruzak-bogre` → „Színes ceruzák bögrében a foglalkoztató asztalán”.
+- **[ELHELYEZVE]** 75 Egyéni fejlesztés → fotóhely → `egyeni-formak-feladatlap` → „Gyerekkezek formákat válogatnak egy feladatlapon”.
+- **[ELHELYEZVE]** 96 Iskolaelőkészítő → `ceruzas-fiu` (AI) → `iskolaelokeszito-golyos-szamolo` → „Golyós számoló és számkártya az iskolaelőkészítőn”.
+- **[ELHELYEZVE]** 116 MOZAIK → `mozaik-kor-gyerekek` (AI) → `mozaik-uvegfestes-kezek` → „A MOZAIK csoport üveglapra festett közös erdője”.
+- **[MARAD]** 138 Merész Macska → marad fotóhely vagy illusztráció (ezeken nem fotóznak; a 4f0600f8 szerzői jog miatt nem jó).
+- **[ELHELYEZVE]** 159 Kutyás → `gyerekek-zafirral` (AI) → `zafir-tabor-polok` → „Zafír a gyerekek között a műhely szőnyegén”.
+- **[ELHELYEZVE]** 180 Barátságtábor → fotóhely → átmenetileg `tabor-polok-kanalak` → „Kanalas ügyességi játék katicás pólóban a táborban”. Engedéllyel `a8f00ddf`.
+- **[ELHELYEZVE]** 201 Szülőkonzultáció → fotóhely → `pihenosarok-fotel-parnak` → „Kényelmes fotel és párnák a beszélgetős sarokban”.
 
 ### Egyéni fejlesztés (E1: 481080935)
-- 140 hero → fotóhely → `egyeni-formak-feladatlap` → „Gyerekkezek formákat válogatnak egy feladatlapon”.
-- 209 „eszköztárunk” → fotóhely → `ceruzak-bogre` → „Színes ceruzák bögrében a foglalkoztató asztalán”.
-- 287 „kéz ügyessége” → `matricazas-felulrol` → „Matricás feladat csíptetős táblán, felülről fotózva”.
-- 288 „mozgásos, ritmusos” → `ugroiskola-szonyeg-targyak` → „Ugróiskola-szőnyeg labdával és apró tárgyakkal”.
-- 289 „betűk és hangok” → marad fotóhely.
-- 290 „formák és irányok” → `egyeni-ut-kirako-kez` → „Útkirakó feladat: egy gyerekkéz illeszti a darabokat”.
+- **[ELHELYEZVE]** 140 hero → fotóhely → `egyeni-formak-feladatlap` → „Gyerekkezek formákat válogatnak egy feladatlapon”.
+- **[ELHELYEZVE]** 209 „eszköztárunk” → fotóhely → `ceruzak-bogre` → „Színes ceruzák bögrében a foglalkoztató asztalán”.
+- **[ELHELYEZVE]** 287 „kéz ügyessége” → `matricazas-felulrol` → „Matricás feladat csíptetős táblán, felülről fotózva”.
+- **[ELHELYEZVE]** 288 „mozgásos, ritmusos” → `ugroiskola-szonyeg-targyak` → „Ugróiskola-szőnyeg labdával és apró tárgyakkal”.
+- **[MARAD]** 289 „betűk és hangok” → marad fotóhely.
+- **[ELHELYEZVE]** 290 „formák és irányok” → `egyeni-ut-kirako-kez` → „Útkirakó feladat: egy gyerekkéz illeszti a darabokat”.
 
 ### Iskolaelőkészítő (E2 és E3)
-- 136 hero → `ceruzas-fiu` (AI illusztráció) → maradhat, vagy `iskolaelokeszito-golyos-szamolo`.
-- 195 „Mit csinálunk” → fotóhely → `iskolaelokeszito-golyos-szamolo` (a 482120005 arcmentes kivágása) → „Golyós számoló és számkártya az iskolaelőkészítőn”. Alternatíva: `iskolaelokeszito-tarsasjatek-kezek`.
-- 270 „ceruzafogás” → `matricazas-felulrol` → „Matricás feladat csíptetős táblán, felülről fotózva”. **felirat**
-- 271 „gombfűzés” → `iskolaelokeszito-hajgumi-ujjak` → „Színes gumik az ujjakon, a kéz ügyességét fejlesztő feladat”. **felirat**
-- 272 „formák és betűk” → `iskolaelokeszito-tarsasjatek-kezek` → „Képes társasjáték, gyerekkezek bábukkal”. **felirat**
-- 273 „ritmusjáték” → `ugroiskola-szonyeg-targyak` → „Ugróiskola-szőnyeg labdával és apró tárgyakkal”. **felirat**
+- **[MARAD]** 136 hero → `ceruzas-fiu` (AI illusztráció) → maradhat, vagy `iskolaelokeszito-golyos-szamolo`.
+- **[ELHELYEZVE]** 195 „Mit csinálunk” → fotóhely → `iskolaelokeszito-golyos-szamolo` (a 482120005 arcmentes kivágása) → „Golyós számoló és számkártya az iskolaelőkészítőn”. Alternatíva: `iskolaelokeszito-tarsasjatek-kezek`.
+- **[ELHELYEZVE]** 270 „ceruzafogás” → `matricazas-felulrol` → „Matricás feladat csíptetős táblán, felülről fotózva”. **felirat**
+- **[ELHELYEZVE]** 271 „gombfűzés” → `iskolaelokeszito-hajgumi-ujjak` → „Színes gumik az ujjakon, a kéz ügyességét fejlesztő feladat”. **felirat**
+- **[ELHELYEZVE]** 272 „formák és betűk” → `iskolaelokeszito-tarsasjatek-kezek` → „Képes társasjáték, gyerekkezek bábukkal”. **felirat**
+- **[ELHELYEZVE]** 273 „ritmusjáték” → `ugroiskola-szonyeg-targyak` → „Ugróiskola-szőnyeg labdával és apró tárgyakkal”. **felirat**
 - A 8b0d2ecd (E3 ötödik képe) engedély nélkül kimarad.
 
 ### Kutyás foglalkozások (E5)
-- 141 hero → `gyerekek-zafirral` (AI) → `zafir-tabor-polok` → „Zafír a gyerekek között a szőnyegen”.
-- 148 `zafir.webp` (kivágott) → marad.
-- 199 kutyakártya → `zafir.webp` → `zafir-portre` vagy marad → „Zafír, a terápiás golden retriever”.
-- 287 → `zafir.webp` → `zafir-erzelemkartyak` (E5) → „Zafír pihen, körülötte érzelemkártyák”. **felirat**
-- 288 „bábozás” → `kutyas-papirkollazs-kutya` → „Közösen készített papírkollázs kutya”. **felirat**
-- 289 „születésnap” → `kutyas-karikak-zafir` → „Karikákon átbújós játék, a háttérben Zafír figyel”. **felirat**
-- 290 „gyerek simogatja Zafírt” → `zafir-simogatas-kezek` (E5) → „Gyerekkezek simogatják Zafír bundáját”.
+- **[ELHELYEZVE]** 141 hero → `gyerekek-zafirral` (AI) → `zafir-tabor-polok` → „Zafír a gyerekek között a szőnyegen”.
+- **[MARAD]** 148 `zafir.webp` (kivágott) → marad.
+- **[MARAD]** 199 kutyakártya → `zafir.webp` → `zafir-portre` vagy marad → „Zafír, a terápiás golden retriever”.
+- **[ELHELYEZVE]** 287 → `zafir.webp` → `zafir-erzelemkartyak` (E5) → „Zafír pihen, körülötte érzelemkártyák”. **felirat**
+- **[ELHELYEZVE]** 288 „bábozás” → `kutyas-papirkollazs-kutya` → „Közösen készített papírkollázs kutya”. **felirat**
+- **[ELHELYEZVE]** 289 „születésnap” → `kutyas-karikak-zafir` → „Karikákon átbújós játék, a háttérben Zafír figyel”. **felirat**
+- **[ELHELYEZVE]** 290 „gyerek simogatja Zafírt” → `zafir-simogatas-kezek` (E5) → „Gyerekkezek simogatják Zafír bundáját”.
 - A 652493063 és a 7bd35b02 (E5) kimarad: engedély kell, illetve életlen.
 
 ### MOZAIK (E6, arc nem látszhat)
-- 95 hero → `mozaik-kor-illusztracio` (AI illusztráció) → marad.
-- 167 „Egy valódi alkalomból” → fotóhely → `mozaik-uvegfestes-kezek` → „Üveglapra festett közös erdő, két gyerekkéz ecsettel”.
-- 260 → `mozaik-kollazs-felulrol` → „Közös kollázs készül, felülről fotózva”. **felirat**
-- 261 „zenélés” → `mozaik-festes-hatulrol` → „Fröcskölős festés, a gyerek hátulról látszik”. **felirat**
-- 262 „búcsúzó kör” → `tetoteri-szoba-ugroiskola` → „A szoba, ahol a csoport találkozik”. **felirat**
-- 263 „festékes kezek” → `mozaik-agyagozas-kezek` → „Agyagozó kezek közelről”. **felirat**
+- **[MARAD]** 95 hero → `mozaik-kor-illusztracio` (AI illusztráció) → marad.
+- **[ELHELYEZVE]** 167 „Egy valódi alkalomból” → fotóhely → `mozaik-uvegfestes-kezek` → „Üveglapra festett közös erdő, két gyerekkéz ecsettel”.
+- **[ELHELYEZVE]** 260 → `mozaik-kollazs-felulrol` → „Közös kollázs készül, felülről fotózva”. **felirat**
+- **[ELHELYEZVE]** 261 „zenélés” → `mozaik-festes-hatulrol` → „Fröcskölős festés, a gyerek hátulról látszik”. **felirat**
+- **[ELHELYEZVE]** 262 „búcsúzó kör” → `tetoteri-szoba-ugroiskola` → „A szoba, ahol a csoport találkozik”. **felirat**
+- **[ELHELYEZVE]** 263 „festékes kezek” → `mozaik-agyagozas-kezek` → „Agyagozó kezek közelről”. **felirat**
 - MOZAIK 2 (név látszik) és MOZAIK4 (arc) kimarad.
 
 ### Merész Macska
-- 132 → marad fotóhely. A 4f0600f8 szerzői jog miatt nem tehető ki. Margaréta azt is írta (E8), hogy a „Képekben” rész törlendő, mert ott nem fotóznak. Ez szövegmunka, a fő munkamenet dolga.
+- **[MARAD]** 132 → marad fotóhely. A 4f0600f8 szerzői jog miatt nem tehető ki. Margaréta azt is írta (E8), hogy a „Képekben” rész törlendő, mert ott nem fotóznak. Ez szövegmunka, a fő munkamenet dolga.
 
 ### Barátságtábor
-- 102 hero → marad fotóhely. Engedéllyel `a8f00ddf` (tábori túra).
-- 164 „mezítlábas lábak” → marad fotóhely.
-- 248 „csapatjáték” → `tabor-polok-kanalak` → „Kanalas ügyességi játék katicás pólóban”.
-- 249 → `zafir-tabor-polok` (**ellenőrizendő**, hogy táborban készült-e) → „Zafír a katicás pólós gyerekek között”. **felirat**
-- 250 → `baratsag-fuzet-2026` → „A 2026-os Barátság füzet borítója”. **felirat** (álló, 9:16 kép, a négyzetes kivágásnál a felső rész maradjon).
-- 251 → marad fotóhely.
+- **[MARAD]** 102 hero → marad fotóhely. Engedéllyel `a8f00ddf` (tábori túra).
+- **[MARAD]** 164 „mezítlábas lábak” → marad fotóhely.
+- **[ELHELYEZVE]** 248 „csapatjáték” → `tabor-polok-kanalak` → „Kanalas ügyességi játék katicás pólóban”.
+- **[ELTÉRÉS]** 249 → `zafir-tabor-polok` (**ellenőrizendő**, hogy táborban készült-e) → „Zafír a katicás pólós gyerekek között”. **felirat** Elhelyezéskor: ide a `baratsag-fuzet-2026` került („Barátság füzet”), mert nem biztos, hogy a 19a3ead3 táborban készült.
+- **[ELTÉRÉS]** 250 → `baratsag-fuzet-2026` → „A 2026-os Barátság füzet borítója”. **felirat** (álló, 9:16 kép, a négyzetes kivágásnál a felső rész maradjon). Elhelyezéskor: a füzet a 249-es helyre került, a 250 (lovarda) maradt fotóhely.
+- **[MARAD]** 251 → marad fotóhely.
 
 ### Szülőkonzultáció
-- 129 → fotóhely → `ceruzak-bogre` → „Színes ceruzák bögrében az asztalon”.
-- 244 „beszélgetős sarok” → `pihenosarok-fotel-parnak` → „Kényelmes fotel és párnák a beszélgetős sarokban”.
-- 245, 246 → marad fotóhely.
+- **[ELTÉRÉS]** 129 → fotóhely → `ceruzak-bogre` → „Színes ceruzák bögrében az asztalon”. Elhelyezéskor: a hero a `pihenosarok-fotel-parnak` lett, mert a felirat („üljünk le egy teára”) a fotelhez illik.
+- **[ELTÉRÉS]** 244 „beszélgetős sarok” → `pihenosarok-fotel-parnak` → „Kényelmes fotel és párnák a beszélgetős sarokban”. Elhelyezéskor: itt a `ceruzak-bogre` lett („A műhely asztala”).
+- **[MARAD]** 245, 246 → marad fotóhely.
 
 ### Kapcsolat
-- 222 ajtó → fotóhely → `bejarati-ajto-tabla` → „A Csodabogár Fejlesztő Műhely ajtaja a táblával”. **Ellenőrizendő**, hogy ez az utcai bejárat vagy a belső ajtó.
+- **[ELHELYEZVE]** 222 ajtó → fotóhely → `bejarati-ajto-tabla` → „A Csodabogár Fejlesztő Műhely ajtaja a táblával”. **Ellenőrizendő**, hogy ez az utcai bejárat vagy a belső ajtó.
 
 ### Rólunk
-- 75 hero fő → marad fotóhely, vagy átmenetileg `tetoteri-szoba-ugroiskola`.
-- 79 hero kis (bejárat) → `bejarati-ajto-tabla` → „A műhely ajtaja Tatán”.
-- 122 nagy portré → `margareta-portre` (**megerősítés után**) → „Píri Margaréta mosolyogva”.
-- 126, 129, 133, 136, 140 → marad fotóhely. A 136-hoz engedéllyel az `1946a1b4`.
-- 143 „anyák napi festés” → marad fotóhely (a 473386509 szerzői jog és felbontás miatt nem jó).
-- 296 `zafir.webp` → marad, vagy `zafir-portre`.
-- 364 „tetőtéri szoba egészben” → `tetoteri-szoba-ugroiskola` → „A tetőtéri foglalkoztató fagerendákkal, ugróiskola-szőnyeggel”.
-- 369 „polc” → marad fotóhely.
-- 372 „párnás sarok” → `pihenosarok-fotel-parnak` → „Fotel és puha párnák a földön ülős sarokban”.
-- 375 „bejárat” → `bejarati-ajto-tabla` (ha a 79 nem ezt kapja).
+- **[MARAD]** 75 hero fő → marad fotóhely, vagy átmenetileg `tetoteri-szoba-ugroiskola`.
+- **[ELHELYEZVE]** 79 hero kis (bejárat) → `bejarati-ajto-tabla` → „A műhely ajtaja Tatán”.
+- **[ELHELYEZVE]** 122 nagy portré → `margareta-portre` (**megerősítés után**) → „Píri Margaréta mosolyogva”.
+- **[MARAD]** 126, 129, 133, 136, 140 → marad fotóhely. A 136-hoz engedéllyel az `1946a1b4`.
+- **[MARAD]** 143 „anyák napi festés” → marad fotóhely (a 473386509 szerzői jog és felbontás miatt nem jó).
+- **[MARAD]** 296 `zafir.webp` → marad, vagy `zafir-portre`.
+- **[ELHELYEZVE]** 364 „tetőtéri szoba egészben” → `tetoteri-szoba-ugroiskola` → „A tetőtéri foglalkoztató fagerendákkal, ugróiskola-szőnyeggel”.
+- **[MARAD]** 369 „polc” → marad fotóhely.
+- **[ELHELYEZVE]** 372 „párnás sarok” → `pihenosarok-fotel-parnak` → „Fotel és puha párnák a földön ülős sarokban”.
+- **[MARAD]** 375 „bejárat” → `bejarati-ajto-tabla` (ha a 79 nem ezt kapja). Nem került be, mert a 79 már ezt kapta.
 
 ### Galéria (a fotóhelyek felirat szerint)
-- 41 hero „Barátságtábor” → `tabor-polok-kanalak` → „Kanalas játék a táborban”.
-- 44 hero „Közös alkotás” → `mozaik-uvegfestes-kezek` → „Üveglapra festett közös erdő”.
-- 47 hero első → `gyerekek-zafirral` (AI) → `zafir-simogatas-kezek` → „Gyerekkezek simogatják Zafírt”.
-- 78 „Szerda délután Zafírral” → `gyerekek-zafirral` (AI) → `kutyas-karikak-zafir` → „Karikás játék Zafírral”.
-- 82 „A műhely, ahová a gyerekek érkeznek” → `tetoteri-szoba-ugroiskola` → „A tetőtéri foglalkoztató”.
-- 88 „A MOZAIK csoport közös erdője” → `mozaik-uvegfestes-kezek` (E6 kérés) → „Üveglapra festett közös erdő”.
-- 91 „Zafír, a csoport kedvence” → `zafir.webp` → `zafir-portre` → „Zafír a szőnyegen fekszik”.
-- 108 „Együtt bátrabbak vagyunk” → `gyerekek-kezek-csillag` (AI) → `mozaik-kollazs-felulrol` → „Közös kollázs, felülről”.
-- 118 „Agytorna gumikkal és tüskés labdával” → `iskolaelokeszito-hajgumi-ujjak` → „Színes gumik az ujjakon”. **felirat**
-- 130 „Közös alkotás” → `mozaik-festes-hatulrol` → „Fröcskölős festés”.
-- 132 „Iskolaelőkészítő” → `ceruzas-fiu` (AI) → `iskolaelokeszito-golyos-szamolo` → „Golyós számoló az iskolaelőkészítőn”.
-- Új elemként felvehető: `matricazas-felulrol`, `ugroiskola-szonyeg-targyak`, `kutyas-papirkollazs-kutya`, `zafir-erzelemkartyak`, `mozaik-agyagozas-kezek`, `ceruzak-bogre`, `pihenosarok-fotel-parnak`, `egyeni-formak-feladatlap`, `baratsag-fuzet-2026`, `muhely-szoba-tukor`.
-- Marad fotóhely: tópart (85), gyöngyfűzés (94), anyák napja (97), dobozos polc (103), mesedélelőtt (106), bábozás (112), önarcképek (115), lovarda (121), betűfüzér (124), Zafír születésnapja (127), mezítláb (136), befűzős alma (139), hangszerek (142), tanévzáró (145), csoportkép (148).
+- **[ELHELYEZVE]** 41 hero „Barátságtábor” → `tabor-polok-kanalak` → „Kanalas játék a táborban”.
+- **[ELHELYEZVE]** 44 hero „Közös alkotás” → `mozaik-uvegfestes-kezek` → „Üveglapra festett közös erdő”.
+- **[ELHELYEZVE]** 47 hero első → `gyerekek-zafirral` (AI) → `zafir-simogatas-kezek` → „Gyerekkezek simogatják Zafírt”.
+- **[ELHELYEZVE]** 78 „Szerda délután Zafírral” → `gyerekek-zafirral` (AI) → `kutyas-karikak-zafir` → „Karikás játék Zafírral”.
+- **[ELHELYEZVE]** 82 „A műhely, ahová a gyerekek érkeznek” → `tetoteri-szoba-ugroiskola` → „A tetőtéri foglalkoztató”.
+- **[ELHELYEZVE]** 88 „A MOZAIK csoport közös erdője” → `mozaik-uvegfestes-kezek` (E6 kérés) → „Üveglapra festett közös erdő”.
+- **[ELHELYEZVE]** 91 „Zafír, a csoport kedvence” → `zafir.webp` → `zafir-portre` → „Zafír a szőnyegen fekszik”.
+- **[ELHELYEZVE]** 108 „Együtt bátrabbak vagyunk” → `gyerekek-kezek-csillag` (AI) → `mozaik-kollazs-felulrol` → „Közös kollázs, felülről”.
+- **[ELHELYEZVE]** 118 „Agytorna gumikkal és tüskés labdával” → `iskolaelokeszito-hajgumi-ujjak` → „Színes gumik az ujjakon”. **felirat**
+- **[ELHELYEZVE]** 130 „Közös alkotás” → `mozaik-festes-hatulrol` → „Fröcskölős festés”.
+- **[ELHELYEZVE]** 132 „Iskolaelőkészítő” → `ceruzas-fiu` (AI) → `iskolaelokeszito-golyos-szamolo` → „Golyós számoló az iskolaelőkészítőn”.
+- **[MARAD]** Új elemként felvehető: `matricazas-felulrol`, `ugroiskola-szonyeg-targyak`, `kutyas-papirkollazs-kutya`, `zafir-erzelemkartyak`, `mozaik-agyagozas-kezek`, `ceruzak-bogre`, `pihenosarok-fotel-parnak`, `egyeni-formak-feladatlap`, `baratsag-fuzet-2026`, `muhely-szoba-tukor`.
+- **[MARAD]** Marad fotóhely: tópart (85), gyöngyfűzés (94), anyák napja (97), dobozos polc (103), mesedélelőtt (106), bábozás (112), önarcképek (115), lovarda (121), betűfüzér (124), Zafír születésnapja (127), mezítláb (136), befűzős alma (139), hangszerek (142), tanévzáró (145), csoportkép (148).
 - Megjegyzés: a `-1400` fájl több képnél keskenyebb 1400 px-nél (lásd B), ezért az srcset-ben a valódi szélességet kell megadni (pl. `mozaik-uvegfestes-kezek-1400.webp 768w`). A 768 és 707 px széles forrásoknál a két méret közel azonos, ott elég lehet a `-700`.
 
 ---
@@ -344,3 +346,21 @@ Webp nem készült belőlük. Ha megjön a szülői engedély, a `_foto-eredeti/
 - `7bd35b02-….jpg` (E0, E5): gyerekarc, ráadásul életlen.
 
 Továbbá személyes adat miatt nem használható: `MOZAIK 2.jpg` (név a kaparós lapon) és `c49b03f5-….jpg` (nevek a füzetoldalon).
+
+---
+
+## F) Régi képek, amelyekre már semmi nem hivatkozik
+
+A 2. fázis után (forrás, partials, CSS, JS átnézve). **2026-12-07: a fő munkamenet törölte őket** a `public/`-ból (git-előzményben megvannak), mert valódinak látszó AI-gyerekeket mutattak.
+
+- `public/assets/img/gyerekek-kezek-csillag.webp` és `gyerekek-kezek-csillag-700.webp` (AI vagy stock, valódinak látszó gyerekek). Volt: Főoldal hero és a preload link, Galéria „Együtt bátrabbak vagyunk”.
+- `public/assets/img/gyerekek-zafirral.webp` és `gyerekek-zafirral-700.webp` (AI vagy stock). Volt: Főoldal Zafír-polaroid és mozaik, Programok, Kutyás hero, Galéria hero és rács.
+
+Még használatban (maradnak):
+- `ceruzas-fiu` (AI illusztráció): Iskolaelőkészítő hero.
+- `mozaik-kor-gyerekek` (AI illusztráció): Főoldal mozaik.
+- `mozaik-kor-illusztracio` (AI illusztráció): Programok hero, MOZAIK hero, Galéria.
+- `zafir.webp` (kivágott Zafír): Főoldal, Kutyás hero-matrica és kutyakártya, Rólunk.
+- `og-image.png`: közösségi előnézet. Ellenőrizve: logó és szöveg, fotó nincs rajta, maradhat.
+
+Nem került be, de előkészítve: a Rólunk csapatkártyájába (`team-card__photo`) Margaréta portréja. Ehhez CSS kellene (`.team-card__photo` kép-változat); amíg Margaréta nem erősíti meg a portrét, nem tesszük be.
