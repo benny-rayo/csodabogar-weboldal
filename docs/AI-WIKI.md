@@ -73,7 +73,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 | 2026-11-05 (3.) | `docs/hianyzo-adatok.md` automatikusan a cetlikből, minden buildnél | Egy helyen látszik minden hiányzó adat, mindig naprakészen, a pontos oldalszöveggel együtt. Kézi lista elavulna. |
 | 2026-11-05 (3.) | AI-wiki (`docs/AI-WIKI.md`), kötelező olvasni/frissíteni | Új chat ne induljon nulláról: legyen meg a logika, a döntések és a tanulságok. |
 | 2026-12-07 (4.) | Vercel-projekt a GitHub-repóhoz kötve (Antal csapat), demó a `csodabogar-weboldal.vercel.app` címen | A felhasználó kérte a demó kirakását; a Git-kapcsolat miatt minden push automatikusan frissíti. |
-| 2026-12-07 (4.) | Vercel-védelem (Vercel Authentication) csak az előnézeti linkekre, az éles vercel.app link nyilvános | A demót Margarétának meg kell tudnia nyitni Vercel-fiók nélkül. |
+| 2026-12-07 (4.) | Javaslat: Vercel-védelem csak az előnézeti linkekre, az éles vercel.app link legyen nyilvános (még NINCS átállítva) | A demót Margarétának Vercel-fiók nélkül kell megnyitnia. Az átállítást az AI-ügynök jogosultsági rendszere biztonsági beállításként letiltotta, ezért a felhasználó dönt róla. |
 | 2026-12-07 (4.) | `X-Robots-Tag: noindex, nofollow` minden `*.vercel.app` címre (`vercel.json`) | A félkész, cetlis demó ne kerüljön be a Google-be; a saját domainre nem vonatkozik. |
 
 ---
@@ -88,7 +88,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - **Évszám a láblécben:** buildkor kerül bele (`{{year}}`). Januárban egy build + commit kell, különben a CI jelzi, hogy a `public/` elavult.
 - **A GitHub-repó üres volt, nincs `main` ág:** az első push a fejlesztési ágat tette alapértelmezetté. A Vercel élesítéshez `main` kell (vagy a Vercelben a production branch átállítása).
 - **Push figyelmeztetés:** `fatal: expected 'acknowledgments'... proceeding anyway` a proxy miatt jön, a push ettől sikeres. `git ls-remote origin`-nal ellenőrizhető.
-- **A Vercel új projektjei alapból védettek** (Vercel Authentication, `all_except_custom_domains`): a `*.vercel.app` link bejelentkezést kér. Demóhoz a projekt `ssoProtection` beállítását `preview`-ra kell tenni (vagy saját domain kell).
+- **A Vercel új projektjei alapból védettek** (Vercel Authentication, `all_except_custom_domains`): a `*.vercel.app` link bejelentkezést kér. Demóhoz a projekt `ssoProtection` beállítását `preview`-ra kell tenni (vagy saját domain kell). Ezt az AI-ügynök nem állíthatja át magától (a jogosultsági rendszer letiltja): a felhasználó teszi meg a Vercel felületén, vagy kifejezetten engedélyezi.
 - **A felhőkonténerből a `*.vercel.app` nem érhető el curl-lel** (proxy). Ellenőrzéshez a Vercel MCP `web_fetch_vercel_url` eszköze használható.
 - **A Vercel az üres `installCommand`-ot is lefuttatja** (`npm install`, „up to date”): ártalmatlan, mert nincs függőség.
 - **Szövegírás:** hosszú gondolatjel (– —) tilos, a szülőket magázzuk. Új szöveg után: `grep -rn "–\|—" src/build docs`.
@@ -102,7 +102,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - Tesztek zöldek (30/30 nézet, 6/6 API-teszt).
 - Kód: `github.com/benny-rayo/csodabogar-weboldal`, ág: `claude/determined-volta-vmsoax` (még nincs `main`).
 - **Demó kint van a Vercelen:** https://csodabogar-weboldal.vercel.app (Vercel csapat: „Antal” / `antal1`, projekt: `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). A GitHub-repóhoz van kötve: minden push új verziót tesz ki. A Vercel a `claude/determined-volta-vmsoax` ágat vette production ágnak (mert ez a repó alapértelmezett ága).
-- A demó nyilvános (a Vercel-védelem csak az előnézeti linkekre vonatkozik), de `noindex`: a Google nem veszi fel. A sárga cetlik látszanak rajta (vercel.app = előnézet).
+- **A demó még nem nyilvános:** a projekten be van kapcsolva a Vercel Authentication (`all_except_custom_domains`), így a link Vercel-bejelentkezést kér. Az átállítást (csak előnézetekre) a felhasználónak kell elvégeznie vagy engedélyeznie (lásd Tanulságok). A vercel.app címekre `noindex` fejléc megy (ellenőrizve). A sárga cetlik látszanak rajta (vercel.app = előnézet).
 - **Az űrlap a demón nem küld:** nincs Supabase-projekt, és nincsenek Vercel-környezeti változók, ezért a küldés hibaüzenetet ad (a telefon és az e-mail link működik).
 - Tartalom: 85 hiányzó adat és 57 ellenőrizendő pont (`docs/hianyzo-adatok.md`). A képek ideiglenes AI-képek és fotóhelyek.
 
@@ -110,11 +110,12 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 
 ## 7. Következő lépések
 
-1. Margaréta átnézi a demót és a `docs/hianyzo-adatok.md` listát; a válaszai alapján a cetlik kiváltása, valódi fotók.
-2. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
-3. Supabase-projekt (Frankfurt) + migráció; a Vercel-projektbe a környezeti változók (README 2-4. lépés), Resend-kulcs és domain-ellenőrzés. Ettől működik az űrlap.
-4. Jogi oldalak: hiányzó cégadatok, szakértői átnézés, DPA-k.
-5. Domain (`tataifejlesztes.hu`) bekötése a Vercel-projekthez, régi URL-ek átirányítása, Search Console + sitemap.
+1. A Vercel-védelem átállítása, hogy a demó-link bejelentkezés nélkül megnyíljon (Settings → Deployment Protection → Vercel Authentication: „Only Preview Deployments”).
+2. Margaréta átnézi a demót és a `docs/hianyzo-adatok.md` listát; a válaszai alapján a cetlik kiváltása, valódi fotók.
+3. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
+4. Supabase-projekt (Frankfurt) + migráció; a Vercel-projektbe a környezeti változók (README 2-4. lépés), Resend-kulcs és domain-ellenőrzés. Ettől működik az űrlap.
+5. Jogi oldalak: hiányzó cégadatok, szakértői átnézés, DPA-k.
+6. Domain (`tataifejlesztes.hu`) bekötése a Vercel-projekthez, régi URL-ek átirányítása, Search Console + sitemap.
 
 ---
 
@@ -139,8 +140,9 @@ Legújabb alul. Minden munkamenet egy bejegyzés: mit kértek, mit csináltunk, 
 ### 2026-12-07 · 4. munkamenet (állapotfelmérés, demó a Vercelen)
 - Kérés: hol tart a projekt, és tegyük ki a demót a Vercelre (a felhasználó e-maileket is küldeni fog a projektről).
 - Állapot: a repó a 3. munkamenet végén hagyott állapotban volt, Vercel-projekt még nem létezett.
-- Új: Vercel-projekt (`csodabogar-weboldal`, Antal csapat) a GitHub-repóhoz kötve; az éles vercel.app link nyilvános, az előnézetek védettek; `noindex` a vercel.app címekre.
-- Nyitott: az űrlap nem működik a demón (nincs Supabase és nincsenek környezeti változók); `main` ág; a felhasználó e-mailjei még nem érkeztek meg.
+- Új: Vercel-projekt (`csodabogar-weboldal`, Antal csapat) a GitHub-repóhoz kötve, két sikeres deploy; `noindex` a vercel.app címekre (ellenőrizve, a 404 és a tiszta URL-ek is működnek).
+- A Vercel-védelem átállítását a jogosultsági rendszer letiltotta, ezért a demó-link még bejelentkezést kér.
+- Nyitott: a védelem átállítása (felhasználó); az űrlap nem működik a demón (nincs Supabase és nincsenek környezeti változók); `main` ág; a felhasználó e-mailjei még nem érkeztek meg.
 
 ---
 
