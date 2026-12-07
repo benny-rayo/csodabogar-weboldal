@@ -38,7 +38,7 @@
 - A márkanév **„Csodabogár Fejlesztő Műhely”**, KÜLÖN írva. Mondatban köznévként „fejlesztő műhely”.
 - Tények: **5-16 éves** gyerekek. **Egyéni fejlesztés 5 éves kortól.** „**10 éve Tatán**”, „**közel 1000 gyerek**” (NEM 1000+). „**10 nyári tábor**” az Öreg-tó partján.
 - Kutyás foglalkozás Zafírral (golden retriever): óvodás csoport szerdánként 16:15-től, kisiskolás csoport szerdánként 17:30-tól, 10 alkalom, zárt csoportok.
-- MOZAIK szorongásoldó műhely: 6-10 év, csütörtökönként 17:00-tól, 10 alkalom, 90 perc. Merész Macska: 12 éves kortól.
+- MOZAIK szorongásoldó műhely: 6-10 év, csütörtökönként 17:00-tól, 10 alkalom, 90 perc. Merész Macska: 10 éves kortól (Margaréta 2026. októberi e-mailjei szerint; korábban 12 volt).
 - A szülőket **magázzuk**. Tegezés csak ott lehet, ahol Zafír vagy a kabalafigura a gyerekhez szól.
 - **Hosszú gondolatjelet (– és —) soha ne használj**, helyette sima kötőjel vagy átfogalmazás.
 - Ne írj olyat, hogy „nem rontott el semmit”. Melegen írj, vád-keret nélkül (pl. „Nincsenek egyedül.”).
