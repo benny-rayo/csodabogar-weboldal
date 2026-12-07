@@ -1554,5 +1554,11 @@ body.todos-hidden .symbol--unknown{display:none}
 .notfound__bug{width:clamp(130px,22vw,180px);margin:0 auto 1rem}
 .notfound__actions{justify-content:center}
 
-/* ===== Főoldal: végzettséglista részletei (A agent, 2026-12) ===== */
-.creds small{flex-basis:100%;font-size:var(--fs-small);font-weight:400;color:var(--tinta-2);line-height:1.35;padding-left:calc(36px + .6rem)}
+/* ===== Rólunk (B subagent, 2026-12): végzettség-lista alsorral, csapat-rács 5 kártyával ===== */
+/* Végzettség (Főoldal + Rólunk): a cím és az alsor (<small>) egy span-ben van, így hosszú címnél sem törik a szöveg a pipa-ikon alá. */
+.creds__text{flex:1 1 0;min-width:0;line-height:1.35}
+.creds__text small{display:block;margin-top:.2rem;font-size:var(--fs-small);font-weight:400;color:var(--tinta-2);line-height:1.35}
+/* Csapat: 5 kártya (Zafír 2 helyet foglal). 2 oszlopnál a dense kitölti a Margaréta melletti lyukat,
+   széles nézetben 3 oszlop: Margaréta + Zafír, alatta 3 kártya, így nincs félig üres sor. */
+.team-grid{grid-auto-flow:row dense}
+@media (min-width:1100px){.team-grid{grid-template-columns:repeat(3,1fr)}}
