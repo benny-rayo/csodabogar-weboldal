@@ -123,6 +123,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 | 2026-12-07 (5.) | **Felismerhető gyerekarc nem kerül ki szülői engedély nélkül**; ahol lehet, arcmentes kivágás | Gyerekek személyes adata, Margaréta is kérte (MOZAIK). Engedélyre váró képek: `docs/fotok.md` E). |
 | 2026-12-07 (5.) | A valódinak látszó AI/stock gyerekképek (`gyerekek-kezek-csillag`, `gyerekek-zafirral`) törölve, helyükre Margaréta fotói | Valódi műhely, valódi Zafír hitelesebb; AI-gyerek egy fejlesztő műhely oldalán félrevezető. Az AI-illusztrációk (`ceruzas-fiu`, `mozaik-kor-*`) maradnak. |
 | 2026-12-07 (5.) | Fotók: csak webp a repóban (`public/assets/img/foto/<slug>-700/-1400.webp`, EXIF nélkül, felnagyítás nélkül), az eredetik gitignore-olt `_foto-eredeti/` mappában | Kis méret, nincs GPS-adat a nyilvános képekben, az eredetik a Gmailben megvannak. |
+| 2026-12-07 (5.) | Főoldal teteje: rövid bemutatkozó szöveg; Margó hosszú felsorolása a „Programjaink” bevezetőjébe került | A felhasználó kérte: a nagy cím alatt a szülő pár másodpercig olvas. Margónak megerősítésre elküldve (kérdésdokumentum). |
 | 2026-12-07 (5.) | Végzettséglista jelölése egységes: `<span class="creds__text">cím <small>részlet</small></span>` (Főoldal + Rólunk) | Két agent eltérő CSS-t írt ugyanarra; egy jelölés, egy szabály. |
 
 ---
