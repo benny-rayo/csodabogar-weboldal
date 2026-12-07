@@ -5,7 +5,7 @@
   - Gmail-szál: tárgy „weboldal 1” (válaszok: „Re: weboldal 1”), feladó tataifejlesztes@gmail.com, címzett Benedek. **10 üzenet**, 2026. október 2. 20:02 és október 4. 20:26 (UTC) között. Szál-id: `1a0fe36c4f6fa900`.
 - **Összevetés:** a PDF szövege szinte szó szerint az e-mailek szövege. Ami csak az e-mailben van, azt a tételnél **[csak e-mail]** jelöli. Ilyen: két levélvégi mondat (nem tartalom), egy félbe szakadt bekezdés a MOZAIK-levél végén (lásd MOZAIK 11. és „Nem érthető” 3.), és az összes fotó (a PDF-ben csak „Fotó csatolva” áll).
 - **Google Drive link a szálban nincs.** A fotók Gmail-csatolmányként jöttek, lásd a „Fotók” szakaszt.
-- **Készült:** 2026-12-07. Egyik oldalfájl sem módosult, ez csak a teendőlista.
+- **Készült:** 2026-12-07. **Végrehajtva:** 2026-12-07 (5. munkamenet), a tételenkénti állapot a fájl végén, a „Végrehajtás állapota” részben.
 
 Az üzenetek sorrendje (a tételeknél erre hivatkozom):
 
@@ -340,3 +340,153 @@ Margaréta válaszai, amelyek a `docs/hianyzo-adatok.md` cetlijeit kiváltják (
 12. **Kutyás „Hogyan telik egy alkalom?” 1. pont:** „a meglévő + a mindannyiunkat védő 3 csoportszabály átismétlése”. A „meglévő” a mostani első lépés (Zafír köszöntése), amihez a szabályok jönnek? Vagy a „meglévő” szabályokra utal?
 13. **Képek:** (a) az E0 27 képe melyik oldalra való (nincs hozzájuk szöveg)? (b) A `710280881_…` portré Margarétát ábrázolja-e, és mehet-e a Rólunk/Főoldal portréhelyére? (c) Az E8-ban küldött macskás tusrajz és az E9 elefántos festménye honnan származik (szerzői jog), és hová szánta őket? (d) A gyerekfotókhoz van-e szülői engedély, vagy általános szabály, hogy arc sosem látszhat?
 14. **„holisztikus”:** Margaréta saját mondatában szerepel („a holisztikus szemlélet és az eredményesség érdekében”). A CLAUDE.md kerülendőnek tartja. Maradjon az ő szava, vagy az E7-es „a magas szintű szakmai munka érdekében” változat legyen?
+
+---
+
+## Végrehajtás állapota (2026-12-07, 5. munkamenet)
+
+Az oldalcsoportos subagentek tételenkénti naplója (kész / részben / kihagyva + miért). A fotók állapota: `docs/fotok.md`.
+
+### A csoport: Főoldal, Általános, partialok
+
+- Ált. 1 (márkanév külön) → kész: a fájljaimban sehol nincs egybeírt alak (ellenőrizve).
+- Ált. 2 (Merész Macska kor) → kész az index.html-ben: programkártya „10 éves kortól” + „egyéni” (E8). A partialokban nincs kor.
+- Ált. 3 (gyerekarc nem látszhat) → kihagyva: fotócsere a fotós agenté. A főoldali hero fotó (gyerekek-kezek-csillag) arcokat mutat, ezt a fotós agentnek érdemes ellenőriznie.
+- Ált. 4 (profil a hero leadbe) → kész (lásd Főoldal 4). Meta description nem változott (nem kötelező).
+- Ált. 5 („Kedves Szülők! ... kételyeik eloszlatásában”) → kihagyva: nincs egyértelmű helye (a cta-band partial minden oldalon közös alapszöveg). Csak jelentve.
+- Ált. 6 (Simon András mottó) → nincs teendő, megvan az index-ben és a footerben.
+- Ált. 7 (FAQ JSON-LD) → nem érinti az indexet (a GYIK-válaszok nem változtak).
+
+
+- 1, 2, 5, 6, 7, 9, 10 → nincs teendő, már így van (ellenőrizve).
+- 3 (név végzettség nélkül + „Margó”) → kész: a hero leadben „Píri Margaréta&nbsp;- Margó&nbsp;- vezetésével” (nem törő szóközzel, hogy a kötőjel ne maradjon sor végén). Hero-ban nincs végzettség, nincs új cetli.
+- 4 (hero lead az E6 szövegével) → kész, kiegészítve a „Tatán” és a név résszel; a „- diszlexia, diszgráfia prevenció és korrekció” zárójelbe került: „(a diszlexia és a diszgráfia prevenciója és korrekciója)”. Mobilon (390px) ellenőrizve.
+- 8 (reassure kártya) → nincs teendő; a „nem rontott el semmit” szándékosan nem került be.
+- 11 (Merész Macska kártya) → kész: „10 éves kortól”, „egyéni”.
+
+
+- „Ellenőrizendő: ő tartja a legtöbbet?” → kiváltva: „Ő az egyéni foglalkozások és a csoportfoglalkozások szakmai vezetője is.” (E9)
+- „Adat kell: egyetem, év” (Pszichológus) → kiváltva: „Okleveles iskolapszichológus és magyar tanár · Konstantin Filozófus Egyetem, Humán Kar, Nyitra, 1992-1997” (E7)
+- „Adat kell: szakirány” (Gyógypedagógus) → kiváltva: „Gyógypedagógus, tanulásban akadályozottak szakirány · Nyugat-magyarországi Egyetem, Apáczai Csere János Kar, Győr, 2013-2016” (E7)
+- „Adat kell: képzések listája” → marad (nincs válasz).
+- „Lelkesedésből és tervezetten dolgozunk.” idézet (Klára / Art in Coaching) → marad, a cetli title-je kiegészítve: Klára kikerült a csapatból, maradhat-e az idézet.
+- JSON-LD Person: + alternateName „Margó”, + alumniOf a két egyetemmel.
+
+
+- header.html, cta-band.html, head.html → nincs kérés, nem változott.
+- footer.html → apró pontosítás: „szorongásoldó csoportok” → „szorongásoldó foglalkozások” (a Merész Macska egyéni).
+
+
+- „Ki vár a műhelyben?” H2 marad „pszichológus és gyógypedagógus” (Nem érthető 7: iskolapszichológus?). A végzettséglista a főoldalon marad (Nem érthető 8: vonatkozik-e rá a „nem kellenek a végzettségek”).
+- E7 „holisztikus” / „Fő profilja...” mondat: nem a főoldal soraiban volt, nem építettem be (Nem érthető 6).
+- CSS kell: /tmp/claude-0/s/101641873897/scratchpad/css-A.css (`.creds small` a végzettség-részletekhez).
+
+### B csoport: Rólunk
+
+| Tétel | Állapot | Megjegyzés / cetli |
+|---|---|---|
+| Ált. 1 (márkanév külön) | kész | Az új szövegekben „Csodabogár Fejlesztő Műhely”. |
+| Ált. 2 (Merész Macska 10 év) | nem érinti | A Rólunk oldalon nincs korhatár. |
+| Ált. 3 (gyerekarc) | nem érinti | Fotók a fotós agentnél. |
+| Ált. 5 („Kedves Szülők…”) | kihagyva | A Rólunk oldalon nincs egyértelmű helye (CTA-sáv vagy Kapcsolat). Jelentve. |
+| Ált. 6 (Simon András mottó) | kész | Már szerepelt (hero + Bemutatkozás). |
+| Rólunk 1 (bemutatkozás, E9) | kész | Margaréta első személyű szövege (2 bekezdés) került előre. A „két szakmát hozott” bekezdés törölve (ellentmondott a „három terület”-nek), a játék/kis lépések/szülők rész egy semleges bekezdésben maradt. A „3-4 személyes mondat” cetli törölve. Az „alapítója?” cetli maradt (nem jött rá válasz). |
+| Rólunk 2 (2016, megyei szint, E9) | kész | „Törekszem az együttműködésre…” a Bemutatkozásba, „holisztikus” helyett „a magas szintű szakmai munka”. A 2016/megyei szint mondat az „Így lett a Csodabogár” bevezetőjébe. Új cetli: „Adat kell: honnan jött a Csodabogár név?” |
+| Rólunk 3 (végzettségek, E7) | kész | Okleveles iskolapszichológus és magyar tanár (Konstantin Filozófus Egyetem, Humán Kar, Nyitra, 1992-1997); Gyógypedagógus, tanulásban akadályozottak szakirány (NYME Apáczai Kar, Győr, 2013-2016). „További képzések”, „Korábbi munkahelyek” cetli marad. JSON-LD: alumniOf + foundingDate 2016. Jelölés: `<span class="creds__text">… <small>…</small></span>` (CSS: css-B.css). |
+| Rólunk 4 (E7 „EREDMÉNYEK”) | kihagyva | E9 felülírja (alapértelmezett 5. döntés). A „Fő profilja…” mondat nem került be. |
+| Rólunk 5 (idővonal) | kész | Időrendben 7 elem (a két 2016-os egy kártyában, hogy a 7 oszlopos desktop-rács maradjon): 2016 megalakul + Facebook, 2017 első tábor, 2021 állatasszisztált foglalkozások (cetli: „Ellenőrizendő: kivel indultak?”, „de. Simon” kérdés, Zafírhoz nem kötve), 2022-2023 „Légy a saját hősöd!” (új), 2022-2024 anyák napi élményfestés Klárával (cetli: „Ellenőrizendő: Klára itt maradhat?”), 2025 első MOZAIK, 2026 tizedik tábor. A régi évszám-cetlik törölve. |
+| Rólunk 6 (csapat koncepció) | részben | Bevezető átírva a jelenlegi csapatra; cetli: „Ellenőrizendő: csak a jelenlegiek?” (cím maradt). |
+| Rólunk 7 (Margaréta kártya) | kész | Leírás: „Az egyéni foglalkozások, illetve a csoportfoglalkozások szakmai vezetője.” A szerepsor maradt. |
+| Rólunk 8 (Zafír) | kész | Második mondat törölve. |
+| Rólunk 9 (Halász-Szántói Emese) | kész | Szerep: gyógypedagógiai asszisztens; leírás: Zafír és Csillag gazdája. Két cetli törölve. |
+| Rólunk 10 (Villám Emese) | kész | Név, szerep („a Barátságtábor segítője”), leírás („Képzésben lévő pszichológus és művészetterapeuta.”). Cetli törölve. |
+| Rólunk 11 (Kati) | kész | Kártya törölve. |
+| Rólunk 12 (Anita) | kész | Leírás átírva, névcetli törölve. Új cetli: „Ellenőrizendő: megnevezés” (művészetterapeuta vagy meseterapeuta). |
+| Rólunk 13 (Klára) | kész | Kártya törölve. Partnercsík Art in Coaching marad cetlivel („Klára itt maradhat?”); az idézet-cetli title-je kiegészítve („Lelkesedésből…” az Art in Coaching oldaláról). |
+| Rólunk 14 (fotók) | kihagyva | Fotós agent feladata. |
+| Megválaszolt kérdések | kész | Minden Rólunk-cetli, amire válasz jött, cserélve. |
+| CSS | kell | `/tmp/claude-0/s/101641873897/scratchpad/css-B.css`: `.creds__text` (span + small, felülírja az A agent `.creds small` padding-jét), `.team-grid` dense + 3 oszlop 1100px fölött (5 kártya). |
+| Teszt | kész | build rolunk OK, test_site rolunk: 0 hiba; nincs – vagy —. |
+
+### C csoport: Programok, Egyéni fejlesztés, Iskolaelőkészítő
+
+- [x] programok.html Merész Macska: 10 éves kortól, "egyéni" meta, cetli szűkítve (alkalmak száma), data-tags + kisiskolas, fotóhely felirata: nem fotózunk gyerekeket, szöveg: szorongásoldó, egyéni
+- [x] programok.html MOZAIK: nincs teendő
+- [x] egyeni-fejlesztes 1. (felmérés bekezdés): már így van
+- [x] egyeni-fejlesztes 2. eszközös mondat a 2. bekezdés végére (alapért. döntés 2.)
+- [x] egyeni-fejlesztes 3. új diszlexia/diszgráfia bekezdés a 2. és 3. közé
+- [x] egyeni-fejlesztes 4.: már így van
+- [-] egyeni-fejlesztes 5. fotó: fotós agent feladata, kihagyva
+- [x] iskolaelokeszites 1. lead csere (türelem + kitartás értelmezéssel, "Képességfelmérés előzi meg")
+- [x] iskolaelokeszites 2. hero Időtartam: 45 perces, felmérés alapján meghatározott ideig; cetli -> "Adat kell: hetente hányszor?" (hero: 2 cetli)
+- [x] iskolaelokeszites 3. Játékos felmérés: 3 alkalom x 45 perc, cetli törölve
+- [x] iskolaelokeszites 4. Rendszeres: 45 perc/alkalom, felmérés alapján meghatározott ideig, cetli törölve
+- [x] iskolaelokeszites 5. "Konzultáció" lépés, cetli törölve; szakaszcím: "Így halad az iskolaelőkészítő" (nem feltétlen egy év)
+- [-] iskolaelokeszites 6-7. fotók: fotós agent
+- [x] Build 3 oldal OK, test_site.py: 0 hibás nézet; nincs hosszú gondolatjel; CSS nem kellett
+
+### D csoport: MOZAIK, Merész Macska
+
+1. ERDŐ.jpg polaroid: KIHAGYVA (fotós agent dolga), a fotóhely marad.
+2. Tíz kép: KÉSZ. 10 szimbólum sorrendben (ol), 7 új inline SVG ikon, "?" csempék és mindkét cetli törölve, "néhány" kimaradt. Új cetli: "Ellenőrizendő: ez az alkalmak sorrendje?"
+3. 90 perc: KÉSZ. 6 lépés (Bevezető gyakorlatok / Mozgás, zene / Relaxáció / Dramatikus játék / Alkotás / Mese), magyarázó sorok és cetli törölve; "Mi történik" 2. bekezdés felsorolása igazítva.
+4. "Mit visz haza": KÉSZ, teljes sky szakasz törölve; realistic doboz a "Mi történik" szakasz végére került, divider igazítva (wave, fehér).
+5. Reális elvárás: KÉSZ, Margaréta szövege simítva.
+6. Galéria fotók: KIHAGYVA (fotós agent), fotóhelyek maradnak.
+7. GYIK különbség + JSON-LD: KÉSZ (10 év, "10 és 12 év között" mondat törölve, Merész Macska link).
+8. GYIK elég + JSON-LD: KÉSZ (egyszeri ismétlés, első személy).
+9. Kidolgozó: KÉSZ, fine-print helyén; "akkreditált" kivéve; cetli: képzés, akkreditáció.
+10. Ez is érdekelheti MM kártya: KÉSZ (10 éves kortól, egyéni).
+11. Töredékes e-mail bekezdés: KIHAGYVA (alapértelmezett döntés 2).
+
+
+1. 10 éves kortól: KÉSZ (title, description, JSON-LD suggestedMinAge + description, H1, badge 10+, tény). The Coping Cat: lead + "Mit tanulnak" + JSON-LD alternateName.
+2. Forma: egyéni tény: KÉSZ; hero cetli szűkítve (felső korhatár, alkalmak, hossz, nap).
+3. Hero fotóhely felirata: KÉSZ ("Illusztráció, nem fotó..."), kép csere a fotós agenté.
+4. Mit tanulnak: KÉSZ, Margaréta bekezdése a 2. bekezdés helyén; Coping Cat cetli -> csak "képzés".
+5. "Mit visz magával": KÉSZ törölve, realistic a "Mit tanulnak" végére.
+6. "Így halad a program": KÉSZ törölve cetlivel.
+7. Galéria: KÉSZ törölve; dividerek: mit -> wave fehér -> gyik.
+8. GYIK MOZAIK + JSON-LD: KÉSZ ("hangulatilag alul működő" -> "akiknek a hangulata tartósan nyomott").
+9. GYIK szülő: KÉSZ, JSON-LD-be is felvéve.
+10. kinek-after: változatlan.
+
+
+build mindkét oldal OK; test_site: 0 hibás nézet; JSON-LD parse OK; nincs – —, nincs "12 év"/"12+".
+
+### E csoport: Kutyás, Barátságtábor, Szülőkonzultáció, Galéria, Kapcsolat
+
+- 1. hero tény: 50 perc, max 10 gyerek, cetli törölve. KÉSZ
+- 2. Kinek H2: „Gyermekére ismer? Jól jönne egy kis bátorítás!” KÉSZ
+- 3. H2 „Hogyan kapcsolódnak a gyerekek Zafírhoz?” + Margaréta 4 bekezdése (régi testvéres/bábozós mondat törölve). KÉSZ
+- 4. Zafír-kártya: „Gazdája, felvezetője: Halász-Szántói Emese” + „Munkája: Csiga-Biga ... hivatásos terápiás kutyája”; felvezető-cetli törölve; Emese neve a Biztonság-dobozba és a GYIK-ba (+JSON-LD) is. KÉSZ
+- 5. Kedvenc játéka: Csillag, a testvére. KÉSZ
+- 6. Amit szeretnek: puha bundája, kedvessége. KÉSZ
+- 7. realistic doboz szövege cserélve. KÉSZ
+- 8. Alkalom menete 5 lépés cserélve (1. lépés: meglévő köszöntés + 3 csoportszabály), H2-cetli törölve. KÉSZ (értelmezés jelentve)
+- 9. note-row szövege cserélve. KÉSZ
+- 10. képek: NEM az én feladatom (fotós agent).
+
+
+- 1. Általános rész: tartalom már fent volt; a „Biztonság” téma-nap átnevezve „A biztonságunk megőrzése”-re (Margaréta szava). KÉSZ
+- 2. „Margaréta és Emese közösen szervezik” → „A táborban Villám Emese, képzésben lévő pszichológus és művészetterapeuta segít.” Cetli törölve. KÉSZ
+- 3. Füredi-Balogh Anita neve és szerepe beírva (rendszeres meseterápiás foglalkozások); cetli Kontra Viktorra szűkítve. KÉSZ
+
+
+- 1. Témák: már így volt (6 téma egyezik), nincs teendő. ELLENŐRIZVE
+- 2. Merész Macska kártya: 12 → 10 éves kortól (meta + szöveg), meta kiegészítve „egyéni”-vel (E8). KÉSZ
+
+
+- 1. hero note: „A gyerekek arcát nem mutatjuk. A képeken a kezek, az alkotások és Zafír a főszereplők.” Az engedély-cetli helyett szűkebb Ellenőrizendő cetli (minden programra érvényes-e). KÉSZ
+- 2. ERDŐ.jpg a fotóhelyre: NEM az én feladatom (fotós agent).
+- Megjegyzés: a „Viszlát jövő nyáron” fotóhely csoportképet ír (arcok!), és a meglévő gyerekfotók arcait a fotós agentnek kell ellenőriznie.
+
+
+- Nincs közvetlen kérés. Általános 5. („Kedves Szülők! ... TANÁCSTALANNAK ÉRZIK MAGUKAT? ... kételyeik eloszlatásában is segítségükre lesznek”): a hero H1 már „Tanácstalannak érzik magukat?”, a lead kiegészült: „A gyermek fejlesztése mellett a kételyeik eloszlatásában is szívesen segítünk.” KÉSZ
+- Űrlap: nincs új mező. Merész Macska választó: korhatár nincs kiírva, nem kell változtatni.
+
+
+- build mind az 5 oldalra: OK
+- test_site.py (5 oldal, 1440 + 390px): 0 hibás nézet
+- hosszú gondolatjel, „12 éves”, „holisztikus”, „nem rontott el”: nincs találat a fájljaimban
+- CSS: nem kellett (css-E.css nem készült)
