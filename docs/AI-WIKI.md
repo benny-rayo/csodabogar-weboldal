@@ -1,24 +1,61 @@
 # AI-wiki: Csodabogár weboldal
 
-A projekt „emlékezete”. Minden új chat/munkamenet **ezzel kezd** (a `CLAUDE.md` után), és **ezzel zár**: a végén frissíti a munkanaplót, a döntéseket és a tanulságokat.
-A `CLAUDE.md` a szabályokat tartalmazza (hogyan kell dolgozni), ez a fájl a történetet és a miérteket (mit csináltunk, mit döntöttünk, mit tanultunk).
+A projekt „emlékezete”. Minden munkamenet ezzel kezd (a `CLAUDE.md` után), és ezzel zár (frissítés, lásd 9.).
+`CLAUDE.md` = szabályok. Ez a fájl = állapot, miértek, tanulságok, napló.
+
+**Ne olvasd végig.** Először csak a 0., 6. és 7. részt olvasd el, a többit csak akkor, ha a feladathoz kell. Fejezetlista: `grep -n "^## " docs/AI-WIKI.md`, egy fejezet: `sed -n '/^## 5\./,/^## 6\./p' docs/AI-WIKI.md`.
 
 ---
 
-## 1. Gyorsindítás új munkamenethez
+## 0. Térkép: miről hol olvass
 
-1. Olvasd el: `CLAUDE.md` (szabályok) → ezt a fájlt → `README.md` (élesítés, szerkesztés).
-2. Nézd meg a **6. Jelenlegi állapot** és a **7. Következő lépések** részt.
-3. Ha tartalmat kell pótolni: `docs/hianyzo-adatok.md` (automatikus lista az összes sárga cetliről) és `docs/kerdesek-margaretanak.md` (rövid kérdéslista).
-4. Munka közben: szöveg a `src/build/pages/` alatt → `python3 src/build/build.py` → tesztek → commit + push.
-5. Tesztek:
+| Téma | Hol |
+|---|---|
+| Szabályok (szöveg, design, technika) | `CLAUDE.md` |
+| Hol tart most a projekt, mi a következő | ez a fájl, 6. és 7. |
+| Hogyan épül fel (build, űrlap, adatbázis, CI) | ez a fájl, 3. |
+| Miért döntöttünk így | ez a fájl, 4. (táblázat, dátum szerint) |
+| Ismert buktatók | ez a fájl, 5. |
+| Munkamód: subagentek, kontextus spórolása | ez a fájl, 1. |
+| Margaréta változtatási kérései (2026. okt., e-mail + PDF) | `docs/valtoztatasok-2026-10.md` |
+| Hiányzó / ellenőrizendő tartalom (automatikus, a cetlikből) | `docs/hianyzo-adatok.md` |
+| Rövid kérdéslista Margarétának | `docs/kerdesek-margaretanak.md` |
+| Fotók: melyik kép hol van, honnan jött | `docs/fotok.md` |
+| Élesítés lépései (GitHub, Supabase, Resend, Vercel, domain) | `README.md` |
+| Egy oldal szövege | `src/build/pages/<slug>.html` (a `public/` generált, ne szerkeszd) |
+| Közös fejléc / lábléc / CTA-sáv | `src/build/partials/` |
+| Stílus, JS | `public/assets/css/site.css` (új CSS a végére), `public/assets/js/site.js` |
+| Űrlap-függvény, tesztjei | `api/kapcsolat.js`, `tests/kapcsolat.test.js` |
+| Vercel-projekt adatai | ez a fájl, 6. |
+
+---
+
+## 1. Munkamód (kötelező): subagentek, kontextus spórolása
+
+A felhasználó kérése (2026-12-07): **subagentekkel dolgozunk, hogy a fő munkamenet kontextusa ne teljen meg.**
+
+- **A fő munkamenet koordinál**, a nagy olvasnivalót és a sok fájlt érintő munkát subagent végzi (pl. PDF/e-mail kiolvasása, oldalankénti szövegcserék, képfeldolgozás, átfogó ellenőrzés). A subagent egy rövid jelentést ad vissza, a részletek fájlba kerülnek (pl. `docs/`), nem a beszélgetésbe.
+- **Egy subagent = egy jól körülhatárolt rész**, pl. egy oldal (`src/build/pages/<slug>.html`). Párhuzamosan futók ne szerkesszék ugyanazt a fájlt; a közös fájlokat (partials, `site.css`, wiki) egyetlen ügynök vagy a fő munkamenet kezeli.
+- **A subagent nem commitol és nem futtat teljes buildet párhuzamosan** (a build a teljes `public/`-ot írja): legfeljebb a saját oldalát buildeli (`python3 src/build/build.py <slug>`). A teljes build, a tesztek, a wiki és a commit a fő munkamenet dolga a végén.
+- **A brief legyen önálló:** cél, pontos fájlok, a vonatkozó szabályok (`CLAUDE.md` szövegírási része), mit NE csináljon, és milyen rövid jelentést várunk.
+- **Spórolós olvasás:** fájlból csak a szükséges részt (grep, `sed -n`, Read offset/limit), a wikiből csak a kellő fejezetet. Nagy, generált fájlt (`public/*.html`, `docs/hianyzo-adatok.md`) ne olvass végig, keress benne.
+- **A wiki is legyen spórolós:** pontokba szedve, rövid sorokkal, „hol keresd” hivatkozásokkal. Részletes listák külön fájlba (`docs/...`), ide csak a hivatkozás.
+
+---
+
+## 1b. Gyorsindítás új munkamenethez
+
+1. `CLAUDE.md` → ennek a fájlnak a 0., 6., 7. része → a feladathoz szükséges fejezet.
+2. Ha tartalmat kell pótolni: `docs/hianyzo-adatok.md` és `docs/valtoztatasok-2026-10.md`.
+3. Munka közben: szöveg a `src/build/pages/` alatt → `python3 src/build/build.py` → tesztek → commit + push.
+4. Tesztek:
    ```bash
    python3 src/build/build.py
    node --test tests/*.test.js
    python3 src/build/test_site.py          # Playwright kell; meglévő Chromiummal: CHROMIUM_PATH=/út/chrome
    ```
    Elvárás: 0 hibás nézet, minden API-teszt zöld, és a build után a `git diff` csak a szándékolt változást mutatja.
-6. A munka végén: **frissítsd ezt a fájlt** (lásd 9. rész).
+5. A munka végén: **frissítsd ezt a fájlt** (lásd 9. rész).
 
 ---
 
@@ -155,4 +192,4 @@ Minden munkamenet végén, a commit előtt:
 4. **Jelenlegi állapot** és **Következő lépések:** írd át, hogy a valóságot mutassák.
 5. Ha a szabályok változtak (szövegírás, technika), az a `CLAUDE.md`-be megy, ide csak a döntés és az oka.
 
-Tömören írj, a kód részleteit ne másold ide (azok a kódban és a kommentekben vannak). A cél: egy új munkamenet 5 perc alatt értse, hol tartunk és miért.
+Tömören, pontokba szedve írj, a kód részleteit ne másold ide (azok a kódban és a kommentekben vannak). Hosszú listát külön `docs/` fájlba tegyél, és a 0. térképre vedd fel. A cél: egy új munkamenet a 0., 6., 7. részből 2 perc alatt értse, hol tartunk, és tudja, hol keressen tovább.

@@ -7,6 +7,11 @@
 - **Munka végén, a commit előtt** frissítsd: új bejegyzés a munkanaplóba, új döntések (a miérttel), új tanulságok, és írd át a „Jelenlegi állapot” és „Következő lépések” részt. A wiki frissítése a munka része, nem opcionális.
 - Ez a fájl (CLAUDE.md) a szabályokat tartalmazza, a wiki a történetet és a miérteket.
 
+## Kötelező: subagentek és kontextus spórolása
+- A fő munkamenet koordinál; a nagy olvasnivalót (PDF, e-mail, sok fájl) és a több oldalt érintő munkát subagentek végzik, oldalanként vagy jól körülhatárolt részenként. A részletek fájlba kerülnek (`docs/`), a beszélgetésbe csak rövid jelentés.
+- Párhuzamos subagentek ne szerkesszék ugyanazt a fájlt; nem commitolnak, és csak a saját oldalukat buildelik. Teljes build, tesztek, wiki, commit: a fő munkamenet a végén.
+- Spórolós olvasás: a wikiből először csak a 0. (térkép), 6. és 7. részt; fájlokból csak a szükséges részt (grep, sed, offset/limit). A részletes munkamód: `docs/AI-WIKI.md` 1. rész.
+
 ## A projekt
 - Ügyfél: **Píri Margaréta** (becenév: Margó), pszichológus és gyógypedagógus, a tatai **Csodabogár Fejlesztő Műhely** vezetője. Megrendelő: Benedek (RAYO Marketing), Margaréta fia.
 - Közönség: 5-16 éves gyerekek szülei. A design gyerekes és játékos, a szöveg a szülőknek szól.
