@@ -124,6 +124,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 | 2026-12-07 (5.) | A valódinak látszó AI/stock gyerekképek (`gyerekek-kezek-csillag`, `gyerekek-zafirral`) törölve, helyükre Margaréta fotói | Valódi műhely, valódi Zafír hitelesebb; AI-gyerek egy fejlesztő műhely oldalán félrevezető. Az AI-illusztrációk (`ceruzas-fiu`, `mozaik-kor-*`) maradnak. |
 | 2026-12-07 (5.) | Fotók: csak webp a repóban (`public/assets/img/foto/<slug>-700/-1400.webp`, EXIF nélkül, felnagyítás nélkül), az eredetik gitignore-olt `_foto-eredeti/` mappában | Kis méret, nincs GPS-adat a nyilvános képekben, az eredetik a Gmailben megvannak. |
 | 2026-12-07 (5.) | Főoldal teteje: rövid bemutatkozó szöveg; Margó hosszú felsorolása a „Programjaink” bevezetőjébe került | A felhasználó kérte: a nagy cím alatt a szülő pár másodpercig olvas. Margónak megerősítésre elküldve (kérdésdokumentum). |
+| 2026-12-07 (5.) | Vercel-védelem átállítva `preview`-ra, a demó nyilvános | A felhasználó kifejezetten kérte, hogy Margó is lássa (a 4. munkamenetben még az ő döntésére vártunk). |
 | 2026-12-07 (5.) | Végzettséglista jelölése egységes: `<span class="creds__text">cím <small>részlet</small></span>` (Főoldal + Rólunk) | Két agent eltérő CSS-t írt ugyanarra; egy jelölés, egy szabály. |
 
 ---
@@ -159,7 +160,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - Tesztek zöldek (30/30 nézet, 6/6 API-teszt).
 - Kód: `github.com/benny-rayo/csodabogar-weboldal`, ág: `claude/determined-volta-vmsoax` (még nincs `main`).
 - **Demó a Vercelen:** https://csodabogar-weboldal.vercel.app (Vercel csapat: „Antal” / `antal1`, projekt: `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). A GitHub-repóhoz van kötve: minden push új verziót tesz ki (production ág: `claude/determined-volta-vmsoax`).
-- **A demó még nem nyilvános:** Vercel Authentication (`all_except_custom_domains`) be van kapcsolva, a link bejelentkezést kér; az átállítás a felhasználóé (lásd Tanulságok). A vercel.app címekre `noindex` fejléc megy. A sárga cetlik látszanak rajta.
+- **A demó nyilvános** (2026-12-07, a felhasználó kérésére): Vercel Authentication csak az előnézeti linkekre (`ssoProtection: preview`), az éles vercel.app link bejelentkezés nélkül nyílik. A vercel.app címekre `noindex` fejléc megy. A sárga cetlik látszanak rajta.
 - **Az űrlap a demón nem küld:** nincs Supabase-projekt és nincsenek Vercel-környezeti változók.
 - Tartalom: 64 hiányzó adat és 53 ellenőrizendő pont (`docs/hianyzo-adatok.md`).
 
@@ -167,7 +168,6 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 
 ## 7. Következő lépések
 
-1. A Vercel-védelem átállítása, hogy a demó-link bejelentkezés nélkül megnyíljon (Settings → Deployment Protection → Vercel Authentication: „Only Preview Deployments”).
 2. **Margaréta megerősíti az 5. munkamenet alapértelmezett döntéseit** (Merész Macska 10 év, Klára, csapat, „Simon” 2021, portré, „tartósan nyomott hangulat”, iskolaelőkészítő gyakorisága, Merész Macska alkalmai stb.). A lista: `docs/valtoztatasok-2026-10.md` „Nem érthető” és „Végrehajtás állapota”, plusz a cetlik (`docs/hianyzo-adatok.md`).
 3. Fotók: szülői engedélyek (`docs/fotok.md` E)); hiányzó képek (Margaréta munka közben, tópart, lovarda, Barátságtábor hero stb.); a kérdéses szerzői jogú képek tisztázása.
 4. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
