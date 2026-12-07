@@ -19,7 +19,7 @@ A projekt „emlékezete”. Minden munkamenet ezzel kezd (a `CLAUDE.md` után),
 | Munkamód: subagentek, kontextus spórolása | ez a fájl, 1. |
 | Margaréta változtatási kérései (2026. okt., e-mail + PDF) | `docs/valtoztatasok-2026-10.md` |
 | Hiányzó / ellenőrizendő tartalom (automatikus, a cetlikből) | `docs/hianyzo-adatok.md` |
-| Rövid kérdéslista Margarétának | `docs/kerdesek-margaretanak.md` |
+| Kérdőív Margónak (143 kérdés, sorszámmal; válaszok beépítése innen) | `docs/kerdesek-margonak-2026-12.md`; a kiküldött Word: `_margonak/` (gitignore), generátor: `src/kerdoiv/` |
 | Fotók: melyik kép hol van, honnan jött, mi vár engedélyre | `docs/fotok.md` |
 | Margaréta eredeti fotói (nincs a repóban, gitignore) | `_foto-eredeti/` (újra letölthető a Gmailből, az üzenet-id-k a `docs/fotok.md` B) részében) |
 | Élesítés lépései (GitHub, Supabase, Resend, Vercel, domain) | `README.md` |
@@ -208,6 +208,7 @@ Legújabb alul. Minden munkamenet egy bejegyzés: mit kértek, mit csináltunk, 
 - Kigyűjtés: egy subagent a PDF-ből és a 10 e-mailből megírta a `docs/valtoztatasok-2026-10.md`-t (tételenként, 14 „Nem érthető” ponttal).
 - Végrehajtás: 5 párhuzamos oldalcsoport-agent (A főoldal + partialok, B rólunk, C programok + egyéni + iskola, D MOZAIK + Merész Macska, E kutyás + tábor + szülő + galéria + kapcsolat) és 1 fotós agent (letöltés, értékelés, webp, `docs/fotok.md`, majd elhelyezés). A fő munkamenet: CSS összefésülés, teljes build, tesztek, commitok.
 - Eredmény: minden szöveges kérés beépítve vagy cetlivel jelölve; 26 valódi fotó 47 helyen; az AI-gyerekképek törölve; Merész Macska 10 éves kortól mindenhol.
+- Utána: főoldal tetején rövidebb szöveg (a felhasználó kérte); kitölthető kérdőív Margónak (docx, 143 kérdés, a 12 legfontosabb elöl), a sorszámos markdown-párja a `docs/`-ban.
 - Nyitott: Margaréta megerősítései (7. rész 2. pont), engedélyek a gyerekarcos képekhez, Vercel-védelem, Supabase, `main` ág.
 
 ---
