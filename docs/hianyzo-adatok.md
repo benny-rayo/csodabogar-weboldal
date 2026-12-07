@@ -11,20 +11,20 @@ Kedves Margaréta! Ez a lista az oldal összes sárga cetlijét tartalmazza, old
 
 Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beépítjük. Ami nem releváns, azt nyugodtan húzza át.
 
-**Összesen: 85 hiányzó adat és 57 ellenőrizendő pont.**
+**Összesen: 64 hiányzó adat és 51 ellenőrizendő pont.**
 
 ## Tartalom
 
 - [Minden oldalon (lábléc)](#minden-oldalon-lábléc) (2)
-- [Főoldal](#főoldal) (15)
-- [Rólunk](#rólunk) (26)
+- [Főoldal](#főoldal) (12)
+- [Rólunk](#rólunk) (16)
 - [Programok (áttekintő)](#programok-áttekintő) (2)
 - [Egyéni fejlesztés](#egyéni-fejlesztés) (9)
-- [Iskolaelőkészítő](#iskolaelőkészítő) (8)
-- [MOZAIK szorongásoldó műhely](#mozaik-szorongásoldó-műhely) (11)
-- [Merész Macska](#merész-macska) (7)
-- [Kutyás foglalkozások Zafírral](#kutyás-foglalkozások-zafírral) (13)
-- [Barátságtábor](#barátságtábor) (15)
+- [Iskolaelőkészítő](#iskolaelőkészítő) (5)
+- [MOZAIK szorongásoldó műhely](#mozaik-szorongásoldó-műhely) (8)
+- [Merész Macska](#merész-macska) (5)
+- [Kutyás foglalkozások Zafírral](#kutyás-foglalkozások-zafírral) (8)
+- [Barátságtábor](#barátságtábor) (14)
 - [Szülőkonzultáció](#szülőkonzultáció) (9)
 - [Galéria](#galéria) (1)
 - [Kapcsolat](#kapcsolat) (17)
@@ -51,14 +51,8 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 **Píri Margaréta, pszichológus és gyógypedagógus**
 
-- [ ] *Ellenőrizendő:* Valóban ő tartja a legtöbb foglalkozást, vagy kollégák is?
-  <br><sub>Az oldalon: „A Csodabogár Fejlesztő Műhelyt Píri Margaréta vezeti, és a foglalkozások nagy részét is ő tartja.”</sub>
-- [ ] *Ellenőrizendő:* Ez a mondata az artincoaching.hu-n jelent meg egy partnerről szólva. Jóváhagyja-e így, vagy ad egy saját, személyes mondatot ide?
+- [ ] *Ellenőrizendő:* Ez a mondata az artincoaching.hu-n (Klára oldalán) jelent meg, Klára pedig kikerült a csapatból. Maradhat-e így az idézet, vagy ad egy saját, személyes mondatot ide?
   <br><sub>Az oldalon: „Margó”</sub>
-- [ ] *Adat kell:* Diploma, egyetem, év
-  <br><sub>Az oldalon: „Pszichológus”</sub>
-- [ ] *Adat kell:* Szakirány, pl. tanulásban akadályozottak / logopédia
-  <br><sub>Az oldalon: „Gyógypedagógus”</sub>
 - [ ] *Adat kell:* Pl. MOZAIK, szimbólumterápia, Merész Macska, állatasszisztált terápia, egyéb
   <br><sub>Az oldalon: „További képzések”</sub>
 
@@ -101,16 +95,11 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 - [ ] *Ellenőrizendő:* Ő alapította-e a műhelyt?
   <br><sub>Az oldalon: „a gyerekeknek csak Margó , a Csodabogár Fejlesztő Műhely alapítója és vezetője”</sub>
-- [ ] *Adat kell:* Személyes rész Margarétától, 3-4 mondat, egyes szám első személyben. Pl. miért lett ez a hivatása, mi az, amit a legjobban szeret a munkájában, egy emlékezetes pillanat.
-- [ ] *Ellenőrizendő:* A három idézet Margaréta nyilvános posztjaiból származik. Jóváhagyja-e így a közlésüket?
+- [ ] *Ellenőrizendő:* A három idézet nyilvános posztokból származik, a „Lelkesedésből és tervezetten dolgozunk.” az Art in Coaching (Klára) oldaláról. Jóváhagyja-e Margaréta így a közlésüket, és Klára törlése után is maradhat-e ez az idézet?
   <br><sub>Az oldalon: „Margó”</sub>
 
 **Végzettség és képzések**
 
-- [ ] *Adat kell:* Egyetem, év
-  <br><sub>Az oldalon: „Pszichológus”</sub>
-- [ ] *Adat kell:* Szakirány, intézmény, év
-  <br><sub>Az oldalon: „Gyógypedagógus”</sub>
 - [ ] *Adat kell:* További képzések, pl. MOZAIK szorongásoldó program, szimbólumterápia, Merész Macska, állatasszisztált terápia, egyéb módszertani képzések
   <br><sub>Az oldalon: „További képzések”</sub>
 - [ ] *Adat kell:* Korábbi munkahelyek, ha szeretné közölni (pl. szakszolgálat, iskola)
@@ -118,17 +107,12 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 **Így lett a Csodabogár**
 
-- [ ] *Adat kell:* 2-3 mondat Margarétától arról, hogyan indult a műhely, és honnan jött a Csodabogár név. Ez lehet a legszemélyesebb rész az oldalon.
-- [ ] *Adat kell:* A műhely nyitásának éve
-  <br><sub>Az oldalon: „Megnyílik a Csodabogár Fejlesztő Műhely Tatán.”</sub>
-- [ ] *Ellenőrizendő:* 2016 vagy 2017? Ha 2026 a tizedik nyár, akkor 2017.
-  <br><sub>Az oldalon: „Az első Barátságtábor az Öreg-tó partján.”</sub>
-- [ ] *Adat kell:* Az első MOZAIK csoport éve
-  <br><sub>Az oldalon: „Elindul az első MOZAIK szorongásoldó csoport.”</sub>
-- [ ] *Adat kell:* Mikor indultak a kutyás foglalkozások Zafírral
-  <br><sub>Az oldalon: „Zafír érkezésével elindulnak a kutyás foglalkozások.”</sub>
-- [ ] *Adat kell:* Mióta van anyák napi páros élményfestés
-  <br><sub>Az oldalon: „Hagyomány lesz az anyák napi páros élményfestés anyukáknak és gyerekeknek, Klárával (Art in Coaching).”</sub>
+- [ ] *Adat kell:* 1-2 mondat Margarétától arról, honnan jött a Csodabogár név.
+  <br><sub>Az oldalon: „A Csodabogár Fejlesztő Műhely 2016-ban alakult Tatán, és mára megyei szinten nyújt segítséget az itt élő gyermekeknek és családjaiknak.”</sub>
+- [ ] *Ellenőrizendő:* Margaréta ezt írta: „2021-től de. Simonnal elindulnak az állat asszisztált foglalkozások”. Ki vagy mi a „de. Simon” (személy vagy egy korábbi terápiás kutya), és szerepeljen-e itt a neve?
+  <br><sub>Az oldalon: „Elindulnak az állatasszisztált foglalkozások.”</sub>
+- [ ] *Ellenőrizendő:* Klára kikerült a csapatból. Itt, az anyák napi élményfestésnél maradhat a neve és az Art in Coaching?
+  <br><sub>Az oldalon: „Anyák napi páros élményfestés anyukáknak és gyerekeknek, Klárával (Art in Coaching).”</sub>
 
 **Ami itt elhangzik, köztünk marad.**
 
@@ -137,32 +121,18 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 **A csapat és a barátaink**
 
-- [ ] *Adat kell:* Kik a jelenlegi, közölhető munkatársak? A lenti nevek és szerepek a Facebookról és egy szülői véleményből származnak.
-  <br><sub>Az oldalon: „Margaréta mellett állandó és alkalmi társak segítik a munkát, és ha egy gyermeknek más szakterületre is szüksége van, azok szakembereivel is együttműködünk.”</sub>
-
-**Halász-Szántói Emese**
-
-- [ ] *Ellenőrizendő:* A név pontos írása, és közölhető-e
-- [ ] *Adat kell:* 1 mondat róla, és hogy közölhető-e
-
-**Emese**
-
-- [ ] *Ellenőrizendő:* Azonos-e Zafír felvezetőjével? Teljes név?
-
-**Kati**
-
-- [ ] *Adat kell:* Név. Egy 2022-es szülői vélemény Katit említi logopédusként. Ma is a csapat tagja?
+- [ ] *Ellenőrizendő:* Margaréta szerint ez a rész átgondolandó. Mindenki szerepeljen, aki valaha segített, vagy csak a jelenlegi csapat? Most a jelenlegiek vannak itt; ha így marad, a cím is lehet „A mostani csapatunk”.
+  <br><sub>Az oldalon: „Margaréta mellett ők segítik a munkát a műhelyben és a táborban. Ha egy gyermeknek más szakterületre is szüksége van, azok szakembereivel is együttműködünk.”</sub>
 
 **Füredi-Balogh Anita**
 
-- [ ] *Ellenőrizendő:* Név, szerep, közölhető-e
-
-**Klára**
-
-- [ ] *Ellenőrizendő:* Közölhető-e a neve, teljes név
+- [ ] *Ellenőrizendő:* Anitánál maradhat a „művészetterapeuta” megnevezés, vagy inkább „meseterapeuta” legyen?
+  <br><sub>Az oldalon: „művészetterapeuta”</sub>
 
 **Partnereink**
 
+- [ ] *Ellenőrizendő:* Klára kikerült a csapatból. A Partnereink között maradhat az Art in Coaching?
+  <br><sub>Az oldalon: „Art in Coaching anyák napi élményfestés”</sub>
 - [ ] *Adat kell:* További partnerek (óvodák, iskolák, egyesületek), ha közölhetők
 
 **Gyakorlati tudnivalók**
@@ -180,7 +150,7 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 **Merész Macska**
 
-- [ ] *Adat kell:* Egyéni vagy csoportos, hány alkalom
+- [ ] *Adat kell:* Hány alkalomból áll a Merész Macska program?
 
 **Barátságtábor**
 
@@ -229,8 +199,8 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 **Iskolaelőkészítő, hogy az első osztály sikerélménnyel induljon**
 
-- [ ] *Adat kell:* Alkalom hossza, heti gyakoriság, jellemzően hány hónapig tart (a tanév során?)
-  <br><sub>Az oldalon: „Időtartam”</sub>
+- [ ] *Adat kell:* Hetente hányszor van iskolaelőkészítő foglalkozás?
+  <br><sub>Az oldalon: „Időtartam: 45 perces foglalkozások, a képességfelmérés alapján meghatározott ideig”</sub>
 - [ ] *Ellenőrizendő:* Jellemzően ősszel indul, vagy bármikor lehet kezdeni?
   <br><sub>Az oldalon: „Kezdés”</sub>
 
@@ -243,14 +213,6 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 - [ ] *Ellenőrizendő:* Az aktuális szabályozás a megjelenéskor (2027/28-tól változás várható), és hogy Margaréta végez-e iskolaérettségi felmérést
   <br><sub>Az oldalon: „A hivatalos döntés jelenleg a szülő kérelmére az Oktatási Hivatalé.”</sub>
-
-**Így telik az iskolaelőkészítős év**
-
-- [ ] *Adat kell:* Hogyan zajlik a felmérés, mennyi ideig tart
-  <br><sub>Az oldalon: „Megnézzük, mi megy már könnyen, és mi az, amiben még segítség kell.”</sub>
-- [ ] *Adat kell:* Gyakoriság, hossz
-- [ ] *Ellenőrizendő:* Van-e félévi/év végi szülői visszajelzés
-  <br><sub>Az oldalon: „Elmondjuk, mit látunk, és segítünk a döntésben, ha még bizonytalanok.”</sub>
 
 **Kérdések az iskolaelőkészítőről**
 
@@ -276,23 +238,16 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 **Mi történik a MOZAIK foglalkozásokon?**
 
-- [ ] *Ellenőrizendő:* Azonos-e Harkácsi Judit akkreditált MOZAIK programjával, és Margaréta elvégezte-e a hozzá tartozó képzést? Ha igen, a mondat maradhat, ha nem, töröljük.
-  <br><sub>Az oldalon: „A MOZAIK kidolgozott, akkreditált szorongásoldó program kisiskolásoknak.”</sub>
-
-**Mit visz haza a gyermek a tíz alkalomból?**
-
-- [ ] *Ellenőrizendő:* Milyen technikákat tanulnak
-  <br><sub>Az oldalon: „Néhány egyszerű módszert, amivel megnyugtathatja magát, például légzést és ellazulást”</sub>
+- [ ] *Ellenőrizendő:* Margaréta elvégezte-e a MOZAIK program képzését, és kiírhatjuk-e, hogy a program akkreditált? (Amíg nincs megerősítve, az akkreditált szó nem szerepel.)
+  <br><sub>Az oldalon: „A program kidolgozója és felelőse: Fábiánné Harkácsi Judit , klinikai szakpszichológus, pszichoterapeuta, kiképző integratív hipnoterapeuta, kiképző művészetterapeuta.”</sub>
 
 **Tíz alkalom, tíz kép**
 
-- [ ] *Ellenőrizendő:* Hányadik alkalom
-  <br><sub>Az oldalon: „Rét”</sub>
-- [ ] *Adat kell:* A többi 7 szimbólum listája, sorrendben
+- [ ] *Ellenőrizendő:* Ebben a sorrendben követik egymást az alkalmak is (1. virág ... 10. búcsú)?
+  <br><sub>Az oldalon: „Minden alkalomnak saját szimbóluma van, ezek egymásra épülnek:”</sub>
 
 **Egy 90 perces alkalom mozaikjai**
 
-- [ ] *Ellenőrizendő:* Így épül-e fel egy alkalom? (a szövegíró javaslata, jóváhagyandó)
 - [ ] *Adat kell:* Van-e szülői beszélgetés a csoport előtt és után? Kapnak-e visszajelzést?
 
 **Kérdések a MOZAIK műhelyről**
@@ -305,26 +260,21 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 <sub>Forrás: `src/build/pages/program-meresz-macska.html`</sub>
 
-**Merész Macska: szorongásoldó program 12 éves kortól**
+**Merész Macska: szorongásoldó program 10 éves kortól**
 
-- [ ] *Adat kell:* Felső korhatár (a Csodabogár 16 éves korig fogad), egyéni vagy kiscsoportos, hány alkalom és milyen hosszú, mikor és melyik napon
+- [ ] *Adat kell:* Felső korhatár (a Csodabogár 16 éves korig fogad), hány alkalomból áll a program, milyen hosszú egy alkalom, mikor és melyik napon van
 
 **Mit tanulnak a Merész Macska programban?**
 
-- [ ] *Ellenőrizendő:* A piackutatás szerint ez a Coping Cat adaptációja, Margaréta erősítse meg, és hogy milyen képzés alapján dolgozik vele
-  <br><sub>Az oldalon: „A Merész Macska a nemzetközileg ismert, kutatásokkal alátámasztott Coping Cat program magyar változata.”</sub>
+- [ ] *Ellenőrizendő:* Milyen képzés alapján dolgozik Margaréta a Merész Macska (The Coping Cat) programmal, és ezt kiírjuk-e?
+  <br><sub>Az oldalon: „...Macska a nemzetközileg ismert, kutatásokkal alátámasztott The Coping Cat program magyar változata: kognitív viselkedésterápiás alapokon nyugvó, egyéni foglalkozás.”</sub>
 - [ ] *Ellenőrizendő:* Így zajlik-e az első találkozó a fiatallal
   <br><sub>Az oldalon: „Ebben a korban fontos, hogy a fiatal maga is akarja. Az első találkozón vele is megbeszéljük, mire számíthat, és mi az ő saját célja.”</sub>
-
-**Így halad a program**
-
-- [ ] *Adat kell:* Margaréta hogyan építi fel a programot? A lenti lépések csak vázlat.
 
 **Kérdések a Merész Macskáról**
 
 - [ ] *Ellenőrizendő:* Így van-e: kötetlen első beszélgetés, saját döntés
   <br><sub>Az oldalon: „...gyakori, és érthető. Először megismerkedhet velünk egy kötetlen beszélgetésen, és utána dönt. Erőltetni nem fogjuk, mert a programban a saját akaratára van szükség.”</sub>
-- [ ] *Adat kell:* Van-e szülői alkalom a programban? A Coping Cat eredetijében van szülői rész.
 - [ ] *Ellenőrizendő:* Titoktartás megfogalmazása
   <br><sub>Az oldalon: „Csak akkor, ha ő maga elmondja. Amit a foglalkozásokon megoszt, az köztünk marad.”</sub>
 
@@ -335,37 +285,28 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 **Kutyás foglalkozások Zafírral, óvodásoknak és kisiskolásoknak**
 
-- [ ] *Adat kell:* Alkalom hossza és a csoport létszáma
-  <br><sub>Az oldalon: „Alkalom hossza és létszám”</sub>
 - [ ] *Ellenőrizendő:* A FB szerint február végén is indult csoport
   <br><sub>Az oldalon: „Indulás: ősszel és tavasszal, érdeklődjenek”</sub>
 
 **Zafír**
 
-- [ ] *Ellenőrizendő:* Halász-Szántói Emese? Név közölhető-e?
 - [ ] *Ellenőrizendő:* Mikor volt, hány éves most
   <br><sub>Az oldalon: „a kutyás csoporttal már a 10. születésnapját is megünnepelte”</sub>
-- [ ] *Adat kell:* Zafír kedvenc játéka
-- [ ] *Adat kell:* Egy kedves mondat Margarétától, pl. mit szokott csinálni a foglalkozás elején
 
 **Biztonság, allergia és félelem a kutyától**
 
 - [ ] *Adat kell:* Terápiás vizsga megnevezése, rendszeres állatorvosi ellenőrzés
-  <br><sub>Az oldalon: „Zafír terápiás munkára képzett kutya, és a foglalkozásokon mindig ott van mellette a felvezetője.”</sub>
+  <br><sub>Az oldalon: „Zafír terápiás munkára képzett kutya, és a foglalkozásokon mindig ott van mellette a felvezetője, Halász-Szántói Emese.”</sub>
 - [ ] *Adat kell:* Van-e konkrét szabály allergia esetén
   <br><sub>Az oldalon: „Jelezzék előre, és együtt átgondoljuk, biztonságos-e számára a részvétel, vagy egy másik programot javaslunk.”</sub>
 - [ ] *Adat kell:* Kézmosás, Zafír ápolása, oltások
-
-**Hogyan telik egy alkalom?**
-
-- [ ] *Ellenőrizendő:* Így épül-e fel egy alkalom? (a szövegíró javaslata, jóváhagyandó)
 
 **Kérdések a kutyás foglalkozásokról**
 
 - [ ] *Adat kell:* Konkrét szabály allergia esetén
   <br><sub>Az oldalon: „Jelezzék előre, és együtt átgondoljuk, biztonságos-e számára a részvétel. Ha nem, javaslunk egy másik programot, például a MOZAIK műhelyt .”</sub>
 - [ ] *Adat kell:* A terápiás vizsga pontos megnevezése
-  <br><sub>Az oldalon: „Zafír a Csiga-Biga Alapítvány hivatásos terápiás kutyája, és mindig a felvezetőjével dolgozik.”</sub>
+  <br><sub>Az oldalon: „Zafír a Csiga-Biga Alapítvány hivatásos terápiás kutyája, és mindig a gazdájával és felvezetőjével, Halász-Szántói Emesével dolgozik.”</sub>
 - [ ] *Ellenőrizendő:* Így van-e a különbség a két csoport között
   <br><sub>Az oldalon: „...de a játékokat és a feladatokat a korosztályhoz igazítjuk. Az óvodásoknál több a báb és a mozgás, a kisiskolásoknál több a beszélgetés és a közös problémamegoldás.”</sub>
 
@@ -385,10 +326,8 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 **Korábbi nyarak emlékei**
 
-- [ ] *Ellenőrizendő:* Közölhetők-e, és a vendégek nevei kiírhatók-e (Füredi-Balogh Anita, Kontra Viktor)
-  <br><sub>Az oldalon: „...kirándulás a Siglavy Capriola Lovardába a lovakhoz és a szerencsehozó patkókhoz, és egy „Költs okosan!” délelőtt a nagyobbaknak a pénz okos beosztásáról.”</sub>
-- [ ] *Ellenőrizendő:* Emese teljes neve, szerepe, közölhető-e
-  <br><sub>Az oldalon: „A tábort Margaréta és Emese közösen szervezik.”</sub>
+- [ ] *Ellenőrizendő:* Kontra Viktor nevét is kiírhatjuk-e vendégként, és közölhetők-e a lovardás és a „Költs okosan!” program?
+  <br><sub>Az oldalon: „...Volt már kirándulás a Siglavy Capriola Lovardába a lovakhoz és a szerencsehozó patkókhoz, és egy „Költs okosan!” délelőtt a nagyobbaknak a pénz okos beosztásáról.”</sub>
 
 **Minden napnak saját témája van**
 
@@ -466,8 +405,8 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 **Bepillantás a Csodabogár mindennapjaiba**
 
-- [ ] *Adat kell:* Vannak-e fotózási engedélyek? Ha nincs, csak kezek, hátak, alkotások és Zafír szerepeljen.
-  <br><sub>Az oldalon: „A képeken szereplő gyerekeket a szüleik engedélyével mutatjuk.”</sub>
+- [ ] *Ellenőrizendő:* Minden programnál érvényes, hogy a gyerekek arca nem látszhat a képeken (Margaréta a MOZAIK-képeknél kérte)?
+  <br><sub>Az oldalon: „A gyerekek arcát nem mutatjuk. A képeken a kezek, az alkotások és Zafír a főszereplők.”</sub>
 
 
 ## Kapcsolat
