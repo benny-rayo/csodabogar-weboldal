@@ -942,3 +942,242 @@ body[data-page="404"] .notfound__actions{--cluster-gap:12px 14px;margin-top:2rem
   body[data-page="rolunk"] .timeline::before{animation:none!important;transform:none!important}
   body[data-page="rolunk"] :is(.timeline__card,.value-card):hover{translate:none}
 }
+
+/* ================================================================
+   Elevated 2. fázis, C csoport: programoldal-közös (C-K) + mozaik,
+   merész macska, kutyás, barátságtábor. A C-K a B-K előtt kell legyen.
+   ================================================================ */
+/* ==========================================================================
+   Elevated réteg, 2. fázis · C csoport: programoldalak
+   (program-mozaik, program-meresz-macska, program-kutyas-foglalkozasok, program-baratsagtabor)
+   C-K  KÖZÖS programoldal-sablon (body[data-program] és a sablon osztályai: .prog-hero, .facts,
+        .kinek-aside, .check-list, .flower-card, .realistic/.note-row, .gain, .steps--trail, .mini-gallery)
+   C-1  MOZAIK          C-2  Merész Macska
+   C-3  Kutyás          C-4  Barátságtábor
+   C-R  Csökkentett mozgás
+   ========================================================================== */
+
+/* ---------- C-K. Közös programoldal-sablon ---------- */
+/* programszín halvány tónusként: a spec --wash-* tokenjeire képezve (csak változó, máshol nem hat) */
+[data-program="egyeni-fejlesztes"]{--prog-wash:var(--wash-kek)}
+[data-program="iskolaelokeszites"]{--prog-wash:var(--wash-sarga)}
+[data-program="mozaik"]{--prog-wash:var(--wash-lila)}
+[data-program="meresz-macska"]{--prog-wash:var(--wash-narancs)}
+[data-program="kutyas-foglalkozasok"]{--prog-wash:var(--wash-turkiz)}
+[data-program="baratsagtabor"]{--prog-wash:var(--wash-zold)}
+[data-program="szulokonzultacio"]{--prog-wash:var(--wash-piros)}
+
+/* hero: halvány programtónus, halványabb kockavonal, a lap tetején puha fény (mint a főoldalon) */
+.prog-hero{--hero-line:color-mix(in srgb,var(--prog) 11%,transparent);
+  padding-block:clamp(1.25rem,.8rem + 2vw,2.75rem) clamp(4rem,2.8rem + 4.5vw,7rem);
+  background-color:var(--prog-wash,var(--prog-soft));
+  background-image:radial-gradient(120% 70% at 50% -8%,rgba(255,255,255,.66),rgba(255,255,255,0) 62%),
+    linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);
+  background-size:100% 100%,var(--grid) var(--grid),var(--grid) var(--grid);background-position:0 0,-1px -1px,-1px -1px}
+.prog-hero .split{gap:clamp(2rem,1rem + 4vw,4.5rem)}
+@media (min-width:900px){.prog-hero .split{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
+.prog-hero .back-link{margin-bottom:.4rem}
+.prog-hero__icon{width:72px;height:72px;margin-bottom:.45rem;filter:drop-shadow(0 2px 2px rgba(59,36,22,.12)) drop-shadow(0 10px 14px rgba(59,36,22,.16))}
+.prog-hero h1{font-size:clamp(2.6rem,1.7rem + 3.6vw,4.75rem);margin-bottom:.32em}
+.prog-hero h1>span+span{font-size:.48em;line-height:1.08;margin-top:.22em;letter-spacing:-.012em}
+.prog-hero__motto{rotate:-1deg;transform-origin:left center}
+.prog-hero .lead{max-width:34rem;color:var(--tinta)}
+
+/* gyors tények: pill-felhő helyett rendezett "infósáv" kártya, szaggatott elválasztókkal */
+.prog-hero .facts{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:fit-content;max-width:100%;margin:1.5rem 0 1.75rem;padding:.25rem 1.3rem .25rem 1.1rem;
+  background:rgba(255,255,255,.84);border-radius:var(--r-lg);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog) 14%,transparent),var(--sh-2)}
+.prog-hero .fact{display:flex;align-items:center;gap:.75rem;padding:.55rem 0;background:none;border:0;border-radius:0;box-shadow:none;
+  border-top:1.5px dashed color-mix(in srgb,var(--prog) 24%,transparent);font-weight:700;font-size:var(--fs-xs);line-height:1.38}
+.prog-hero .fact:first-child{border-top:0}
+.prog-hero .fact .icon-circle{width:32px;height:32px;background:var(--prog-wash,var(--prog-soft));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog-ink) 14%,transparent)}
+.prog-hero .fact .icon-circle .icon{width:18px;height:18px}
+.prog-hero .facts+.todo-note{margin:-.5rem 0 1.5rem}
+.prog-hero .btn-row{--cluster-gap:14px 16px}
+
+/* vizuális oldal: puha fényfolt mögötte; --fan: hátsó polaroid (el-only) és előtte a fő kép */
+.prog-hero__visual{isolation:isolate}
+.prog-hero__visual::before{content:"";position:absolute;z-index:-1;inset:-8% -12% -6% -10%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.72),rgba(255,255,255,0));pointer-events:none}
+.prog-hero__visual>.polaroid{z-index:1}
+.prog-hero__visual--fan{padding-top:0}
+.prog-hero__visual--fan>.polaroid:not(.prog-hero__back){width:84%;margin:14% 0 0 auto}
+.prog-hero__visual .prog-hero__back{position:absolute;z-index:0;left:-5%;top:0;width:40%;margin:0;--tilt:-8deg}
+.prog-hero__visual .prog-hero__back img{aspect-ratio:4/5;object-fit:cover}
+.prog-hero__badge{z-index:3}
+.prog-hero__badge .badge-circle{rotate:-10deg}
+
+/* belépő: ugyanaz a csendes, egyszeri CSS-mozgás, mint a főoldal hero-jában (JS nélkül is lefut) */
+.prog-hero .back-link{animation:el-rise 700ms var(--ease-out-expo) 40ms both}
+.prog-hero h1.rise{animation:none}
+.prog-hero h1>span{animation:el-word 900ms var(--ease-out-expo) 120ms both}
+.prog-hero h1>span+span{animation-delay:230ms}
+.prog-hero .prog-hero__motto.rise{animation:el-rise-tilt 800ms var(--ease-out-expo) 340ms both}
+.prog-hero .lead.rise{animation:el-rise 800ms var(--ease-out-expo) 420ms both}
+.prog-hero .facts{animation:el-rise 800ms var(--ease-out-expo) 500ms both}
+.prog-hero .facts+.todo-note{animation:el-rise 800ms var(--ease-out-expo) 560ms both}
+.prog-hero .btn-row{animation:el-rise 800ms var(--ease-out-expo) 600ms both}
+.prog-hero__visual>.polaroid:not(.prog-hero__back){animation:el-photo-in 1000ms var(--ease-out-expo) 260ms both}
+.prog-hero__back{animation:el-fan-l 1200ms var(--ease-spring-soft) 520ms both}
+.prog-hero__badge{animation:el-pop 700ms var(--ease-spring) 1050ms both}
+
+@media (max-width:899px){
+  .prog-hero{padding-bottom:3.25rem}
+  .prog-hero__icon{width:60px;height:60px}
+  .prog-hero .lead{font-size:var(--fs-body);line-height:1.6}
+  .prog-hero .facts{margin:1.25rem 0 1.5rem;padding:.15rem 1rem}
+  .prog-hero .facts{width:auto}
+  .prog-hero .fact{padding:.55rem 0}
+  .prog-hero .btn-row{display:grid;grid-template-columns:1fr;gap:12px}
+  .prog-hero .btn-row .btn{width:100%;min-height:54px;font-size:1.0625rem;padding-inline:.8em}
+  .prog-hero__visual{max-width:440px;margin-top:.25rem}
+}
+
+/* Kinek ajánljuk: tónusos pipák; a "Miben segít?" doboz füzetlap-cetli ragasztószalaggal */
+body[data-program] .check-list li{line-height:1.5}
+body[data-program] .check-list .icon-circle{background:var(--prog-wash,var(--prog-soft));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog-ink) 14%,transparent)}
+body[data-program] .kinek-aside{position:relative;margin-top:.5rem;padding:1.75rem 1.5rem 1.5rem;border-radius:4px 4px 20px 4px;rotate:.6deg;
+  background-color:#FFFEFA;background-image:linear-gradient(#E6F0F2 1px,transparent 1px),linear-gradient(90deg,#E6F0F2 1px,transparent 1px);background-size:22px 22px;
+  box-shadow:var(--sh-1),0 14px 22px -16px rgba(59,36,22,.22)}
+body[data-program] .kinek-aside::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;translate:-50% 0;rotate:-4deg;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%,rgba(0,0,0,.03)),repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 4px),color-mix(in srgb,var(--prog) 40%,transparent);
+  clip-path:polygon(3% 0,97% 4%,100% 22%,96% 40%,100% 60%,97% 100%,2% 96%,0 76%,4% 52%,0 30%);box-shadow:0 1px 1.5px rgba(59,36,22,.10)}
+body[data-program] .kinek-aside .chip-label{margin:0 0 .8rem;font-family:var(--font-hand);font-weight:600;font-size:1.65rem;line-height:1.05;color:var(--prog-ink);rotate:-1.5deg;transform-origin:left center}
+body[data-program] .kinek-aside .chip{background:var(--prog-wash,var(--prog-soft));color:var(--prog-ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog-ink) 14%,transparent)}
+body[data-program] .kinek-after{padding-top:1.4rem;border-top:1.5px dashed rgba(59,36,22,.12)}
+
+/* kiemelt gondolat-doboz: keret helyett tónusos gyűrű és mélyebb, meleg árnyék */
+body[data-program] .flower-card{position:relative;border:0;border-radius:var(--r-xl);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--prog-wash,var(--prog-soft)) 92%,#fff) 0%,#fff 72%);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog) 16%,transparent),var(--sh-3)}
+
+/* reális elvárás / megjegyzés-sor: tiszta fehér lap, finom gyűrű */
+body[data-program] :is(.realistic,.note-row){gap:1.25rem;padding:1.25rem 1.6rem;background:#fff;border-radius:var(--r-lg);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog) 12%,transparent),var(--sh-2)}
+body[data-program] :is(.realistic,.note-row)>img{box-sizing:content-box;width:44px;height:auto;padding:12px;border-radius:50%;background:var(--prog-wash,var(--prog-soft))}
+@media (max-width:599px){
+  body[data-program] :is(.realistic,.note-row){align-items:flex-start;gap:.9rem;padding:1.1rem 1.15rem}
+  body[data-program] :is(.realistic,.note-row)>img{width:30px;padding:9px}
+}
+
+/* nyereség-kártyák: nagyobb sugár, kártya-árnyék, tónusos ikonkör, finom emelés */
+body[data-program] .gain{border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:1.3rem 1.35rem;
+  transition:translate var(--t-lift) var(--ease-spring-soft),box-shadow var(--t-lift) var(--ease-out)}
+body[data-program] .gain .icon-circle{background:var(--prog-wash,var(--prog-soft));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog-ink) 12%,transparent)}
+@media (hover:hover){body[data-program] .gain:hover{translate:0 -3px;box-shadow:var(--sh-3)}}
+
+/* lépések pályával (.steps--trail): programszínű szaggatott vonal; sor végén nincs lógó vonal */
+body[data-program] .steps--trail>li::after{border-color:color-mix(in srgb,var(--prog) 50%,#fff)}
+@media (min-width:900px){
+  body[data-program] .steps--trail>li:not(:last-child)::after{right:-.85rem}
+  body[data-program] .steps--six.steps--trail>li:not(:last-child)::after{right:-1.35rem}
+  body[data-program] .steps--six.steps--trail>li:nth-child(3n)::after{display:none}
+}
+@media (min-width:900px) and (max-width:1099px){body[data-program] :is(.steps--five,.steps--day).steps--trail>li:nth-child(3n)::after{display:none}}
+
+/* mini-galéria: a fotóhely is négyzetes, mint a képek; a hosszabb felirat se tolja szét az oszlopokat */
+body[data-program] .mini-gallery>li{min-width:0}
+body[data-program] .mini-gallery .mosaic__item .photo-placeholder{aspect-ratio:1;height:auto;min-height:0;overflow:hidden}
+@media (max-width:599px){
+  body[data-program] .mini-gallery .photo-placeholder--sm::before{display:none}
+  body[data-program] .mini-gallery .photo-placeholder--sm .photo-placeholder__label{font-size:.8125rem}
+}
+
+/* ---------- C-1. MOZAIK ---------- */
+body[data-program="mozaik"] .flower-card::before{content:"\201E";position:absolute;left:clamp(1.25rem,.7rem + 2.2vw,2.75rem);top:-.86em;
+  font-family:var(--font-hand);font-weight:600;font-size:5.5rem;line-height:1;color:var(--sarga);-webkit-text-stroke:6px #fff;paint-order:stroke fill;pointer-events:none}
+/* a tíz szimbólum: sorszámozott füzetcsempék, hoverre az ikon egyet ugrik */
+body[data-program="mozaik"] .symbols{counter-reset:sym;gap:1rem}
+body[data-program="mozaik"] .symbol{position:relative;counter-increment:sym;border-radius:var(--r-lg);
+  background:linear-gradient(180deg,#fff 0%,color-mix(in srgb,var(--prog-wash) 80%,#fff) 100%);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog) 15%,transparent),var(--sh-1);
+  transition:translate var(--t-lift) var(--ease-spring-soft),box-shadow var(--t-lift) var(--ease-out)}
+body[data-program="mozaik"] .symbol::before{content:counter(sym);position:absolute;top:.5rem;left:.8rem;font-family:var(--font-hand);font-weight:600;font-size:1.4rem;line-height:1;
+  color:color-mix(in srgb,var(--prog-ink) 55%,#fff)}
+body[data-program="mozaik"] .symbol svg{filter:drop-shadow(0 4px 4px rgba(59,36,22,.12))}
+@media (hover:hover){
+  body[data-program="mozaik"] .symbol:hover{translate:0 -4px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog) 22%,transparent),var(--sh-3)}
+  body[data-program="mozaik"] .symbol:hover svg{animation:el-hop 760ms var(--ease-out) both}
+}
+/* mobilon a csempék sorokká válnak (ikon, név), így a tíz kép nem tölt ki egy teljes képernyőt */
+@media (max-width:599px){
+  body[data-program="mozaik"] .symbols{gap:.7rem}
+  body[data-program="mozaik"] .symbol{aspect-ratio:auto;grid-template-columns:auto 1fr;align-items:center;justify-items:start;place-content:stretch;
+    gap:.55rem;padding:.6rem .7rem .6rem 2rem;text-align:left}
+  body[data-program="mozaik"] .symbol::before{top:50%;left:.7rem;translate:0 -50%}
+  body[data-program="mozaik"] .symbol svg{width:38px}
+  body[data-program="mozaik"] .symbol b{font-size:1.125rem}
+}
+body[data-program="mozaik"] .menet-sub>h3{margin-bottom:0}
+body[data-program="mozaik"] .menet-note{max-width:46rem;padding:1.15rem 1.5rem;background:#fff;border-radius:var(--r-lg);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog) 12%,transparent),var(--sh-2)}
+
+/* ---------- C-2. Merész Macska ---------- */
+/* a fotóhely mögött egy füzetlap (el-only), így a hero ugyanolyan rétegzett, mint a többi */
+body[data-program="meresz-macska"] .prog-hero__sheet{position:absolute;z-index:0;left:0;top:1%;width:48%;aspect-ratio:4/5;rotate:-6deg;border-radius:3px;
+  background-color:#FFFEFA;background-image:linear-gradient(color-mix(in srgb,var(--prog) 14%,#fff) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--prog) 14%,#fff) 1px,transparent 1px);
+  background-size:18px 18px;box-shadow:var(--sh-photo);animation:el-fan-l 1200ms var(--ease-spring-soft) 520ms both}
+body[data-program="meresz-macska"] .prog-hero__sheet::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;translate:-50% 0;rotate:5deg;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 4px),rgba(132,192,240,.6);
+  clip-path:polygon(3% 0,97% 4%,100% 22%,96% 40%,100% 60%,97% 100%,2% 96%,0 76%,4% 52%,0 30%)}
+body[data-program="meresz-macska"] .prog-hero__visual .photo-placeholder__art{width:30%;opacity:.5;--art-r:-8deg}
+/* eszköztár: programkártya-nyelv (halvány programszín fentről, 5 px-es belső perem), ikon fehér körben */
+body[data-program="meresz-macska"] .mit-intro+.toolkit-head{margin-top:0}
+body[data-program="meresz-macska"] .toolkit{gap:1.25rem}
+body[data-program="meresz-macska"] .tool{border-top:0;border-radius:var(--r-lg);padding:1.5rem 1.35rem 1.45rem;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--prog-wash) 92%,#fff) 0,#fff 6.5rem);box-shadow:inset 0 5px 0 var(--prog),var(--sh-2);
+  transition:translate var(--t-lift) var(--ease-spring-soft),box-shadow var(--t-lift) var(--ease-out)}
+body[data-program="meresz-macska"] .tool::before{top:1.05rem;color:color-mix(in srgb,var(--prog) 42%,#fff)}
+body[data-program="meresz-macska"] .tool svg{box-sizing:content-box;width:28px;height:28px;padding:11px;margin-bottom:.85rem;border-radius:50%;background:#fff;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog-ink) 14%,transparent),var(--sh-1)}
+@media (hover:hover){body[data-program="meresz-macska"] .tool:hover{translate:0 -4px;box-shadow:inset 0 5px 0 var(--prog),var(--sh-3)}}
+
+/* ---------- C-3. Kutyás foglalkozások ---------- */
+/* "Zafír mondja" buborék: fehér, mély árnyék, mancs-pecsét a sarkán; a kutya után pattan be */
+body[data-program="kutyas-foglalkozasok"] .dog-sticker{animation:el-rise 900ms var(--ease-out-expo) 650ms both}
+body[data-program="kutyas-foglalkozasok"] .dog-sticker .speech{padding:.85rem 1.2rem .8rem 1.35rem;border-radius:24px;box-shadow:var(--sh-3);line-height:1.18;
+  transform-origin:88% 120%;animation:el-c-bubble 640ms var(--ease-spring) 1250ms both}
+body[data-program="kutyas-foglalkozasok"] .dog-sticker .speech::before{content:"";position:absolute;left:-16px;top:-18px;width:38px;height:38px;border-radius:50%;rotate:-16deg;
+  background:#fff url("../svg/mancs-piros.svg") center/62% no-repeat;box-shadow:0 0 0 2px color-mix(in srgb,var(--prog) 28%,#fff),var(--sh-1)}
+@keyframes el-c-bubble{from{opacity:0;transform:scale(.55) translate3d(8px,10px,0)}}
+body[data-program="kutyas-foglalkozasok"] .dog-card{box-shadow:var(--sh-3)}
+/* biztonság-doboz: vastag keret helyett tónusos gyűrű és halvány programszín fentről */
+body[data-program="kutyas-foglalkozasok"] .safety{border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--prog-wash) 85%,#fff) 0,#fff 7.5rem);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog) 22%,transparent),var(--sh-3)}
+body[data-program="kutyas-foglalkozasok"] .safety__grid .icon-circle{background:var(--prog-wash);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog-ink) 14%,transparent)}
+body[data-program="kutyas-foglalkozasok"] .paw-trail{justify-content:flex-start;gap:clamp(1rem,3vw,2rem);margin-bottom:1.75rem;padding-left:.25rem}
+
+/* ---------- C-4. Barátságtábor ---------- */
+/* nyári, tóparti hangulat, visszafogottan: meleg napfény a jobb felső sarokban, lassan vonuló felhők */
+body[data-program="baratsagtabor"] .prog-hero{
+  background-image:radial-gradient(34% 44% at 88% 4%,rgba(255,221,104,.36),rgba(255,221,104,0) 72%),
+    radial-gradient(120% 70% at 50% -8%,rgba(255,255,255,.66),rgba(255,255,255,0) 62%),
+    linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,var(--grid) var(--grid),var(--grid) var(--grid);background-position:0 0,0 0,-1px -1px,-1px -1px}
+body[data-program="baratsagtabor"] .prog-hero__cloud{width:150px;left:27%;top:30px;opacity:.85}
+body[data-program="baratsagtabor"] .prog-hero__cloud--2{width:104px;left:auto;right:.5%;top:47%;opacity:.8}
+@media (max-width:899px){body[data-program="baratsagtabor"] .prog-hero__cloud{display:none!important}}
+/* tematikus napok: lágyabb gyűrű és pálya */
+body[data-program="baratsagtabor"] .theme-days::before{border-color:color-mix(in srgb,var(--prog) 40%,#fff);border-width:3px}
+body[data-program="baratsagtabor"] .theme-day__dot{box-shadow:0 0 0 4px #fff,0 0 0 5.5px color-mix(in srgb,var(--prog) 32%,transparent),var(--sh-2);
+  transition:translate var(--t-lift) var(--ease-spring-soft)}
+body[data-program="baratsagtabor"] .theme-day--free .theme-day__dot{background:var(--wash-sarga)}
+@media (hover:hover){body[data-program="baratsagtabor"] .theme-day:hover .theme-day__dot{translate:0 -4px}}
+/* a nap íve: halványabb, meleg átmenet telített sáv helyett */
+body[data-program="baratsagtabor"] .day-bar{background:linear-gradient(90deg,#FFF0B3 0%,#FFE3AE 50%,#FCD8CB 82%,#E9E1F8 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(59,36,22,.06),var(--sh-1)}
+body[data-program="baratsagtabor"] .day-bar img{filter:drop-shadow(0 4px 6px rgba(185,134,0,.28))}
+
+/* gyakorlati tudnivalók: a pipa a sor elején marad, a szöveg mellette tördelődik (a flex-wrap a pipa alá tördelte) */
+body[data-program="baratsagtabor"] .practical li{display:block;position:relative;min-height:40px;padding:.45rem 0 0 3.25rem;line-height:1.5}
+body[data-program="baratsagtabor"] .practical li .icon-circle{position:absolute;left:0;top:0}
+body[data-program="baratsagtabor"] .practical h3{margin-bottom:.8rem}
+
+/* ---------- C-R. Csökkentett mozgás ---------- */
+@media (prefers-reduced-motion:reduce){
+  .prog-hero .back-link,.prog-hero h1>span,.prog-hero .prog-hero__motto.rise,.prog-hero .lead.rise,.prog-hero .facts,.prog-hero .facts+.todo-note,.prog-hero .btn-row,
+  .prog-hero__visual>.polaroid,.prog-hero__back,.prog-hero__badge,body[data-program="meresz-macska"] .prog-hero__sheet,
+  body[data-program="kutyas-foglalkozasok"] .dog-sticker,body[data-program="kutyas-foglalkozasok"] .dog-sticker .speech{animation:none!important}
+  body[data-program] .gain:hover,body[data-program="mozaik"] .symbol:hover,body[data-program="meresz-macska"] .tool:hover,body[data-program="baratsagtabor"] .theme-day:hover .theme-day__dot{translate:none}
+  body[data-program="mozaik"] .symbol:hover svg{animation:none}
+}

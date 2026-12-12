@@ -113,7 +113,7 @@
       <div>
         <a class="back-link" href="programok.html"><!-- @icon nyil -->Programok</a>
         <img class="prog-hero__icon pop" src="assets/svg/ikon-meresz-macska.svg" alt="" width="88" height="88">
-        <h1 class="sticker-title rise" id="hero-cim"><span class="is-prog">Merész Macska:</span> <span class="is-navy">szorongásoldó program 10 éves kortól</span></h1>
+        <h1 class="sticker-title rise" id="hero-cim"><span class="is-prog"><span class="hand-underline">Merész<svg class="hand-underline__svg el-only" hidden viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M7 18C60 12 118 9 176 11.5S262 19 293 13" pathLength="1"/></svg></span> Macska:</span> <span class="is-navy">szorongásoldó program 10 éves kortól</span></h1>
         <p class="hand prog-hero__motto rise" style="--d:.08s">A merész macska is fél néha, de tudja, mit kezdjen a félelmével.</p>
         <p class="lead rise" style="--d:.12s">Egyéni foglalkozás nagyobb gyerekeknek és kamaszoknak, akiket a félelmeik visszatartanak. A nemzetközileg The Coping Cat néven ismert programban kipróbálható technikákat tanulnak, amelyekkel lépésről lépésre szembe tudnak nézni azzal, amitől tartanak.</p>
         <ul class="facts" aria-label="Gyors tények">
@@ -129,9 +129,10 @@
           <a class="btn btn--secondary btn--lg" href="kapcsolat.html#urlap">Kérdésem van</a>
         </div>
       </div>
-      <div class="prog-hero__visual">
+      <div class="prog-hero__visual prog-hero__visual--fan">
+        <div class="prog-hero__sheet el-only" hidden aria-hidden="true"></div>
         <figure class="polaroid tape tilt-r">
-          <div class="photo-placeholder" role="img" aria-label="Merész Macska szorongásoldó program Tatán (illusztráció helye)"><span class="photo-placeholder__tag">képhely</span><span class="photo-placeholder__label">Illusztráció, nem fotó: ezeken a foglalkozásokon nem fotózunk</span></div>
+          <div class="photo-placeholder ph-art ph--narancs" role="img" aria-label="Merész Macska szorongásoldó program Tatán (illusztráció helye)"><img class="photo-placeholder__art" src="assets/svg/ikon-meresz-macska.svg" alt="" width="64" height="64"><span class="photo-placeholder__tag">képhely</span><span class="photo-placeholder__label">Illusztráció, nem fotó: ezeken a foglalkozásokon nem fotózunk</span></div>
           <figcaption>a bátorság gyakorolható</figcaption>
         </figure>
         <div class="prog-hero__badge" aria-hidden="true"><div class="badge-circle badge-circle--prog"><span class="badge-circle__num">10+</span><span class="badge-circle__label">éves kortól</span></div></div>
@@ -144,22 +145,22 @@
   <!-- ============ prog.kinek ============ -->
   <section class="section section--white" aria-labelledby="kinek-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Kinek ajánljuk?</p>
         <h2 id="kinek-cim">Ha a gyermekük egyre több mindenre mondja, hogy „nem megy”</h2>
       </div>
       <div class="kinek-layout">
         <div>
-          <ul class="check-list">
+          <ul class="check-list" data-reveal-stagger>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Dolgozat előtt nem alszik, és hiába tanult, a padban leblokkol.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Ha szerepelnie kell, inkább beteget jelent.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Nagyon fontos neki, mit gondolnak róla a többiek, és ettől folyton feszült.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Egyre több helyre nem akar elmenni: edzésre, osztálykirándulásra, születésnapra.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Látjuk, hogy szorong, de velünk már nem szívesen beszél róla.</span></li>
           </ul>
-          <p class="kinek-after">Tíz-tizenkét éves kor körül a félelmek gyakran megváltoznak. Előtérbe kerül a kudarctól és a kortársak véleményétől való félelem. Ilyenkor a gyerekek sokszor kerülni kezdik azt, ami szorongást okoz, és a kerülés idővel egyre több mindenre kiterjed. A Merész Macska ebből a körből segít kilépni.</p>
+          <p class="kinek-after" data-reveal>Tíz-tizenkét éves kor körül a félelmek gyakran megváltoznak. Előtérbe kerül a kudarctól és a kortársak véleményétől való félelem. Ilyenkor a gyerekek sokszor kerülni kezdik azt, ami szorongást okoz, és a kerülés idővel egyre több mindenre kiterjed. A Merész Macska ebből a körből segít kilépni.</p>
         </div>
-        <aside class="kinek-aside" aria-labelledby="segit-cim">
+        <aside class="kinek-aside" aria-labelledby="segit-cim" data-reveal>
           <h3 class="chip-label" id="segit-cim">Miben segít?</h3>
           <ul class="chip-list"><li class="chip">vizsgadrukk</li><li class="chip">szereplési félelem</li><li class="chip">állandó aggódás</li><li class="chip">kerülés</li><li class="chip">kortársak véleménye</li><li class="chip">önbizalom</li></ul>
         </aside>
@@ -172,24 +173,24 @@
        Merész Macska saját elemei: eszköztár-kártyák (.toolkit) és a "macska árnyéka oroszlán" kiemelt doboz -->
   <section class="section grid-paper" aria-labelledby="mit-cim">
     <div class="container">
-      <div class="mit-layout" style="grid-template-columns:minmax(0,48rem)">
-        <div>
+      <div class="section-head section-head--split mit-intro" data-reveal>
+        <div class="section-head__title">
           <p class="eyebrow">A programban</p>
           <h2 id="mit-cim">Mit tanulnak a Merész Macska programban?</h2>
-          <p>A Merész Macska a nemzetközileg ismert, kutatásokkal alátámasztott The Coping Cat program magyar változata: kognitív viselkedésterápiás alapokon nyugvó, egyéni foglalkozás.</p>
-          <p>Megtanuljuk felismerni a szorongás testi jeleit és érzékelni, mennyire erősek. Észrevesszük a szorongást megelőző tipikus gondolatokat és az indokolatlan félelmeket, és használni kezdjük a tanult, begyakorolt szorongáscsökkentő módszereket. Ehhez relaxálunk, sokféle szerepjátékot játszunk, fokozatosan hozzászokunk a szorongást keltő helyzetekhez, átalakítjuk az ilyen helyzetekről való gondolkodást, és szorongásnaplót írunk.</p>
         </div>
+        <p>A Merész Macska a nemzetközileg ismert, kutatásokkal alátámasztott The Coping Cat program magyar változata: kognitív viselkedésterápiás alapokon nyugvó, egyéni foglalkozás.</p>
+        <p>Megtanuljuk felismerni a szorongás testi jeleit és érzékelni, mennyire erősek. Észrevesszük a szorongást megelőző tipikus gondolatokat és az indokolatlan félelmeket, és használni kezdjük a tanult, begyakorolt szorongáscsökkentő módszereket. Ehhez relaxálunk, sokféle szerepjátékot játszunk, fokozatosan hozzászokunk a szorongást keltő helyzetekhez, átalakítjuk az ilyen helyzetekről való gondolkodást, és szorongásnaplót írunk.</p>
       </div>
 
-      <h3 class="toolkit-head">Amivel dolgozunk</h3>
-      <ul class="toolkit">
+      <h3 class="toolkit-head" data-reveal>Amivel dolgozunk</h3>
+      <ul class="toolkit" data-reveal-stagger>
         <li class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg><h4>Ellazulás</h4><p>Légző- és lazítógyakorlatok, amelyeket dolgozat előtt vagy egy nehéz reggelen is lehet használni.</p></li>
         <li class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h11v7H8l-3 3v-3H3z"/><path d="M14 9h7v7h-2v3l-3-3h-5v-3"/></svg><h4>Szerepjáték</h4><p>A nehéz helyzeteket először biztonságos keretek között próbáljuk ki.</p></li>
         <li class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M15 3l3 2-3 2"/></svg><h4>Lépésenkénti szembenézés</h4><p>Kis, vállalható lépésekben közelítünk ahhoz, amitől fél. Minden sikerült lépés bátrabbá teszi a következőre.</p></li>
         <li class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5z"/><path d="M8 3v18M11 8h4M11 12h4"/><path d="M21 7v9l-1 2-1-2V7z"/></svg><h4>Szorongásnapló</h4><p>Segít észrevenni, mikor és mitől erősödik a félelem, és mi az, ami már működik ellene.</p></li>
       </ul>
 
-      <figure class="flower-card flower-card--art-lg">
+      <figure class="flower-card flower-card--art-lg" data-reveal>
         <div>
           <h3>Miért pont Merész Macska?</h3>
           <blockquote><p>A név is erről szól: bátornak lenni nem azt jelenti, hogy valaki soha nem fél. Azt jelenti, hogy a félelme mellett is ki mer próbálni valamit. Ezt gyakoroljuk, kis lépésekben.</p></blockquote>
@@ -214,7 +215,7 @@
 
       <!-- A "Mit visz magával a fiatal?", "Így halad a program" és "Egy kis ízelítő" szakasz Margaréta kérésére törölve (2026-10).
            Ezeken a foglalkozásokon nem fotózunk: ide gyerekfotó ne kerüljön. A reális elvárás ide került. -->
-      <div class="realistic">
+      <div class="realistic" data-reveal>
         <img src="assets/svg/ikon-meresz-macska.svg" alt="" width="64" height="64" loading="lazy">
         <p><strong>Reális elvárás:</strong> a félelem nem tűnik el teljesen, és nem is ez a cél. Az a cél, hogy a félelem ne döntsön helyette.</p>
       </div>
@@ -225,11 +226,11 @@
   <!-- ============ prog.gyik ============ -->
   <section class="section section--white" aria-labelledby="gyik-cim">
     <div class="container container--narrow">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Gyakori kérdések</p>
         <h2 id="gyik-cim">Kérdések a Merész Macskáról</h2>
       </div>
-      <div class="faq">
+      <div class="faq" data-reveal-stagger>
         <details id="gyik-mozaik" open>
           <summary>Miben más, mint a MOZAIK?</summary>
           <div><p>A <a href="program-mozaik.html">MOZAIK</a> a kisiskolás korosztálynak szóló, csoportos szorongásoldó foglalkozás. A Merész Macska kognitív viselkedésterápiás alapokon nyugvó, egyéni foglalkozás, ahová 10 és 16 éves kor között várom a gyerekeket.</p></div>
@@ -250,11 +251,11 @@
   <!-- ============ prog.tovabbi ============ -->
   <section class="section grid-paper" aria-labelledby="tovabbi-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Továbbiak</p>
         <h2 id="tovabbi-cim">Ez is érdekelheti</h2>
       </div>
-      <div class="grid grid--3 more-programs">
+      <div class="grid grid--3 more-programs" data-reveal-stagger>
         <article class="card card--program" data-program="szulokonzultacio">
           <img class="card__icon" src="assets/svg/ikon-szulokonzultacio.svg" alt="" width="92" height="92" loading="lazy">
           <h3>Szülőkonzultáció</h3>
