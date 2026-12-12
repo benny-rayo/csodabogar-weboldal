@@ -118,7 +118,7 @@
       <div>
         <a class="back-link" href="programok.html"><!-- @icon nyil -->Programok</a>
         <img class="prog-hero__icon pop" src="assets/svg/ikon-szulokonzultacio.svg" alt="" width="88" height="88">
-        <h1 class="sticker-title rise" id="hero-cim"><span class="is-prog">Szülőkonzultáció,</span> <span class="is-navy">hogy otthon is könnyebb legyen</span></h1>
+        <h1 class="sticker-title rise" id="hero-cim"><span class="is-prog"><span class="hand-underline">Szülőkonzultáció,<svg class="hand-underline__svg el-only" hidden viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M7 18C60 12 118 9 176 11.5S262 19 293 13" pathLength="1"/></svg></span></span> <span class="is-navy">hogy otthon is könnyebb legyen</span></h1>
         <p class="lead rise" style="--d:.12s">Önök ismerik legjobban a gyermeküket. Mi ehhez adunk szakmai hátteret és kézzelfogható ötleteket, legyen szó tanulási nehézségről, viselkedésről, szorongásról vagy ADHD-ról.</p>
         <ul class="facts" aria-label="Gyors tények">
           <li class="fact"><span class="icon-circle"><!-- @icon csoport --></span><span>Kinek: <b>szülőknek</b>, nagyszülőknek, nevelőszülőknek is</span></li>
@@ -132,7 +132,10 @@
           <a class="btn btn--secondary btn--lg" href="kapcsolat.html#urlap">Kérdésem van</a>
         </div>
       </div>
-      <div class="prog-hero__visual">
+      <div class="prog-hero__visual prog-hero__visual--fan">
+        <figure class="polaroid tape tape--blue prog-hero__back el-only" hidden aria-hidden="true">
+          <img src="assets/img/foto/ceruzak-bogre-700.webp" srcset="assets/img/foto/ceruzak-bogre-700.webp 700w, assets/img/foto/ceruzak-bogre-1400.webp 1400w" sizes="(min-width: 900px) 220px, 36vw" width="1400" height="1867" decoding="async" alt="">
+        </figure>
         <figure class="polaroid tape tape--pink tilt-r">
           <img src="assets/img/foto/pihenosarok-fotel-parnak-700.webp" srcset="assets/img/foto/pihenosarok-fotel-parnak-700.webp 700w, assets/img/foto/pihenosarok-fotel-parnak-1400.webp 1400w" sizes="(min-width: 900px) 520px, 90vw" width="1400" height="1867" fetchpriority="high" alt="Narancssárga fotel és puha párnák a műhely csendes sarkában">
           <figcaption>üljünk le egy teára</figcaption>
@@ -148,13 +151,13 @@
        Szülőkonzultáció saját elemei: a szülői mondatok beszélgetés-buborékokként (.bubbles), és a "minek kellek?" párbeszéd (.chat) -->
   <section class="section section--white" aria-labelledby="kinek-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Kinek ajánljuk?</p>
         <h2 id="kinek-cim">Ha otthon valami elakadt</h2>
       </div>
       <div class="kinek-layout">
         <div>
-          <ul class="bubbles">
+          <ul class="bubbles" data-reveal-stagger>
             <li>A tanító néni szinte mindennap ír, és már nem tudom, mit csináljak.</li>
             <li>Esténként a házi feladat veszekedésbe fullad.</li>
             <li>Úgy érzem, mindent kipróbáltam, és semmi nem működik.</li>
@@ -163,13 +166,13 @@
             <li>A párommal másképp látjuk a helyzetet, jó lenne egy külső, szakmai szem.</li>
           </ul>
         </div>
-        <aside class="kinek-aside" aria-labelledby="segit-cim">
+        <aside class="kinek-aside" aria-labelledby="segit-cim" data-reveal>
           <h3 class="chip-label" id="segit-cim">Miben segít?</h3>
           <ul class="chip-list"><li class="chip">tanulási nehézség</li><li class="chip">házi feladat</li><li class="chip">viselkedés</li><li class="chip">ADHD a hétköznapokban</li><li class="chip">szakértői vélemény</li><li class="chip">szorongás</li><li class="chip">nevelési kérdések</li></ul>
         </aside>
       </div>
 
-      <div class="chat">
+      <div class="chat" data-reveal>
         <div class="chat__q"><span class="chat__who">Sok szülő kérdezi</span><h3>„A gyerekkel van baj, én minek kellek?”</h3></div>
         <div class="chat__a"><img src="assets/svg/kabala-ulo.svg" alt="" width="56" height="57" loading="lazy"><div><span class="chat__who">A válaszunk</span><p>Sok szülő felteszi ezt a kérdést, és teljesen jogos. A gyermek a hét nagy részét Önökkel tölti, és amit a foglalkozáson elkezdünk, az otthon erősödik meg igazán. Ha értik, mi történik a gyermekükben, és van néhány jól bevált eszközük, az legalább annyit segít, mint maga a fejlesztés. A konzultáción senki nem vizsgáztatja Önöket. Együtt gondolkodunk.</p></div></div>
       </div>
@@ -181,11 +184,11 @@
        Szülőkonzultáció: hosszú leírás helyett 6 témakártya (.topics) -->
   <section class="section grid-paper" aria-labelledby="mit-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Miről beszélgetünk?</p>
         <h2 id="mit-cim">Témák, amelyekben segítünk</h2>
       </div>
-      <ul class="topics">
+      <ul class="topics" data-reveal-stagger>
         <li class="topic"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5c3-1.5 6-1.5 9 .5v14c-3-2-6-2-9-.5zM21 5c-3-1.5-6-1.5-9 .5v14c3-2 6-2 9-.5z"/></svg></span><h3>Tanulási nehézség, tanulási zavar</h3><p>Mit jelent a diszlexia vagy a diszgráfia a mindennapokban, és hogyan lehet otthon úgy gyakorolni, hogy ne fájjon senkinek.</p></li>
         <li class="topic"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Gyógypedagógiai tanácsadás</h3><p>Ha van szakértői véleményük, segítünk megérteni és megvalósítani a javaslatait.</p></li>
         <li class="topic"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h3>Viselkedésrendezés</h3><p>Dühkitörések, szabályszegés, reggeli és esti harcok. Közösen keresünk olyan kereteket, amelyek az Önök családjában működnek.</p></li>
@@ -202,11 +205,11 @@
     <img class="deco drift deco--hide-sm" src="assets/svg/felho.svg" alt="" width="140" height="84" style="width:140px;left:5%;top:70px">
     <img class="deco drift deco--hide-sm" src="assets/svg/felho.svg" alt="" width="100" height="60" style="width:100px;right:10%;top:60px;--drift-dur:32s">
     <div class="container">
-      <div class="section-head section-head--center">
+      <div class="section-head section-head--center" data-reveal>
         <p class="eyebrow">Amit hazavisznek</p>
         <h2 id="eredmeny-cim">Amivel Önök hazamennek</h2>
       </div>
-      <ul class="gain-grid">
+      <ul class="gain-grid" data-reveal-stagger>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/level.svg" alt="" width="32" height="32" loading="lazy"></span><span>Jobban értik, mi áll a gyermek viselkedése vagy tanulási nehézsége mögött</span></li>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/csillag.svg" alt="" width="32" height="32" loading="lazy"></span><span>Kapnak néhány konkrét ötletet, amit már aznap este ki lehet próbálni</span></li>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/papirrepulo.svg" alt="" width="32" height="32" loading="lazy"></span><span>Tudják, mire figyeljenek, és mikor érdemes továbblépni (például vizsgálatot kérni)</span></li>
@@ -220,11 +223,11 @@
   <!-- ============ prog.menet ============ -->
   <section class="section section--white" aria-labelledby="menet-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">A folyamat</p>
         <h2 id="menet-cim">Hogyan zajlik egy konzultáció?</h2>
       </div>
-        <ol class="steps steps--prog">
+        <ol class="steps steps--prog steps--trail" data-reveal-stagger>
           <li><h4>Időpont egyeztetése</h4><p>Telefonon vagy e-mailben. Röviden elmondják, miről szeretnének beszélni.</p></li>
           <li><h4>Beszélgetés</h4><p>Meghallgatjuk Önöket. Ha van, hozzák el a füzeteket, rajzokat, az óvodai vagy iskolai jellemzést, a szakértői véleményt.</p></li>
           <li><h4>Javaslatok</h4><p>Közösen kitaláljuk, mi legyen az első lépés otthon, és kell-e más is: felmérés, fejlesztés, csoport.</p></li>
@@ -237,11 +240,11 @@
   <!-- ============ prog.galeria ============ -->
   <section class="section grid-paper" aria-labelledby="galeria-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Képekben</p>
         <h2 id="galeria-cim">A műhely, ahol beszélgetünk</h2>
       </div>
-      <ul class="mini-gallery mini-gallery--3" data-lightbox>
+      <ul class="mini-gallery mini-gallery--3" data-lightbox data-reveal-stagger="photo">
         <li><figure class="polaroid tape"><button class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/ceruzak-bogre-1400.webp" data-caption="A műhely asztala" style="border-radius:2px;box-shadow:none"><img src="assets/img/foto/ceruzak-bogre-700.webp" srcset="assets/img/foto/ceruzak-bogre-700.webp 700w, assets/img/foto/ceruzak-bogre-1400.webp 1400w" sizes="(min-width: 900px) 260px, 45vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Színes ceruzák egy virágos bögrében a műhely asztalán"></button><figcaption>itt beszélgetünk</figcaption></figure></li>
         <li><figure class="polaroid tape tape--blue"><button class="mosaic__item" type="button" data-lightbox-item data-caption="Szakkönyvek és fejlesztő eszközök a műhelyben" style="border-radius:2px;box-shadow:none"><span class="photo-placeholder photo-placeholder--sm" style="--ratio:1"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: polc szakkönyvekkel és fejlesztő játékokkal</span></span></button><figcaption>a polcunk</figcaption></figure></li>
         <li><figure class="polaroid tape tape--green"><button class="mosaic__item" type="button" data-lightbox-item data-caption="Píri Margaréta szülőkonzultáció közben" style="border-radius:2px;box-shadow:none"><span class="photo-placeholder photo-placeholder--sm" style="--ratio:1"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: Margaréta jegyzetel, barátságos arccal</span></span></button><figcaption>Margaréta</figcaption></figure></li>
@@ -253,11 +256,11 @@
   <!-- ============ prog.gyik ============ -->
   <section class="section section--white" aria-labelledby="gyik-cim">
     <div class="container container--narrow">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Gyakori kérdések</p>
         <h2 id="gyik-cim">Kérdések a szülőkonzultációról</h2>
       </div>
-      <div class="faq">
+      <div class="faq" data-reveal-stagger>
         <details id="gyik-fejlesztes-mellett" open>
           <summary>A gyermekünk már jár hozzánk fejlesztésre. Akkor is kérhetünk konzultációt?</summary>
           <div><p>Igen, és érdemes is. A fejlesztés mellett a szülői beszélgetés segít, hogy az otthon és a foglalkozás egy irányba mutasson.</p></div>
@@ -282,11 +285,11 @@
   <!-- ============ prog.tovabbi ============ -->
   <section class="section grid-paper" aria-labelledby="tovabbi-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Továbbiak</p>
         <h2 id="tovabbi-cim">Ez is érdekelheti</h2>
       </div>
-      <div class="grid grid--3 more-programs">
+      <div class="grid grid--3 more-programs" data-reveal-stagger>
         <article class="card card--program" data-program="egyeni-fejlesztes">
           <img class="card__icon" src="assets/svg/ikon-egyeni-fejlesztes.svg" alt="" width="92" height="92" loading="lazy">
           <h3>Egyéni fejlesztés</h3>

@@ -19,7 +19,7 @@
 }
 </script>
 </head>
-<body>
+<body data-page="programok">
 <!-- @include header active="programok" -->
 
 <main id="tartalom" tabindex="-1">
@@ -32,7 +32,7 @@
       <div class="page-hero__text">
         <svg class="page-hero__trail" viewBox="0 0 220 70" aria-hidden="true"><path class="flight-trail" d="M4,62 C50,58 60,14 110,24 S170,58 200,20"/></svg>
         <p class="eyebrow rise" style="margin-top:2.5rem">Programjaink</p>
-        <h1 class="sticker-title rise" id="hero-cim"><span>Minden gyerek más,</span> <span class="is-navy">ezért nálunk nincs két egyforma fejlesztés</span></h1>
+        <h1 class="sticker-title rise" id="hero-cim"><span>Minden gyerek <span class="hand-underline">más,<svg class="hand-underline__svg el-only" hidden viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M7 18C60 12 118 9 176 11.5S262 19 293 13" pathLength="1"/></svg></span></span> <span class="is-navy">ezért nálunk nincs két egyforma fejlesztés</span></h1>
         <p class="lead rise" style="--d:.12s">Egyéni foglalkozás, kis csoport, kutyás délután vagy nyári tábor a tó mellett. Hét program 5-16 éves gyerekeknek és a szüleiknek, Tatán. Ha nem tudják eldönteni, melyik a jó, segítünk.</p>
         <div class="cluster btn-row rise" style="--d:.2s">
           <a class="btn btn--primary btn--lg" href="#valasztas">Segítsenek választani</a>
@@ -70,7 +70,7 @@
 
       <ul class="prog-list" id="programlista">
         <!-- 1. Egyéni fejlesztés -->
-        <li class="card prog-row" data-program="egyeni-fejlesztes" data-tags="ovodas kisiskolas nagyobb">
+        <li class="card prog-row" data-program="egyeni-fejlesztes" data-tags="ovodas kisiskolas nagyobb" data-reveal>
           <div class="prog-row__media">
             <figure class="polaroid tape tape--blue">
               <img src="assets/img/foto/egyeni-formak-feladatlap-700.webp" srcset="assets/img/foto/egyeni-formak-feladatlap-700.webp 700w, assets/img/foto/egyeni-formak-feladatlap-1400.webp 1170w" sizes="(min-width: 900px) 430px, 88vw" width="1170" height="877" loading="lazy" decoding="async" alt="Gyerekkezek színes formákat válogatnak egy feladatlapon">
@@ -91,7 +91,7 @@
           </div>
         </li>
         <!-- 2. Iskolaelőkészítő -->
-        <li class="card prog-row" data-program="iskolaelokeszites" data-tags="ovodas">
+        <li class="card prog-row" data-program="iskolaelokeszites" data-tags="ovodas" data-reveal>
           <div class="prog-row__media">
             <figure class="polaroid tape">
               <img src="assets/img/foto/iskolaelokeszito-golyos-szamolo-700.webp" srcset="assets/img/foto/iskolaelokeszito-golyos-szamolo-700.webp 700w, assets/img/foto/iskolaelokeszito-golyos-szamolo-1400.webp 1229w" sizes="(min-width: 900px) 430px, 88vw" width="1229" height="1075" loading="lazy" decoding="async" alt="Színes golyós számoló és számkártya az asztalon, egy gyerekkéz dolgozik">
@@ -111,7 +111,7 @@
           </div>
         </li>
         <!-- 3. MOZAIK -->
-        <li class="card prog-row" data-program="mozaik" data-tags="kisiskolas">
+        <li class="card prog-row" data-program="mozaik" data-tags="kisiskolas" data-reveal>
           <div class="prog-row__media">
             <figure class="polaroid tape tape--pink">
               <img src="assets/img/foto/mozaik-uvegfestes-kezek-700.webp" srcset="assets/img/foto/mozaik-uvegfestes-kezek-700.webp 700w, assets/img/foto/mozaik-uvegfestes-kezek-1400.webp 768w" sizes="(min-width: 900px) 430px, 88vw" width="768" height="1024" loading="lazy" decoding="async" alt="Üveglapra festett színes formák, a MOZAIK csoport közös erdője">
@@ -133,7 +133,7 @@
           </div>
         </li>
         <!-- 4. Merész Macska -->
-        <li class="card prog-row" data-program="meresz-macska" data-tags="kisiskolas nagyobb">
+        <li class="card prog-row" data-program="meresz-macska" data-tags="kisiskolas nagyobb" data-reveal>
           <div class="prog-row__media">
             <figure class="polaroid tape tape--green">
               <div class="photo-placeholder"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Illusztráció vagy semleges kép (ezeken a foglalkozásokon nem fotózunk gyerekeket)</span></div>
@@ -155,7 +155,7 @@
           </div>
         </li>
         <!-- 5. Kutyás foglalkozások -->
-        <li class="card prog-row" data-program="kutyas-foglalkozasok" data-tags="ovodas kisiskolas">
+        <li class="card prog-row" data-program="kutyas-foglalkozasok" data-tags="ovodas kisiskolas" data-reveal>
           <div class="prog-row__media">
             <figure class="polaroid tape tape--blue">
               <img src="assets/img/foto/zafir-tabor-polok-700.webp" srcset="assets/img/foto/zafir-tabor-polok-700.webp 700w, assets/img/foto/zafir-tabor-polok-1400.webp 1331w" sizes="(min-width: 900px) 430px, 88vw" width="1331" height="1305" loading="lazy" decoding="async" alt="Zafír, a terápiás golden retriever a gyerekek között fekszik">
@@ -176,7 +176,7 @@
           </div>
         </li>
         <!-- 6. Barátságtábor -->
-        <li class="card prog-row" data-program="baratsagtabor" data-tags="kisiskolas nagyobb nyar">
+        <li class="card prog-row" data-program="baratsagtabor" data-tags="kisiskolas nagyobb nyar" data-reveal>
           <div class="prog-row__media">
             <figure class="polaroid tape">
               <img src="assets/img/foto/tabor-polok-kanalak-700.webp" srcset="assets/img/foto/tabor-polok-kanalak-700.webp 700w, assets/img/foto/tabor-polok-kanalak-1400.webp 1044w" sizes="(min-width: 900px) 430px, 88vw" width="1044" height="1024" loading="lazy" decoding="async" alt="Gyerekek katicás Csodabogár-pólóban kanalas ügyességi játékot játszanak">
@@ -198,7 +198,7 @@
           </div>
         </li>
         <!-- 7. Szülőkonzultáció -->
-        <li class="card prog-row" data-program="szulokonzultacio" data-tags="szulo">
+        <li class="card prog-row" data-program="szulokonzultacio" data-tags="szulo" data-reveal>
           <div class="prog-row__media">
             <figure class="polaroid tape tape--pink">
               <img src="assets/img/foto/pihenosarok-fotel-parnak-700.webp" srcset="assets/img/foto/pihenosarok-fotel-parnak-700.webp 700w, assets/img/foto/pihenosarok-fotel-parnak-1400.webp 1400w" sizes="(min-width: 900px) 430px, 88vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Narancssárga fotel és puha párnák a műhely csendes sarkában">
@@ -225,7 +225,7 @@
   <!-- ============ programok.nemtudom ============ -->
   <section class="section grid-paper" id="valasztas" aria-labelledby="valasztas-cim" style="padding-top:0">
     <div class="container">
-      <div class="card card--paper tape tape--green choose-box">
+      <div class="card card--paper tape tape--green choose-box" data-reveal>
         <img src="assets/svg/kabala-olvaso.svg" alt="" width="140" height="143" loading="lazy">
         <div>
           <p class="eyebrow">Segítünk választani</p>

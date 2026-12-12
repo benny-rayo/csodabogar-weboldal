@@ -118,7 +118,7 @@
       <div>
         <a class="back-link" href="programok.html"><!-- @icon nyil -->Programok</a>
         <img class="prog-hero__icon pop" src="assets/svg/ikon-iskolaelokeszites.svg" alt="" width="88" height="88">
-        <h1 class="sticker-title rise" id="hero-cim"><span class="is-prog">Iskolaelőkészítő,</span> <span class="is-navy">hogy az első osztály sikerélménnyel induljon</span></h1>
+        <h1 class="sticker-title rise" id="hero-cim"><span class="is-prog"><span class="hand-underline">Iskolaelőkészítő,<svg class="hand-underline__svg el-only" hidden viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M7 18C60 12 118 9 176 11.5S262 19 293 13" pathLength="1"/></svg></span></span> <span class="is-navy">hogy az első osztály sikerélménnyel induljon</span></h1>
         <p class="lead rise" style="--d:.12s">Egyéni, komplex fejlesztő foglalkozások nagycsoportos óvodásoknak. Játékosan fejlesztjük azokat a képességeket, amelyekre az iskolapadban szükség lesz: a figyelmet, a kéz ügyességét, a beszédet, a szociális készségek közül pedig a türelmet és a kitartást, amellyel egy feladatot végig lehet csinálni. A foglalkozásokat képességfelmérés előzi meg.</p>
         <ul class="facts" aria-label="Gyors tények">
           <li class="fact"><span class="icon-circle"><!-- @icon csoport --></span><span>Korosztály: <b>nagycsoportos óvodások</b>, az iskolakezdés előtti évben</span></li>
@@ -132,7 +132,10 @@
           <a class="btn btn--secondary btn--lg" href="kapcsolat.html#urlap">Kérdésem van</a>
         </div>
       </div>
-      <div class="prog-hero__visual prog-hero__visual--pencil">
+      <div class="prog-hero__visual prog-hero__visual--pencil prog-hero__visual--fan">
+        <figure class="polaroid tape tape--green prog-hero__back el-only" hidden aria-hidden="true">
+          <img src="assets/img/foto/iskolaelokeszito-golyos-szamolo-700.webp" srcset="assets/img/foto/iskolaelokeszito-golyos-szamolo-700.webp 700w, assets/img/foto/iskolaelokeszito-golyos-szamolo-1400.webp 1229w" sizes="(min-width: 900px) 220px, 36vw" width="1229" height="1075" decoding="async" alt="">
+        </figure>
         <figure class="polaroid tape tilt-r">
           <img src="assets/img/ceruzas-fiu-700.webp" srcset="assets/img/ceruzas-fiu-700.webp 700w, assets/img/ceruzas-fiu.webp 1400w" sizes="(min-width: 900px) 520px, 90vw" width="1400" height="747" fetchpriority="high" alt="Iskolaelőkészítő foglalkozás nagycsoportos óvodásoknak Tatán: szemüveges kisfiú repül egy nagy ceruzán, körülötte betűk és számok (illusztráció)">
           <figcaption>indulhat a suli!</figcaption>
@@ -147,13 +150,13 @@
   <!-- ============ prog.kinek ============ -->
   <section class="section section--white" aria-labelledby="kinek-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Kinek ajánljuk?</p>
         <h2 id="kinek-cim">Ha ezek a mondatok elhangzottak már otthon</h2>
       </div>
       <div class="kinek-layout">
         <div>
-          <ul class="check-list">
+          <ul class="check-list" data-reveal-stagger>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Nem tudjuk eldönteni, menjen-e iskolába, vagy maradjon még egy évet az óvodában.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Nyári születésű, és bizonytalanok vagyunk, elég érett-e már.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Okos, sokat kérdez, de egy feladat fölött pár percnél tovább nem ül meg.</span></li>
@@ -162,9 +165,9 @@
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Az óvónő azt mondta, jó lenne még fejleszteni egy kicsit.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Szeretnénk, ha könnyebben indulna az iskola, mint amire most számítunk.</span></li>
           </ul>
-          <p class="kinek-after">A nagycsoportos év sok családnak izgalmas és kicsit szorongató is. Nem kell egyedül eldönteniük semmit. Megnézzük, hol tart most a gyermek, és együtt gondolkodunk.</p>
+          <p class="kinek-after" data-reveal>A nagycsoportos év sok családnak izgalmas és kicsit szorongató is. Nem kell egyedül eldönteniük semmit. Megnézzük, hol tart most a gyermek, és együtt gondolkodunk.</p>
         </div>
-        <aside class="kinek-aside" aria-labelledby="segit-cim">
+        <aside class="kinek-aside" aria-labelledby="segit-cim" data-reveal>
           <h3 class="chip-label" id="segit-cim">Miben segít?</h3>
           <ul class="chip-list"><li class="chip">iskolaérettség</li><li class="chip">figyelem</li><li class="chip">ceruzafogás</li><li class="chip">beszédhallás</li><li class="chip">ritmusérzék</li><li class="chip">szabálytartás</li><li class="chip">kitartás</li><li class="chip">kudarctűrés</li></ul>
         </aside>
@@ -178,15 +181,15 @@
   <section class="section grid-paper" aria-labelledby="mit-cim">
     <div class="container">
       <div class="mit-layout">
-        <div>
+        <div data-reveal>
           <p class="eyebrow">A foglalkozásokon</p>
           <h2 id="mit-cim">Mit csinálunk az iskolaelőkészítőn?</h2>
           <p>Az első osztály anyagát előre nem tanuljuk meg. Azokat a képességeket erősítjük, amelyekre az olvasás, az írás és a számolás tanulása épül, hogy amikor szeptemberben elindul a betűtanulás, a gyermek alapjai már stabilak legyenek.</p>
           <p>A foglalkozások játékosak, de mindegyik mögött tudatos cél áll. Mozgunk, mondókázunk, ritmust tapsolunk, fűzünk, rajzolunk, formákat és hangokat keresünk. Közben a gyermek megtanulja kivárni a sorát, végigcsinálni egy feladatot, és elviselni, ha valami elsőre nem sikerül.</p>
           <p>Mivel egyéni foglalkozásról van szó, a gyermek tempójához igazodunk. Ami már jól megy neki, arra építünk, és ott időzünk többet, ahol még bizonytalan.</p>
-          <p>Az iskolaelőkészítő a diszlexia megelőzésének is jó ideje. Ha a nagycsoportban megerősödik a beszédhallás, a ritmusérzék és a téri tájékozódás, sokkal könnyebben megy majd az olvasás.</p>
+          <p class="mit-note">Az iskolaelőkészítő a diszlexia megelőzésének is jó ideje. Ha a nagycsoportban megerősödik a beszédhallás, a ritmusérzék és a téri tájékozódás, sokkal könnyebben megy majd az olvasás.</p>
         </div>
-        <div class="mit-aside">
+        <div class="mit-aside" data-reveal="photo">
           <figure class="card card--quote quote-card">
             <p class="chip-label" style="color:var(--prog-ink)">Egy édesanya írta</p>
             <blockquote><p>„Egy évig jártunk a Csodabogárhoz, hogy felkészítsék a fiamat a sulira. [...] Az iskolát elkezdte tele sikerélménnyel. Félévi bizonyítványa is kitűnő lett.”</p></blockquote>
@@ -199,7 +202,7 @@
         </div>
       </div>
 
-      <div class="flower-card">
+      <div class="flower-card" data-reveal>
         <div>
           <h3>Menjen iskolába, vagy maradjon még egy évet?</h3>
           <p>Ez az egyik legnehezebb döntés a nagycsoportos évben. Az iskolaérettség a betűk és a számok ismereténél sokkal többről szól: arról is, tud-e a gyermek figyelni, kivárni, szabályt követni és elviselni egy kudarcot. Segítünk felmérni, hol tart most a gyermek, és átbeszéljük Önökkel, mit jelent ez a döntés szempontjából.</p>
@@ -220,11 +223,11 @@
     <img class="deco drift deco--hide-sm" src="assets/svg/felho.svg" alt="" width="100" height="60" style="width:100px;right:22%;bottom:40px;--drift-dur:32s">
     <img class="deco float deco--hide-sm" src="assets/svg/papirrepulo.svg" alt="" width="110" height="70" style="width:110px;right:5%;top:60px;--r0:-6deg;--r1:2deg">
     <div class="container">
-      <div class="section-head section-head--center">
+      <div class="section-head section-head--center" data-reveal>
         <p class="eyebrow">Amit hazavisz</p>
         <h2 id="eredmeny-cim">Amivel a gyermek az iskolába indul</h2>
       </div>
-      <ul class="gain-grid">
+      <ul class="gain-grid" data-reveal-stagger>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/csillag.svg" alt="" width="32" height="32" loading="lazy"></span><span>Hosszabb ideig tud figyelni, és végig tud csinálni egy feladatot</span></li>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/ikon-iskolaelokeszites.svg" alt="" width="32" height="32" loading="lazy"></span><span>Lazábban, helyesen fogja a ceruzát</span></li>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/ikon-szulokonzultacio.svg" alt="" width="32" height="32" loading="lazy"></span><span>Jobban hallja a hangokat a szavakban, ez az olvasás alapja</span></li>
@@ -232,7 +235,7 @@
         <li class="gain"><span class="icon-circle"><img src="assets/svg/sziv.svg" alt="" width="32" height="32" loading="lazy"></span><span>Könnyebben elviseli, ha valami elsőre nem sikerül</span></li>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/kabala-repulo.svg" alt="" width="32" height="32" loading="lazy"></span><span>Kíváncsian és bátran várja az iskolát</span></li>
       </ul>
-      <div class="realistic">
+      <div class="realistic" data-reveal>
         <img src="assets/svg/kabala-ulo.svg" alt="" width="64" height="65" loading="lazy">
         <p><strong>Önöknek:</strong> tisztább képet arról, hol tart a gyermek, és segítséget a „menjen vagy maradjon” döntéshez.</p>
       </div>
@@ -244,12 +247,12 @@
        Iskolaelőkészítő saját eleme: ceruzavonal a lépések fölött (.pencil-line) -->
   <section class="section section--white" aria-labelledby="menet-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">A folyamat</p>
         <h2 id="menet-cim">Így halad az iskolaelőkészítő</h2>
       </div>
-      <div class="pencil-line" aria-hidden="true"><svg viewBox="0 0 172 40" aria-hidden="true" focusable="false"><path d="M2 20 36 4h100v32H36z" fill="#F6D7A8" stroke="#16131C" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 20l11-5.2v10.4z" fill="#3B2416"/><rect x="36" y="4" width="100" height="32" fill="#FFD23F" stroke="#16131C" stroke-width="2.5"/><path d="M36 15h100M36 25h100" stroke="#E0A800" stroke-width="2"/><rect x="136" y="4" width="14" height="32" fill="#C9D3DC" stroke="#16131C" stroke-width="2.5"/><path d="M141 4v32M145 4v32" stroke="#9AA8B5" stroke-width="1.5"/><path d="M150 4h12a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-12z" fill="#FF7F9E" stroke="#16131C" stroke-width="2.5"/></svg></div>
-        <ol class="steps steps--prog">
+      <div class="pencil-line" aria-hidden="true" data-reveal><svg viewBox="0 0 172 40" aria-hidden="true" focusable="false"><path d="M2 20 36 4h100v32H36z" fill="#F6D7A8" stroke="#16131C" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 20l11-5.2v10.4z" fill="#3B2416"/><rect x="36" y="4" width="100" height="32" fill="#FFD23F" stroke="#16131C" stroke-width="2.5"/><path d="M36 15h100M36 25h100" stroke="#E0A800" stroke-width="2"/><rect x="136" y="4" width="14" height="32" fill="#C9D3DC" stroke="#16131C" stroke-width="2.5"/><path d="M141 4v32M145 4v32" stroke="#9AA8B5" stroke-width="1.5"/><path d="M150 4h12a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-12z" fill="#FF7F9E" stroke="#16131C" stroke-width="2.5"/></svg></div>
+        <ol class="steps steps--prog" data-reveal-stagger>
           <li><h4>Ismerkedés</h4><p>Beszélgetünk Önökkel arról, mit tapasztalnak otthon és az óvodában.</p></li>
           <li><h4>Játékos felmérés</h4><p>Három alkalommal, alkalmanként 45 percben megnézzük, mi megy már könnyen, és mi az, amiben még segítség kell.</p></li>
           <li><h4>Rendszeres egyéni foglalkozások</h4><p>Hetente egyszer vagy kétszer, alkalmanként 45 percben. A gyakoriságot és az ütemtervet a képességfelmérés eredménye és az Önökkel közös beszélgetés alapján határozzuk meg.</p></li>
@@ -262,11 +265,11 @@
   <!-- ============ prog.galeria ============ -->
   <section class="section grid-paper" aria-labelledby="galeria-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Képekben</p>
         <h2 id="galeria-cim">Egy kis ízelítő</h2>
       </div>
-      <ul class="mini-gallery" data-lightbox>
+      <ul class="mini-gallery" data-lightbox data-reveal-stagger="photo">
         <li><figure class="polaroid tape"><button class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/matricazas-felulrol-1400.webp" data-caption="Matricás feladat iskolaelőkészítőn" style="border-radius:2px;box-shadow:none"><img src="assets/img/foto/matricazas-felulrol-700.webp" srcset="assets/img/foto/matricazas-felulrol-700.webp 700w, assets/img/foto/matricazas-felulrol-1400.webp 1400w" sizes="(min-width: 900px) 260px, 45vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Gyerek matricás feladatot old meg egy csíptetős táblán, felülről fotózva"></button><figcaption>matricázunk</figcaption></figure></li>
         <li><figure class="polaroid tape tape--blue"><button class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/iskolaelokeszito-hajgumi-ujjak-1400.webp" data-caption="Színes gumik az ujjakon, a kéz ügyességéért" style="border-radius:2px;box-shadow:none"><img src="assets/img/foto/iskolaelokeszito-hajgumi-ujjak-700.webp" srcset="assets/img/foto/iskolaelokeszito-hajgumi-ujjak-700.webp 700w, assets/img/foto/iskolaelokeszito-hajgumi-ujjak-1400.webp 1316w" sizes="(min-width: 900px) 260px, 45vw" width="1316" height="640" loading="lazy" decoding="async" alt="Színes gumik egy gyerek ujjain, mellette a kirakandó minta"></button><figcaption>színes gumik</figcaption></figure></li>
         <li><figure class="polaroid tape tape--green"><button class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/iskolaelokeszito-tarsasjatek-kezek-1400.webp" data-caption="Képes társasjáték az iskolaelőkészítőn" style="border-radius:2px;box-shadow:none"><img src="assets/img/foto/iskolaelokeszito-tarsasjatek-kezek-700.webp" srcset="assets/img/foto/iskolaelokeszito-tarsasjatek-kezek-700.webp 700w, assets/img/foto/iskolaelokeszito-tarsasjatek-kezek-1400.webp 1170w" sizes="(min-width: 900px) 260px, 45vw" width="1170" height="499" loading="lazy" decoding="async" alt="Képes társasjáték színes korongokkal, gyerekkezek bábukat tesznek rá"></button><figcaption>társasjáték</figcaption></figure></li>
@@ -279,11 +282,11 @@
   <!-- ============ prog.gyik ============ -->
   <section class="section section--white" aria-labelledby="gyik-cim">
     <div class="container container--narrow">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Gyakori kérdések</p>
         <h2 id="gyik-cim">Kérdések az iskolaelőkészítőről</h2>
       </div>
-      <div class="faq">
+      <div class="faq" data-reveal-stagger>
         <details id="gyik-mikor" open>
           <summary>Mikor érdemes elkezdeni?</summary>
           <div><p>Leginkább a nagycsoportos év elején, hogy legyen idő a lassú, nyugodt haladásra. Ha később jutnak el hozzánk, akkor is érdemes jelentkezni, mert néhány hónap is sokat számít. <mark class="todo" title="ELLENŐRIZENDŐ: mikor érdemes elkezdeni, így fogalmazna-e Margaréta">Ellenőrizendő: kezdés</mark></p></div>
@@ -308,11 +311,11 @@
   <!-- ============ prog.tovabbi ============ -->
   <section class="section grid-paper" aria-labelledby="tovabbi-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Továbbiak</p>
         <h2 id="tovabbi-cim">Ez is érdekelheti</h2>
       </div>
-      <div class="grid grid--3 more-programs">
+      <div class="grid grid--3 more-programs" data-reveal-stagger>
         <article class="card card--program" data-program="kutyas-foglalkozasok">
           <img class="card__icon" src="assets/svg/ikon-kutyas-foglalkozas.svg" alt="" width="92" height="92" loading="lazy">
           <h3>Kutyás foglalkozások Zafírral</h3>

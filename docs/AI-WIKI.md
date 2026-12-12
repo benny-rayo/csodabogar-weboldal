@@ -29,6 +29,7 @@ A projekt „emlékezete”. Minden munkamenet ezzel kezd (a `CLAUDE.md` után),
 | Stílus, JS | `public/assets/css/site.css` (új CSS a végére), `public/assets/js/site.js` |
 | Űrlap-függvény, tesztjei | `api/kapcsolat.js`, `tests/kapcsolat.test.js` |
 | Vercel-projekt adatai | ez a fájl, 6. |
+| „Elevated” design-ráncfelvarrás (csak a `claude/elevated-design` mellékágon): spec, minták, visszavonás | `docs/elevated-design.md`; réteg: `public/assets/css/elevated.css`, `public/assets/js/elevated.js` |
 
 ---
 
@@ -131,6 +132,8 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 | 2026-12-12 (6.) | Üres válasz = a cetli marad, a gyerekarcos képek (az egy engedélyezett kivételével) nem kerülnek ki | Ne találjunk ki tényt; engedély nélkül nincs gyerekarc. |
 | 2026-12-12 (6.) | Kapcsolat oldalon Margó hangja egyes szám első személy | Margó kérte (KA-11: „segítségére leszek”). A GYIK közös válaszai többes számban maradtak; ha az egész oldalt egyes számba akarja, külön kérni. |
 | 2026-12-12 (6.) | A `hianyzo_adatok.py` a HTML-kommentekben lévő minta-cetliket nem számolja | A MOZAIK forráskommentje hamis tételeket adott a listába. |
+| 2026-12-12 (7.) | Az „elevated” design külön mellékágon (`claude/elevated-design`) készül, a fő ág és Margó demója érintetlen | A felhasználó kérte: ha nem tetszik, nem használja. A Vercel külön előnézeti linket ad az ágnak (csak bejelentkezéssel látható). |
+| 2026-12-12 (7.) | Az elevated kinézet külön réteg: `elevated.css` + `elevated.js`, a `head.html` egy sora tölti be; a `site.css`/`site.js` változatlan | Könnyű értékelni és visszavonni; a mozgás progresszív kiegészítés (JS nélkül és reduced motion mellett teljes, statikus oldal). Szöveg egy betű sem változott. |
 | 2026-12-07 (5.) | Végzettséglista jelölése egységes: `<span class="creds__text">cím <small>részlet</small></span>` (Főoldal + Rólunk) | Két agent eltérő CSS-t írt ugyanarra; egy jelölés, egy szabály. |
 
 ---
@@ -156,6 +159,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - **Gmail-csatolmány letöltés:** `mcp__Gmail__download_gmail_attachment` (ToolSearch-csel töltendő be); az üzenet-id-k a `docs/fotok.md`-ben.
 - **Az ügyfél töredékes kérései:** először egy subagent kigyűjti tételenként (Hol / Mit kér / Teendő / Bizonytalan) egy `docs/` fájlba, a végrehajtók csak a saját soraikat olvassák (`sed -n`). Ez sok kontextust spórolt.
 - **Kérdőív-kör (docx oda-vissza):** a kérdések sorszámot kapnak (K-1, R-3...), a docx-generátor a repóban van (`src/kerdoiv/`), a visszaküldött fájlból python-docx-szel sorszám szerint kinyerhetők a válaszok (`docs/valaszok-...md`). A subagentek az awk-mintával csak a saját soraikat olvassák. Egy válasz gyakran több oldalt érint (ár, Klára, végzettség): a közös tényeket a briefben előre ki kell emelni, és a fő munkamenetnek a csoportok közötti hatásokat (pl. ugyanaz az idézet több oldalon) ellenőriznie kell.
+- **Párhuzamos agentek közös CSS-fájllal (7. munkamenet):** mindegyik a saját scratchpad-CSS-ébe ír, teszteléshez ideiglenesen `/* TMP-X START/END */` blokkba másolja az `elevated.css` végére, és utána kitörli. A fő munkamenet fűzi be a végleges blokkokat. Ha egy agent már kész, a másik még dolgozik, a kész rész git-plumbinggal commitolható úgy, hogy a félkész TMP-blokk ne kerüljön be (`git hash-object -w` a HEAD + kész CSS fájlra, majd `git update-index --cacheinfo`). A programoldal-sablon közös rétegeinél a sorrend számít (C-K a B-K előtt).
 - **Python-szkripttel szerkesztett wiki:** szerkesztés után mindig `grep -n "^## "`, hogy egy rossz szeletelés ne vágja le a fájl végét (6. munkamenetben megtörtént, git-ből helyreállítva).
 
 ---
@@ -169,6 +173,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - Kód: `github.com/benny-rayo/csodabogar-weboldal`, ág: `claude/determined-volta-vmsoax` (még nincs `main`).
 - **Demó a Vercelen, nyilvános:** https://csodabogar-weboldal.vercel.app (csapat „Antal” / `antal1`, projekt `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). Vercel Authentication csak az előnézeti linkekre (`ssoProtection: preview`), az éles link bejelentkezés nélkül nyílik; `noindex` fejléc a vercel.app címeken. Minden push új verziót tesz ki.
 - **Az űrlap a demón nem küld:** nincs Supabase-projekt, a Resend-fiók üres (nincs domain, nincs API-kulcs), nincsenek Vercel-környezeti változók.
+- **Elevated design (7. munkamenet), csak a `claude/elevated-design` mellékágon:** mind a 15 oldal átdolgozva (finomított tokenek, meleg rétegzett árnyékok, legyezős polaroid-hero-k, repülő katica, kézi aláhúzások, görgetéses megjelenés, felszámoló számok, View Transitions). Tesztek zöldek (30/30, 6/6). A felhasználó döntésére vár; a fő ágon semmi nem változott.
 - Tartalom: 11 hiányzó adat és 10 ellenőrizendő pont (`docs/hianyzo-adatok.md`), ebből 3 a fejlesztőé (jogi átnézés, Supabase-régió, DPA) és 1 az élesítés dátuma.
 
 ---
@@ -182,7 +187,8 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 5. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
 6. Jogi: élesítési dátum beírása, szakértői átnézés, DPA-k.
 7. Domain (`tataifejlesztes.hu`) bekötése, régi URL-ek átirányítása, Search Console + sitemap.
-8. Apróság: a `.steps--stairs` és `.stairs-cat` CSS már sehol nincs használva, törölhető.
+8. **Elevated design döntés:** ha a felhasználó elfogadja, a `claude/elevated-design` ágat be kell olvasztani a fejlesztési ágba (ha közben a fő ágon szövegváltozás történt, előbb azt kell a mellékágba merge-ölni, és újrabuildelni). Ha nem kell, az ág egyszerűen megmarad/törölhető. Ötlet a folytatáshoz: a felhasználó visszajelzése alapján finomhangolás (pl. a mozgás mennyisége, a MOZAIK mobil hero bal szélén levágott polaroid).
+9. Apróság: a `.steps--stairs` és `.stairs-cat` CSS már sehol nincs használva, törölhető.
 
 ---
 
@@ -225,6 +231,12 @@ Legújabb alul. Minden munkamenet egy bejegyzés: mit kértek, mit csináltunk, 
 - Végrehajtás: 6 párhuzamos subagent (A főoldal + partialok, B rólunk, C programok + egyéni + iskola, D MOZAIK + Merész Macska, E kutyás + tábor + szülő + galéria + kapcsolat + 2 fotó, F jogi oldalak), közös brief a scratchpadban. A fő munkamenet: CLAUDE.md (árak, programadatok), R-2/R-3 hatások más oldalakon, teljes build, tesztek, állapot a válaszfájlba, wiki, commitok.
 - Eredmény: a cetlik száma 64+53-ról 11+10-re csökkent.
 - Nyitott: lásd 7. rész.
+
+### 2026-12-12 · 7. munkamenet (elevated design a mellékágon)
+- Kérés: „elevated” ráncfelvarrás (modernebb, szebb, animáltabb, a vibe és a közönség megtartásával) külön ágon, hogy a jelenlegi projektbe ne szóljon bele.
+- 1. fázis: design-vezető subagent auditált, megírta a `docs/elevated-design.md` specet, elkészítette az `elevated.css`/`elevated.js` réteget, a partialokat és a főoldalt mintaoldalnak.
+- 2. fázis: 3 párhuzamos subagent (A rólunk + galéria + kapcsolat + jogi + 404; B programok + egyéni + iskola + szülő; C mozaik + macska + kutyás + tábor), közös brief a scratchpadban, CSS scratchpad-fájlokban; a fő munkamenet fűzte be és commitolta csoportonként.
+- Eredmény: 15 oldal, teljes teszt 0 hibás nézet, 6/6 API-teszt, szöveg változatlan. Push: `claude/elevated-design`, Vercel-előnézet.
 
 ---
 

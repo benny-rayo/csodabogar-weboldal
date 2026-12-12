@@ -132,7 +132,7 @@
       <div>
         <a class="back-link" href="programok.html"><!-- @icon nyil -->Programok</a>
         <img class="prog-hero__icon pop" src="assets/svg/ikon-egyeni-fejlesztes.svg" alt="" width="88" height="88">
-        <h1 class="sticker-title rise" id="hero-cim"><span class="is-prog">Egyéni fejlesztés,</span> <span class="is-navy">amikor az olvasás, az írás vagy a figyelem nehezebben megy</span></h1>
+        <h1 class="sticker-title rise" id="hero-cim"><span class="is-prog">Egyéni <span class="hand-underline">fejlesztés,<svg class="hand-underline__svg el-only" hidden viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M7 18C60 12 118 9 176 11.5S262 19 293 13" pathLength="1"/></svg></span></span> <span class="is-navy">amikor az olvasás, az írás vagy a figyelem nehezebben megy</span></h1>
         <p class="lead rise" style="--d:.12s">Képességfelméréssel kezdünk, és a gyermek fejlődési profilja alapján, kis lépésekben haladunk, mindig arra építve, ami már jól megy neki. Diszlexia és diszgráfia esetén is, 5 éves kortól.</p>
         <ul class="facts" aria-label="Gyors tények">
           <li class="fact"><span class="icon-circle"><!-- @icon csoport --></span><span>Korosztály: <b>5 éves kortól</b></span></li>
@@ -147,7 +147,10 @@
           <a class="btn btn--secondary btn--lg" href="kapcsolat.html#urlap">Kérdésem van</a>
         </div>
       </div>
-      <div class="prog-hero__visual">
+      <div class="prog-hero__visual prog-hero__visual--fan">
+        <figure class="polaroid tape tape--green prog-hero__back el-only" hidden aria-hidden="true">
+          <img src="assets/img/foto/ugroiskola-szonyeg-targyak-700.webp" srcset="assets/img/foto/ugroiskola-szonyeg-targyak-700.webp 700w, assets/img/foto/ugroiskola-szonyeg-targyak-1400.webp 1400w" sizes="(min-width: 900px) 220px, 36vw" width="1400" height="1867" decoding="async" alt="">
+        </figure>
         <figure class="polaroid tape tilt-r">
           <img src="assets/img/foto/egyeni-formak-feladatlap-700.webp" srcset="assets/img/foto/egyeni-formak-feladatlap-700.webp 700w, assets/img/foto/egyeni-formak-feladatlap-1400.webp 1170w" sizes="(min-width: 900px) 520px, 90vw" width="1170" height="877" fetchpriority="high" alt="Gyerekkezek színes formákat válogatnak egy feladatlapon egyéni fejlesztésen">
           <figcaption>kis lépésekben, sikerrel</figcaption>
@@ -162,13 +165,13 @@
   <!-- ============ prog.kinek ============ -->
   <section class="section section--white" aria-labelledby="kinek-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Kinek ajánljuk?</p>
         <h2 id="kinek-cim">Akkor érdemes jelentkezni, ha valamelyik ismerős</h2>
       </div>
       <div class="kinek-layout">
         <div>
-          <ul class="check-list">
+          <ul class="check-list" data-reveal-stagger>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Okos, érdeklődő gyerek, mégis küszködik az olvasással, lassan, akadozva halad.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Felcseréli a b-t és a d-t, betűket hagy ki, és a helyesírása a sok gyakorlástól sem javul.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Az írása nehezen olvasható, hamar elfárad a keze, és az írásbeli feladatoknál kiborul.</span></li>
@@ -177,15 +180,15 @@
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Nagycsoportos, és szeretnénk, ha az olvasás és az írás alapjai időben megerősödnének.</span></li>
             <li><span class="icon-circle"><!-- @icon pipa --></span><span>Van már szakértői véleményünk (BTMN vagy SNI), és szeretnénk, ha a javasolt fejlesztés tényleg meg is valósulna.</span></li>
           </ul>
-          <p class="kinek-after">A tanulási nehézség nem az intelligencián és nem a szorgalmon múlik. Sok diszlexiás gyerek kifejezetten okos. Egyszerűen másképp dolgozza fel a betűket, a hangokat vagy a számokat, ezért más útra van szüksége a tanuláshoz.</p>
+          <p class="kinek-after" data-reveal>A tanulási nehézség nem az intelligencián és nem a szorgalmon múlik. Sok diszlexiás gyerek kifejezetten okos. Egyszerűen másképp dolgozza fel a betűket, a hangokat vagy a számokat, ezért más útra van szüksége a tanuláshoz.</p>
         </div>
-        <aside class="kinek-aside" aria-labelledby="segit-cim">
+        <aside class="kinek-aside" aria-labelledby="segit-cim" data-reveal>
           <h3 class="chip-label" id="segit-cim">Miben segít?</h3>
           <ul class="chip-list"><li class="chip">diszlexia</li><li class="chip">diszgráfia</li><li class="chip">olvasás</li><li class="chip">írás, helyesírás</li><li class="chip">figyelem</li><li class="chip">kézügyesség</li><li class="chip">tanulási kedv</li><li class="chip">megelőzés 5 éves kortól</li></ul>
         </aside>
       </div>
 
-      <details class="glossary card card--paper tape tape--blue">
+      <details class="glossary card card--paper tape tape--blue" data-reveal>
         <summary><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 12c6-3 12-3 18 1v26c-6-4-12-4-18-1z" fill="#fff" stroke="#16131C" stroke-width="2.2" stroke-linejoin="round"/><path d="M42 12c-6-3-12-3-18 1v26c6-4 12-4 18-1z" fill="#E3F0FC" stroke="#16131C" stroke-width="2.2" stroke-linejoin="round"/><text x="9.5" y="27" font-family="Baloo 2, sans-serif" font-weight="800" font-size="10" fill="#1F6FD1">Ab</text><path d="M29 20h9M29 25h9M29 30h6" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round"/></svg><span>Szavak, amelyekkel találkozni fognak<small>Képességfelmérés, fejlődési profil, diszlexia... röviden, érthetően</small></span></summary>
         <dl>
             <div><dt>Képességfelmérés</dt><dd>Játékos feladatokkal megnézzük, mi megy már könnyen a gyermeknek, és hol akad el (mozgás, figyelem, emlékezet, beszéd, látás és hallás). Nincs jó vagy rossz válasz.</dd></div>
@@ -204,15 +207,15 @@
   <!-- ============ prog.mit ============ -->
   <section class="section grid-paper" aria-labelledby="mit-cim">
     <div class="container mit-layout">
-      <div>
+      <div data-reveal>
         <p class="eyebrow">A foglalkozásokon</p>
         <h2 id="mit-cim">Mi történik a foglalkozásokon?</h2>
         <p>Minden a gyermek képességeinek felmérésével kezdődik. Játékos feladatokkal megnézzük, hogyan mozog, figyel, emlékszik, hall és lát a gyermek: mi az, ami könnyebben megy, és melyek az alulműködő területek. Ezekből áll össze a gyermek fejlődési profilja, amire kidolgozom a fejlesztési tervet.</p>
         <p>A fejlesztő tevékenység nem a mechanikus gyakorlásról szól. Azokat a képességeket erősítjük, amelyekre az olvasás, az írás és a számolás épül: például a beszédhallást és a beszédértést, a ritmust, a téri tájékozódást, az érzékelés és az észlelés funkcióit, a figyelmet és a kéz ügyességét. Ezért kerül elő nálunk olyan sokszor a gyöngyfűzés, a befűzős kartonalma, a gumis tüskés labda vagy a rajzszeges parafatábla.</p>
         <p>Diszlexia és diszgráfia esetén két úton dolgozunk. Óvodás korban megelőzünk: erősítjük azokat a képességeket, amelyekre később az olvasás épül. Ha a nehézség már megjelent, lépésről lépésre újraépítjük az olvasás és az írás alapjait.</p>
-        <p>A kis lépések elve azt jelenti, hogy mindig csak egy kicsit nehezebb feladatot adunk annál, ami már megy. Így a gyermek sikerrel áll fel az asztaltól, és ez a siker hozza vissza a kedvét a tanuláshoz, a gyakorláshoz. Dolgozunk a feladat- és kötelességtudattal is, és tanulásmódszertani ötletekkel igyekszünk hatékonyabbá tenni a tanulás folyamatát.</p>
+        <p class="mit-note">A kis lépések elve azt jelenti, hogy mindig csak egy kicsit nehezebb feladatot adunk annál, ami már megy. Így a gyermek sikerrel áll fel az asztaltól, és ez a siker hozza vissza a kedvét a tanuláshoz, a gyakorláshoz. Dolgozunk a feladat- és kötelességtudattal is, és tanulásmódszertani ötletekkel igyekszünk hatékonyabbá tenni a tanulás folyamatát.</p>
       </div>
-      <div class="mit-aside">
+      <div class="mit-aside" data-reveal="photo">
         <figure class="polaroid tape tape--blue tilt-r">
           <img class="ratio-4-3" src="assets/img/foto/ceruzak-bogre-700.webp" srcset="assets/img/foto/ceruzak-bogre-700.webp 700w, assets/img/foto/ceruzak-bogre-1400.webp 1400w" sizes="(min-width: 900px) 480px, 90vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Színes ceruzák egy virágos bögrében, a háttérben a foglalkoztató">
           <figcaption>az eszköztárunk</figcaption>
@@ -228,11 +231,11 @@
     <img class="deco drift deco--hide-sm" src="assets/svg/felho.svg" alt="" width="100" height="60" style="width:100px;right:22%;bottom:40px;--drift-dur:32s">
     <img class="deco float deco--hide-sm" src="assets/svg/csillag.svg" alt="" width="40" height="40" style="width:40px;right:7%;top:80px">
     <div class="container">
-      <div class="section-head section-head--center">
+      <div class="section-head section-head--center" data-reveal>
         <p class="eyebrow">Amit hazavisz</p>
         <h2 id="eredmeny-cim">Mit visz haza a gyermek?</h2>
       </div>
-      <ul class="gain-grid">
+      <ul class="gain-grid" data-reveal-stagger>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/level.svg" alt="" width="32" height="32" loading="lazy"></span><span>Biztosabb olvasást és írást, kevesebb betűtévesztést</span></li>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/csillag.svg" alt="" width="32" height="32" loading="lazy"></span><span>Hosszabb figyelmet: végig tud csinálni egy feladatot</span></li>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/ikon-iskolaelokeszites.svg" alt="" width="32" height="32" loading="lazy"></span><span>Ügyesebb kezet, lazább ceruzafogást, olvashatóbb betűket</span></li>
@@ -240,7 +243,7 @@
         <li class="gain"><span class="icon-circle"><img src="assets/svg/szivarvany.svg" alt="" width="32" height="32" loading="lazy"></span><span>Újra kedvet a tanuláshoz</span></li>
         <li class="gain"><span class="icon-circle"><img src="assets/svg/kabala-ulo.svg" alt="" width="32" height="32" loading="lazy"></span><span>Önöknek pedig ötleteket ahhoz, milyen eszközökkel és hozzáállással segíthetik otthon, veszekedés nélkül</span></li>
       </ul>
-      <div class="realistic">
+      <div class="realistic" data-reveal>
         <img src="assets/svg/kabala-olvaso.svg" alt="" width="64" height="65" loading="lazy">
         <p><strong>Reális elvárás:</strong> hogy mennyi idő alatt látszik a változás, az gyermekenként eltér. Rendszeresen átbeszéljük Önökkel, hol tartunk, és ha kell, módosítunk a terven.</p>
       </div>
@@ -252,17 +255,17 @@
        Egyéni fejlesztés saját eleme: a felmérés - terv - fejlesztés puzzle (.puzzle-flow) -->
   <section class="section section--white" aria-labelledby="menet-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">A folyamat</p>
         <h2 id="menet-cim">Így haladunk együtt</h2>
       </div>
-        <ol class="puzzle-flow" aria-label="A folyamat három lépése: felmérés, terv, fejlesztés">
+        <ol class="puzzle-flow" data-reveal-stagger aria-label="A folyamat három lépése: felmérés, terv, fejlesztés">
         <li><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path d="M10 10H100V38C112 33 120 40 120 50S112 67 100 62V90H10Z" fill="#1F6FD1" stroke="#16131C" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 18h20" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></svg><span class="puzzle-flow__text"><span>1</span>Felmérés</span></li>
         <li><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path d="M10 10H100V38C112 33 120 40 120 50S112 67 100 62V90H10V62C22 67 30 60 30 50S22 33 10 38Z" fill="#FFD23F" stroke="#16131C" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 18h20" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></svg><span class="puzzle-flow__text"><span>2</span>Terv</span></li>
         <li><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><path d="M10 10H100V90H10V62C22 67 30 60 30 50S22 33 10 38Z" fill="#26762F" stroke="#16131C" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 18h20" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></svg><span class="puzzle-flow__text"><span>3</span>Fejlesztés</span></li>
         </ol>
-      <span class="hand puzzle-caption" aria-hidden="true">a darabok összeillenek</span>
-        <ol class="steps steps--prog steps--five">
+      <span class="hand puzzle-caption" aria-hidden="true" data-reveal="fade">a darabok összeillenek</span>
+        <ol class="steps steps--prog steps--five steps--trail" data-reveal-stagger>
           <li><h4>Első beszélgetés a szülővel</h4><p>Elmondják, mit tapasztalnak otthon és az iskolában. Ha van, hozzák el a füzeteket, rajzokat, a szakértői véleményt.</p></li>
           <li><h4>Képességfelmérés</h4><p>Játékos feladatok, a gyermek tempójában.</p></li>
           <li><h4>Személyre szabott terv</h4><p>Elmondjuk, mit láttunk, mi a gyermek erőssége, és mivel kezdünk.</p></li>
@@ -271,8 +274,8 @@
         </ol>
 
       <div class="menet-sub">
-        <h3>Egy foglalkozás íve <mark class="todo" title="ELLENŐRIZENDŐ: így épül-e fel egy foglalkozás? (a szövegíró javaslata, Margaréta jóváhagyásával)">Ellenőrizendő: így épül fel?</mark></h3>
-        <ol class="steps steps--prog" style="margin-top:1.5rem">
+        <h3 data-reveal>Egy foglalkozás íve <mark class="todo" title="ELLENŐRIZENDŐ: így épül-e fel egy foglalkozás? (a szövegíró javaslata, Margaréta jóváhagyásával)">Ellenőrizendő: így épül fel?</mark></h3>
+        <ol class="steps steps--prog steps--trail" style="margin-top:1.5rem" data-reveal-stagger>
           <li><h4>Ráhangolódás</h4><p>egy rövid játékkal</p></li>
           <li><h4>Mozgásos feladat</h4><p>ami a figyelmet és a testet is „felébreszti”</p></li>
           <li><h4>Asztali feladatok</h4><p>a gyermek céljai szerint</p></li>
@@ -286,11 +289,11 @@
   <!-- ============ prog.galeria ============ -->
   <section class="section grid-paper" aria-labelledby="galeria-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Képekben</p>
         <h2 id="galeria-cim">Egy kis ízelítő</h2>
       </div>
-      <ul class="mini-gallery" data-lightbox>
+      <ul class="mini-gallery" data-lightbox data-reveal-stagger="photo">
         <li><figure class="polaroid tape"><button class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/matricazas-felulrol-1400.webp" data-caption="A kéz ügyességét fejlesztő feladat" style="border-radius:2px;box-shadow:none"><img src="assets/img/foto/matricazas-felulrol-700.webp" srcset="assets/img/foto/matricazas-felulrol-700.webp 700w, assets/img/foto/matricazas-felulrol-1400.webp 1400w" sizes="(min-width: 900px) 260px, 45vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Gyerek matricás feladatot old meg egy csíptetős táblán, felülről fotózva"></button><figcaption>ügyes kezek</figcaption></figure></li>
         <li><figure class="polaroid tape tape--blue"><button class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/ugroiskola-szonyeg-targyak-1400.webp" data-caption="Mozgásos, ritmusos feladat" style="border-radius:2px;box-shadow:none"><img src="assets/img/foto/ugroiskola-szonyeg-targyak-700.webp" srcset="assets/img/foto/ugroiskola-szonyeg-targyak-700.webp 700w, assets/img/foto/ugroiskola-szonyeg-targyak-1400.webp 1400w" sizes="(min-width: 900px) 260px, 45vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Ugróiskola-szőnyeg számokkal, rajta labda és apró tárgyak"></button><figcaption>mozgás és ritmus</figcaption></figure></li>
         <li><figure class="polaroid tape tape--green"><button class="mosaic__item" type="button" data-lightbox-item data-caption="Betűk és hangok, játékosan" style="border-radius:2px;box-shadow:none"><span class="photo-placeholder photo-placeholder--sm" style="--ratio:1"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: betűkártyák, hangokkal játszó feladat az asztalnál</span></span></button><figcaption>betűk, hangok</figcaption></figure></li>
@@ -303,11 +306,11 @@
   <!-- ============ prog.gyik ============ -->
   <section class="section section--white" aria-labelledby="gyik-cim">
     <div class="container container--narrow">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Gyakori kérdések</p>
         <h2 id="gyik-cim">Kérdések az egyéni fejlesztésről</h2>
       </div>
-      <div class="faq">
+      <div class="faq" data-reveal-stagger>
         <details id="gyik-ovoda" open>
           <summary>Már óvodában is észre lehet venni a diszlexiát?</summary>
           <div><p>Az árulkodó jelek gyakran már nagycsoportban látszanak: a gyermek nehezen tanul meg mondókákat, nem hallja ki a szavak első hangját, bizonytalan a jobb és a bal. Ilyenkor diagnózisról még nincs szó, de a megelőző fejlesztés sokat segít abban, hogy az olvasástanulás könnyebben menjen.</p></div>
@@ -336,11 +339,11 @@
   <!-- ============ prog.tovabbi ============ -->
   <section class="section grid-paper" aria-labelledby="tovabbi-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Továbbiak</p>
         <h2 id="tovabbi-cim">Ez is érdekelheti</h2>
       </div>
-      <div class="grid grid--3 more-programs">
+      <div class="grid grid--3 more-programs" data-reveal-stagger>
         <article class="card card--program" data-program="iskolaelokeszites">
           <img class="card__icon" src="assets/svg/ikon-iskolaelokeszites.svg" alt="" width="92" height="92" loading="lazy">
           <h3>Iskolaelőkészítő</h3>
