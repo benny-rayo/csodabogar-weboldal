@@ -19,6 +19,7 @@ A projekt „emlékezete”. Minden munkamenet ezzel kezd (a `CLAUDE.md` után),
 | Munkamód: subagentek, kontextus spórolása | ez a fájl, 1. |
 | Margaréta változtatási kérései (2026. okt., e-mail + PDF) | `docs/valtoztatasok-2026-10.md` |
 | Hiányzó / ellenőrizendő tartalom (automatikus, a cetlikből) | `docs/hianyzo-adatok.md` |
+| Margó válaszai a kérdőívre és a beépítés állapota soronként | `docs/valaszok-margo-2026-12.md` |
 | Kérdőív Margónak (143 kérdés, sorszámmal; válaszok beépítése innen) | `docs/kerdesek-margonak-2026-12.md`; a kiküldött Word: `_margonak/` (gitignore), generátor: `src/kerdoiv/` |
 | Fotók: melyik kép hol van, honnan jött, mi vár engedélyre | `docs/fotok.md` |
 | Margaréta eredeti fotói (nincs a repóban, gitignore) | `_foto-eredeti/` (újra letölthető a Gmailből, az üzenet-id-k a `docs/fotok.md` B) részében) |
@@ -125,6 +126,11 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 | 2026-12-07 (5.) | Fotók: csak webp a repóban (`public/assets/img/foto/<slug>-700/-1400.webp`, EXIF nélkül, felnagyítás nélkül), az eredetik gitignore-olt `_foto-eredeti/` mappában | Kis méret, nincs GPS-adat a nyilvános képekben, az eredetik a Gmailben megvannak. |
 | 2026-12-07 (5.) | Főoldal teteje: rövid bemutatkozó szöveg; Margó hosszú felsorolása a „Programjaink” bevezetőjébe került | A felhasználó kérte: a nagy cím alatt a szülő pár másodpercig olvas. Margónak megerősítésre elküldve (kérdésdokumentum). |
 | 2026-12-07 (5.) | Vercel-védelem átállítva `preview`-ra, a demó nyilvános | A felhasználó kifejezetten kérte, hogy Margó is lássa (a 4. munkamenetben még az ő döntésére vártunk). |
+| 2026-12-12 (6.) | Az árak kiírhatók (szülőkonzultáció 25 000 Ft, egyéni 8 500 Ft/alkalom, Merész Macska 12 000 Ft/alkalom, kutyás 6 000 Ft/50 perc); a többi programnál nincs ár | Margó a kérdőívben megadta (K-11). `CLAUDE.md` frissítve. Ami nincs megadva, azt nem találjuk ki. |
+| 2026-12-12 (6.) | „Kihagyni!” / „Nem” válasz = a rész törlése | Margó így jelezte, mit nem akar az oldalon (pl. kutyás higiénia, allergia, tábori lovarda, Facebook-idézetei). |
+| 2026-12-12 (6.) | Üres válasz = a cetli marad, a gyerekarcos képek (az egy engedélyezett kivételével) nem kerülnek ki | Ne találjunk ki tényt; engedély nélkül nincs gyerekarc. |
+| 2026-12-12 (6.) | Kapcsolat oldalon Margó hangja egyes szám első személy | Margó kérte (KA-11: „segítségére leszek”). A GYIK közös válaszai többes számban maradtak; ha az egész oldalt egyes számba akarja, külön kérni. |
+| 2026-12-12 (6.) | A `hianyzo_adatok.py` a HTML-kommentekben lévő minta-cetliket nem számolja | A MOZAIK forráskommentje hamis tételeket adott a listába. |
 | 2026-12-07 (5.) | Végzettséglista jelölése egységes: `<span class="creds__text">cím <small>részlet</small></span>` (Főoldal + Rólunk) | Két agent eltérő CSS-t írt ugyanarra; egy jelölés, egy szabály. |
 
 ---
@@ -149,32 +155,34 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - **Fotós agent:** kontaktlapokkal (PIL, sok kép egy JPG-n) nézzen, ne egyenként, így a kontextus kicsi marad. A Gmail-csatolmányok között vannak „(1)” végű duplikátumok, és ugyanaz a kép több levélben is jöhet.
 - **Gmail-csatolmány letöltés:** `mcp__Gmail__download_gmail_attachment` (ToolSearch-csel töltendő be); az üzenet-id-k a `docs/fotok.md`-ben.
 - **Az ügyfél töredékes kérései:** először egy subagent kigyűjti tételenként (Hol / Mit kér / Teendő / Bizonytalan) egy `docs/` fájlba, a végrehajtók csak a saját soraikat olvassák (`sed -n`). Ez sok kontextust spórolt.
+- **Kérdőív-kör (docx oda-vissza):** a kérdések sorszámot kapnak (K-1, R-3...), a docx-generátor a repóban van (`src/kerdoiv/`), a visszaküldött fájlból python-docx-szel sorszám szerint kinyerhetők a válaszok (`docs/valaszok-...md`). A subagentek az awk-mintával csak a saját soraikat olvassák. Egy válasz gyakran több oldalt érint (ár, Klára, végzettség): a közös tényeket a briefben előre ki kell emelni, és a fő munkamenetnek a csoportok közötti hatásokat (pl. ugyanaz az idézet több oldalon) ellenőriznie kell.
+- **Python-szkripttel szerkesztett wiki:** szerkesztés után mindig `grep -n "^## "`, hogy egy rossz szeletelés ne vágja le a fájl végét (6. munkamenetben megtörtént, git-ből helyreállítva).
 
 ---
 
-## 6. Jelenlegi állapot (2026-12-07, 5. munkamenet vége)
+## 6. Jelenlegi állapot (2026-12-12, 6. munkamenet vége)
 
 - 15 oldal kész: főoldal, programok + 7 programoldal, rólunk, galéria, kapcsolat, adatkezelési tájékoztató, impresszum, 404.
-- **Margaréta 2026. októberi kérései beépítve** (`docs/valtoztatasok-2026-10.md`, a végén tételenkénti állapot). A bizonytalan pontokon cetli van.
-- **Valódi fotók az oldalakon:** 26 kép, 47 helyen, 11 oldalon (`docs/fotok.md`). 15 kép szülői engedélyre vár (felismerhető gyerekarc), 3 szerzői jog miatt kérdéses. Ahol nincs jó kép, maradt a fotóhely. Margaréta portréja kint van, „Ellenőrizendő: portré” cetlivel.
+- **Margó kérdőív-válaszai beépítve** (98/143 kitöltött; `docs/valaszok-margo-2026-12.md`, soronként állapottal). Árak, programadatok, cégadatok, Klára törlése, dr. Simon (2021), tábor alapadatai bent vannak.
+- **Valódi fotók** (`docs/fotok.md`): 27 kép; egy engedélyezett gyerekarcos kép (kutyás csoport) is kint van. A többi gyerekarcos kép engedély nélkül nem kerül ki.
 - Tesztek zöldek (30/30 nézet, 6/6 API-teszt).
 - Kód: `github.com/benny-rayo/csodabogar-weboldal`, ág: `claude/determined-volta-vmsoax` (még nincs `main`).
-- **Demó a Vercelen:** https://csodabogar-weboldal.vercel.app (Vercel csapat: „Antal” / `antal1`, projekt: `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). A GitHub-repóhoz van kötve: minden push új verziót tesz ki (production ág: `claude/determined-volta-vmsoax`).
-- **A demó nyilvános** (2026-12-07, a felhasználó kérésére): Vercel Authentication csak az előnézeti linkekre (`ssoProtection: preview`), az éles vercel.app link bejelentkezés nélkül nyílik. A vercel.app címekre `noindex` fejléc megy. A sárga cetlik látszanak rajta.
-- **Az űrlap a demón nem küld:** nincs Supabase-projekt és nincsenek Vercel-környezeti változók.
-- Tartalom: 64 hiányzó adat és 53 ellenőrizendő pont (`docs/hianyzo-adatok.md`).
+- **Demó a Vercelen, nyilvános:** https://csodabogar-weboldal.vercel.app (csapat „Antal” / `antal1`, projekt `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). Vercel Authentication csak az előnézeti linkekre (`ssoProtection: preview`), az éles link bejelentkezés nélkül nyílik; `noindex` fejléc a vercel.app címeken. Minden push új verziót tesz ki.
+- **Az űrlap a demón nem küld:** nincs Supabase-projekt, a Resend-fiók üres (nincs domain, nincs API-kulcs), nincsenek Vercel-környezeti változók.
+- Tartalom: 11 hiányzó adat és 10 ellenőrizendő pont (`docs/hianyzo-adatok.md`), ebből 3 a fejlesztőé (jogi átnézés, Supabase-régió, DPA) és 1 az élesítés dátuma.
 
 ---
 
 ## 7. Következő lépések
 
-1. **Margaréta megerősíti az 5. munkamenet alapértelmezett döntéseit** (Merész Macska 10 év, Klára, csapat, „Simon” 2021, portré, „tartósan nyomott hangulat”, iskolaelőkészítő gyakorisága, Merész Macska alkalmai stb.). A lista: `docs/valtoztatasok-2026-10.md` „Nem érthető” és „Végrehajtás állapota”, plusz a cetlik (`docs/hianyzo-adatok.md`).
-2. Fotók: szülői engedélyek (`docs/fotok.md` E)); hiányzó képek (Margaréta munka közben, tópart, lovarda, Barátságtábor hero stb.); a kérdéses szerzői jogú képek tisztázása.
-3. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
-4. Supabase-projekt (Frankfurt) + migráció; Vercel-környezeti változók (README 2-4. lépés), Resend-kulcs és domain-ellenőrzés. Ettől működik az űrlap.
-5. Jogi oldalak: hiányzó cégadatok, szakértői átnézés, DPA-k. Ha gyerekfotók kerülnek ki, a tájékoztatóba is kell róla pont.
-6. Domain (`tataifejlesztes.hu`) bekötése, régi URL-ek átirányítása, Search Console + sitemap.
-7. Apróság: a `.steps--stairs` és `.stairs-cat` CSS már sehol nincs használva (a Merész Macska oldalról kikerült), törölhető.
+1. **Margó maradék kérdései** (`docs/hianyzo-adatok.md`): első alkalom hossza/díja, szülői vélemények engedéllyel, tábor korosztálya és 2027-es dátuma, Zafír kora, buszmegálló neve, néhány „így fogalmazna-e” megerősítés, gyerekarcok (K-7).
+2. **Benedektől:** a Google Cégprofil értékelő linkje (Margó szerint ő tudja).
+3. Fotók: további szülői engedélyek (`docs/fotok.md` E), G)); kért új képek (FK-1...FK-18).
+4. Űrlap: Supabase-projekt (Frankfurt) + migráció; Resend: domain hitelesítés + API-kulcs; Vercel-környezeti változók (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `NOTIFY_EMAIL`, `FROM_EMAIL`). A felhasználó jóváhagyására vár.
+5. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
+6. Jogi: élesítési dátum beírása, szakértői átnézés, DPA-k.
+7. Domain (`tataifejlesztes.hu`) bekötése, régi URL-ek átirányítása, Search Console + sitemap.
+8. Apróság: a `.steps--stairs` és `.stairs-cat` CSS már sehol nincs használva, törölhető.
 
 ---
 
@@ -210,6 +218,13 @@ Legújabb alul. Minden munkamenet egy bejegyzés: mit kértek, mit csináltunk, 
 - Eredmény: minden szöveges kérés beépítve vagy cetlivel jelölve; 26 valódi fotó 47 helyen; az AI-gyerekképek törölve; Merész Macska 10 éves kortól mindenhol.
 - Utána: főoldal tetején rövidebb szöveg (a felhasználó kérte); kitölthető kérdőív Margónak (docx, 143 kérdés, a 12 legfontosabb elöl), a sorszámos markdown-párja a `docs/`-ban.
 - Nyitott: Margaréta megerősítései (7. rész 2. pont), engedélyek a gyerekarcos képekhez, Vercel-védelem, Supabase, `main` ág.
+
+### 2026-12-12 · 6. munkamenet (Margó kérdőív-válaszainak beépítése)
+- Kérés: Margó visszaküldte a kitöltött kérdőívet (nem mindent töltött ki), építsük be.
+- Kinyerés: a docx táblázataiból sorszám szerint → `docs/valaszok-margo-2026-12.md` (98/143 válasz).
+- Végrehajtás: 6 párhuzamos subagent (A főoldal + partialok, B rólunk, C programok + egyéni + iskola, D MOZAIK + Merész Macska, E kutyás + tábor + szülő + galéria + kapcsolat + 2 fotó, F jogi oldalak), közös brief a scratchpadban. A fő munkamenet: CLAUDE.md (árak, programadatok), R-2/R-3 hatások más oldalakon, teljes build, tesztek, állapot a válaszfájlba, wiki, commitok.
+- Eredmény: a cetlik száma 64+53-ról 11+10-re csökkent.
+- Nyitott: lásd 7. rész.
 
 ---
 

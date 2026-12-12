@@ -67,6 +67,8 @@ def context(text, mark_start):
 
 def scan(text):
     """[(szakasz, típus, kérdés, szövegkörnyezet)] a forrás sorrendjében, ismétlődés nélkül."""
+    # HTML-kommentekben lévő minta-cetlik ne számítsanak (azonos hosszú szóközre cseréljük, hogy a pozíciók maradjanak)
+    text = re.sub(r"<!--.*?-->", lambda m: " " * len(m.group(0)), text, flags=re.S)
     heads = [(m.start(), clean(m.group(2))) for m in HEAD_RE.finditer(text)]
     items, seen = [], set()
     for m in MARK_RE.finditer(text):

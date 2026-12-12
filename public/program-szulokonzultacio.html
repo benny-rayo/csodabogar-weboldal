@@ -51,6 +51,12 @@
         "@type": "City",
         "name": "Tata"
       },
+      "offers": {
+        "@type": "Offer",
+        "price": "25000",
+        "priceCurrency": "HUF",
+        "description": "Egy konzultáció 25 000 Ft, általában másfél óra."
+      },
       "provider": {
         "@type": [
           "LocalBusiness",
@@ -95,22 +101,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A gyereket is hozzuk?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Az első alkalomra általában elég, ha a szülők jönnek, így nyugodtan beszélhetnek mindenről. Ha úgy látjuk, hogy hasznos lenne megismerni a gyermeket is, megbeszéljük, mikor jöjjön."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Jöhetünk mindketten? És ha külön élünk?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Mindkét szülőt szívesen várjuk, együtt vagy külön is. A gyermeknek az segít a legtöbbet, ha a felnőttek körülötte hasonló irányba húznak."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "A gyermekünk már jár hozzánk fejlesztésre. Akkor is kérhetünk konzultációt?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -119,10 +109,26 @@
         },
         {
           "@type": "Question",
-          "name": "Ad-e a konzultáció hivatalos véleményt vagy diagnózist?",
+          "name": "Jöhet nagyszülő vagy nevelőszülő is?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nem. Hivatalos SNI- vagy BTMN-véleményt csak a pedagógiai szakszolgálat szakértői bizottsága adhat ki, az ADHD diagnózisát pedig gyermekpszichiáter mondja ki. Abban segítünk, hogy eligazodjanak, és tudják, mi a következő lépés."
+            "text": "Természetesen. Szívesen várjuk a nagyszülőket és a nevelőszülőket is."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lehet online is konzultálni?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kivételes esetben igen. A konzultáció alapvetően személyes beszélgetés a tatai műhelyben."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Meddig tart egy konzultáció, és mennyibe kerül?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Egy konzultáció általában másfél óra, a díja 25 000 Ft."
           }
         }
       ]
@@ -195,9 +201,10 @@
         <h1 class="sticker-title rise" id="hero-cim"><span class="is-prog">Szülőkonzultáció,</span> <span class="is-navy">hogy otthon is könnyebb legyen</span></h1>
         <p class="lead rise" style="--d:.12s">Önök ismerik legjobban a gyermeküket. Mi ehhez adunk szakmai hátteret és kézzelfogható ötleteket, legyen szó tanulási nehézségről, viselkedésről, szorongásról vagy ADHD-ról.</p>
         <ul class="facts" aria-label="Gyors tények">
-          <li class="fact"><span class="icon-circle"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M14.5 15.2c.6-.4 1.3-.6 2-.6 2.2 0 4 1.7 4.5 4.4"/></svg></span><span>Kinek: <b>szülőknek</b>, akár mindkét szülőnek együtt</span> <mark class="todo" title="ELLENŐRIZENDŐ: nagyszülő, nevelőszülő is jöhet?">Ellenőrizendő: nagyszülő, nevelőszülő?</mark></li>
-          <li class="fact"><span class="icon-circle"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg></span><span>Forma: <b>személyes beszélgetés</b></span> <mark class="todo" title="ADAT KELL: online is lehetséges?">Adat kell: online is?</mark></li>
-          <li class="fact"><span class="icon-circle"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Időtartam</span> <mark class="todo" title="ADAT KELL: egy alkalom hossza">Adat kell: alkalom hossza</mark></li>
+          <li class="fact"><span class="icon-circle"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M14.5 15.2c.6-.4 1.3-.6 2-.6 2.2 0 4 1.7 4.5 4.4"/></svg></span><span>Kinek: <b>szülőknek</b>, nagyszülőknek, nevelőszülőknek is</span></li>
+          <li class="fact"><span class="icon-circle"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg></span><span>Forma: <b>személyes beszélgetés</b>, kivételes esetben online</span></li>
+          <li class="fact"><span class="icon-circle"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Időtartam: általában <b>másfél óra</b></span></li>
+          <li class="fact"><span class="icon-circle"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg></span><span>Díj: <b>25&nbsp;000 Ft</b> / alkalom</span></li>
           <li class="fact"><span class="icon-circle"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><span>Tata, <b>Alkotmány u. 2.</b></span></li>
         </ul>
         <div class="cluster btn-row">
@@ -263,15 +270,9 @@
         <li class="topic"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Gyógypedagógiai tanácsadás</h3><p>Ha van szakértői véleményük, segítünk megérteni és megvalósítani a javaslatait.</p></li>
         <li class="topic"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h3>Viselkedésrendezés</h3><p>Dühkitörések, szabályszegés, reggeli és esti harcok. Közösen keresünk olyan kereteket, amelyek az Önök családjában működnek.</p></li>
         <li class="topic"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span><h3>ADHD: hogyan kezeljük?</h3><p>Módszertani útmutató szülőknek. Az ADHD diagnózisát gyermekpszichiáter mondja ki. Mi abban segítünk, hogy a hétköznapok, a házi feladat és a reggeli indulás könnyebben menjen.</p></li>
-        <li class="topic"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.5 2.5-6 5-6s5 2.5 5 6M13 20c.3-2.8 2-4.5 4-4.5s3.7 1.7 4 4.5"/></svg></span><h3>Nevelési kérdések</h3><p>Testvérféltékenység, határok, képernyőidő, és minden, amiben jól jönne egy szakmai beszélgetőtárs. <mark class="todo" title="ELLENŐRIZENDŐ: ezek a példák beleférnek-e Margaréta kínálatába">Ellenőrizendő: belefér a kínálatba?</mark></p></li>
+        <li class="topic"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.5 2.5-6 5-6s5 2.5 5 6M13 20c.3-2.8 2-4.5 4-4.5s3.7 1.7 4 4.5"/></svg></span><h3>Nevelési kérdések</h3><p>Minden olyan helyzet, amelyben jól jönne egy szakmai beszélgetőtárs.</p></li>
         <li class="topic"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-8A5.5 5.5 0 0 0 7 9a4.5 4.5 0 0 0 0 9z"/><path d="M12 13v.01"/></svg></span><h3>Szorongás</h3><p>Hogyan vegyék észre, és hogyan segítsenek, ha a gyermek fél, aggódik, vagy nem akar iskolába menni.</p></li>
       </ul>
-      <div class="topics-quote">
-        <figure class="card card--quote quote-card">
-          <blockquote><p style="font-size:var(--fs-lead)">„Nem könnyű átírni a régi mintáinkat, de érdemes.”</p></blockquote>
-        </figure>
-        <p><span class="signature" style="color:var(--prog-ink)">Píri Margaréta</span> <mark class="todo" title="ELLENŐRIZENDŐ: közölhető-e így a Facebook-idézet">Ellenőrizendő: közölhető így?</mark></p>
-      </div>
     </div>
   </section>
   <div class="divider divider--cloud divider--top" style="--divider-color:var(--krem)" aria-hidden="true"></div>
@@ -307,7 +308,7 @@
           <li><h4>Időpont egyeztetése</h4><p>Telefonon vagy e-mailben. Röviden elmondják, miről szeretnének beszélni.</p></li>
           <li><h4>Beszélgetés</h4><p>Meghallgatjuk Önöket. Ha van, hozzák el a füzeteket, rajzokat, az óvodai vagy iskolai jellemzést, a szakértői véleményt.</p></li>
           <li><h4>Javaslatok</h4><p>Közösen kitaláljuk, mi legyen az első lépés otthon, és kell-e más is: felmérés, fejlesztés, csoport.</p></li>
-          <li><h4>Visszatérés, ha kell</h4><p>Van, akinek egy beszélgetés elég, és van, aki néhány hét múlva visszajön, hogy átbeszéljük, mi működött. <mark class="todo" title="ADAT KELL: jellemzően hány alkalom">Adat kell: hány alkalom?</mark></p></li>
+          <li><h4>Visszatérés, ha kell</h4><p>Van, akinek egy beszélgetés elég, és van, aki néhány hét múlva visszajön, hogy átbeszéljük, mi működött.</p></li>
         </ol>
     </div>
   </section>
@@ -337,21 +338,21 @@
         <h2 id="gyik-cim">Kérdések a szülőkonzultációról</h2>
       </div>
       <div class="faq">
-        <details id="gyik-gyerek" open>
-          <summary>A gyereket is hozzuk?</summary>
-          <div><p>Az első alkalomra általában elég, ha a szülők jönnek, így nyugodtan beszélhetnek mindenről. Ha úgy látjuk, hogy hasznos lenne megismerni a gyermeket is, megbeszéljük, mikor jöjjön. <mark class="todo" title="ELLENŐRIZENDŐ: így van-e az első alkalom">Ellenőrizendő: így van?</mark></p></div>
-        </details>
-        <details id="gyik-mindketten">
-          <summary>Jöhetünk mindketten? És ha külön élünk?</summary>
-          <div><p>Mindkét szülőt szívesen várjuk, együtt vagy külön is. A gyermeknek az segít a legtöbbet, ha a felnőttek körülötte hasonló irányba húznak. <mark class="todo" title="ELLENŐRIZENDŐ: külön élő szülők fogadása">Ellenőrizendő: így van?</mark></p></div>
-        </details>
-        <details id="gyik-fejlesztes-mellett">
+        <details id="gyik-fejlesztes-mellett" open>
           <summary>A gyermekünk már jár hozzánk fejlesztésre. Akkor is kérhetünk konzultációt?</summary>
           <div><p>Igen, és érdemes is. A fejlesztés mellett a szülői beszélgetés segít, hogy az otthon és a foglalkozás egy irányba mutasson.</p></div>
         </details>
-        <details id="gyik-diagnozis">
-          <summary>Ad-e a konzultáció hivatalos véleményt vagy diagnózist?</summary>
-          <div><p>Nem. Hivatalos SNI- vagy BTMN-véleményt csak a pedagógiai szakszolgálat szakértői bizottsága adhat ki, az ADHD diagnózisát pedig gyermekpszichiáter mondja ki. Abban segítünk, hogy eligazodjanak, és tudják, mi a következő lépés. <mark class="todo" title="ELLENŐRIZENDŐ: a hivatalos vélemény és diagnózis megfogalmazása">Ellenőrizendő: megfogalmazás</mark></p></div>
+        <details id="gyik-nagyszulo">
+          <summary>Jöhet nagyszülő vagy nevelőszülő is?</summary>
+          <div><p>Természetesen. Szívesen várjuk a nagyszülőket és a nevelőszülőket is.</p></div>
+        </details>
+        <details id="gyik-online">
+          <summary>Lehet online is konzultálni?</summary>
+          <div><p>Kivételes esetben igen. A konzultáció alapvetően személyes beszélgetés a tatai műhelyben.</p></div>
+        </details>
+        <details id="gyik-dij">
+          <summary>Meddig tart egy konzultáció, és mennyibe kerül?</summary>
+          <div><p>Egy konzultáció általában másfél óra, a díja 25&nbsp;000 Ft.</p></div>
         </details>
       </div>
     </div>
@@ -438,10 +439,10 @@
     <div>
       <h2 class="site-footer__title">Itt talál minket</h2>
       <address class="contact-list">
-        <p><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg><span>2890 Tata, Alkotmány u. 2. <mark class="todo" title="ELLENŐRIZENDŐ: egy régi katalógus Piac tér 1.-et ír">Ellenőrizendő: cím</mark></span></p>
+        <p><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg><span>2890 Tata, Alkotmány u. 2.</span></p>
         <p><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.5a11 11 0 0 0 7.1 7.1l1.5-2.1 4.2 1.6V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7 2 2 0 0 1 5 3.5z"/></svg><a href="tel:+36306325350">+36 30 632 5350</a></p>
         <p><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:tataifejlesztes@gmail.com">tataifejlesztes@gmail.com</a></p>
-        <p class="contact-list__note">Foglalkozások előzetes egyeztetés alapján. <mark class="todo" title="ADAT KELL: mikor hívható telefonon (pl. hétköznap 9-17)? Visszahív-e, ha nem veszi fel?">Adat kell: telefonos elérhetőség</mark></p>
+        <p class="contact-list__note">Telefonon 9 és 18 óra között hívható. Ha épp foglalkozás van, és nem tudjuk felvenni, visszahívjuk Önöket. Foglalkozások előzetes egyeztetés alapján.</p>
       </address>
     </div>
     <div>

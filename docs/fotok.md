@@ -364,3 +364,12 @@ Még használatban (maradnak):
 - `og-image.png`: közösségi előnézet. Ellenőrizve: logó és szöveg, fotó nincs rajta, maradhat.
 
 Nem került be, de előkészítve: a Rólunk csapatkártyájába (`team-card__photo`) Margaréta portréja. Ehhez CSS kellene (`.team-card__photo` kép-változat); amíg Margaréta nem erősíti meg a portrét, nem tesszük be.
+
+## G) Margó kérdőív-válaszai után (2026-12-12)
+
+- **FE-2: engedély megvan** a `652493063_1846596459606660_4089683396786015380_n.jpg` képre (kutyás csoport, gyerekek és egy felnőtt) → `public/assets/img/foto/kutyas-csoport-zafirral-700.webp` / `-1400.webp`, a Kutyás oldal hero-ja. Egy kislány arca profilból részben látszik (engedéllyel rendben).
+- **FM-2:** a `zafir-tabor-polok` a táborban készült → a Barátságtábor hero-jába is bekerült.
+- **FM-1:** a zöld ajtó az utcai bejárat (Kapcsolat: „Az utcai bejárat”).
+- **FN-2:** a macskás tusrajz nem használható (más alkotása); a Merész Macskánál illusztráció-helyőrző marad.
+- **K-7 és a többi FE-sor (FE-1, FE-3...FE-13): üres válasz** → ezek a képek nem kerülnek ki, minden más fotó arcmentes marad. A kért új képekre (FK-1...FK-18) sem jött válasz.
+
