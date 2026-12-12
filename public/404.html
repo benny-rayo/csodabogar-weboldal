@@ -35,7 +35,7 @@
 <!-- elevated réteg (docs/elevated-design.md): ennek az egy sornak a törlésével visszaáll az eredeti megjelenés -->
 <link rel="stylesheet" href="/assets/css/elevated.css"><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("el-motion")</script><script src="/assets/js/elevated.js" defer></script>
 </head>
-<body>
+<body data-page="404">
 <a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
 <!-- ===== global.header ===== -->
 <header class="site-header" id="fejlec">
@@ -95,7 +95,7 @@
     <div class="container container--narrow notfound__inner">
       <img class="notfound__bug float" src="/assets/svg/kabala-repulo.svg" alt="" width="180" height="128" style="--r0:-6deg;--r1:6deg">
       <p class="eyebrow rise">404</p>
-      <h1 class="sticker-title rise" id="hero-cim"><span>Ez az oldal</span> <span class="is-navy">elrepült</span></h1>
+      <h1 class="sticker-title rise" id="hero-cim"><span>Ez az oldal</span> <span class="is-navy"><span class="hand-underline">elrepült<svg class="hand-underline__svg el-only" hidden viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M7 18C60 12 118 9 176 11.5S262 19 293 13" pathLength="1"/></svg></span></span></h1>
       <p class="lead rise" style="--d:.12s">Nem találjuk, amit keres. Lehet, hogy elköltözött, vagy elírás került a címbe. Innen biztosan továbbjut:</p>
       <div class="cluster btn-row notfound__actions">
         <a class="btn btn--primary btn--lg" href="/index.html">Vissza a főoldalra</a>

@@ -126,7 +126,7 @@
 }
 </script>
 </head>
-<body>
+<body data-page="kapcsolat">
 <a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
 <!-- ===== global.header ===== -->
 <header class="site-header" id="fejlec">
@@ -187,7 +187,7 @@
     <div class="container split">
       <div class="page-hero__text">
         <p class="eyebrow rise">Kapcsolat</p>
-        <h1 class="sticker-title rise" id="hero-cim"><span>Tanácstalannak érzik magukat?</span> <span class="is-navy">Beszélgessünk.</span></h1>
+        <h1 class="sticker-title rise" id="hero-cim"><span><span class="w" style="--i:0">Tanácstalannak</span> <span class="w" style="--i:1">érzik</span> <span class="w" style="--i:2">magukat?</span></span> <span class="is-navy"><span class="hand-underline"><span class="w" style="--i:3">Beszélgessünk.</span><svg class="hand-underline__svg el-only" hidden viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M7 18C60 12 118 9 176 11.5S262 19 293 13" pathLength="1"/></svg></span></span></h1>
         <p class="lead rise" style="--d:.12s">Írjanak, vagy hívjanak fel nyugodtan. Nem kell előre tudniuk, melyik program a jó, és beutaló sem kell. Elég, ha elmondják, mi aggasztja Önöket, a többit együtt kitaláljuk. A gyermek fejlesztése mellett a kételyeik eloszlatásában is szívesen segítségükre leszek.</p>
         <div class="cluster btn-row rise" style="--d:.2s">
           <a class="btn btn--sun btn--lg" href="tel:+36306325350"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.5a11 11 0 0 0 7.1 7.1l1.5-2.1 4.2 1.6V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7 2 2 0 0 1 5 3.5z"/></svg>Hívom: 30/632 5350</a>
@@ -212,13 +212,13 @@
   <!-- ============ kapcsolat.adatok ============ -->
   <section class="section grid-paper contact-info" aria-labelledby="adatok-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Elérhetőségek</p>
         <h2 id="adatok-cim">Itt érnek el minket</h2>
         <p>Foglalkozások előzetes egyeztetés alapján, hétköznap délutánonként. Hétvégén nem tartok foglalkozást.</p>
       </div>
       <div class="contact-layout">
-        <ul class="contact-cards">
+        <ul class="contact-cards" data-reveal-stagger>
           <li class="card contact-card" style="--prog-soft:#FFEFE5;--prog-ink:var(--narancs-700)">
             <span class="icon-circle"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span>
             <div class="contact-card__body">
@@ -268,7 +268,7 @@
           </li>
         </ul>
 
-        <div class="contact-side">
+        <div class="contact-side" data-reveal-stagger="photo">
           <figure class="card map-card" id="terkep">
             <div class="map-card__art">
               <svg viewBox="0 0 480 330" role="img" aria-label="Illusztrált térkép: a Csodabogár Fejlesztő Műhely helye, Tata, Alkotmány u. 2.">
@@ -326,7 +326,7 @@
     <img class="deco deco--hide-sm" src="assets/svg/papirrepulo.svg" alt="" width="100" height="64" style="width:100px;right:6%;top:70px;rotate:-10deg">
     <img class="deco deco--hide-sm" src="assets/svg/level.svg" alt="" width="40" height="52" style="width:40px;left:5%;bottom:120px;rotate:24deg">
     <div class="container container--narrow">
-      <div class="card card--paper tape form-card">
+      <div class="card card--paper tape form-card" data-reveal>
         <img class="form-card__bug" src="assets/svg/kabala-olvaso.svg" alt="" width="100" height="102" loading="lazy">
         <div class="section-head form-card__head">
           <p class="eyebrow">Üzenet</p>
@@ -424,16 +424,16 @@
     <img class="deco deco--hide-sm" src="assets/svg/nap.svg" alt="" width="84" height="84" style="width:84px;right:6%;top:64px">
     <img class="deco drift deco--hide-sm" src="assets/svg/felho.svg" alt="" width="120" height="72" style="width:120px;left:5%;top:90px">
     <div class="container">
-      <div class="section-head section-head--center">
+      <div class="section-head section-head--center" data-reveal>
         <p class="eyebrow">Mi történik ezután?</p>
         <h2 id="mi-tortenik-cim">Mi történik, miután írtak?</h2>
       </div>
-      <ol class="steps steps--trail steps--three">
+      <ol class="steps steps--trail steps--three" data-reveal-stagger>
         <li><h3>Jelentkezem.</h3><p>Telefonon vagy e-mailben válaszolok, általában egy munkanapon belül.</p></li>
         <li><h3>Időpontot egyeztetünk.</h3><p>Egy új családnak általában egy-két héten belül tudok időpontot adni.</p></li>
         <li><h3>Első találkozás a műhelyben.</h3><p>Megismerem Önöket és a gyermeket, és együtt eldöntjük, hogyan tovább.</p></li>
       </ol>
-      <div class="hogyan__end">
+      <div class="hogyan__end" data-reveal>
         <img src="assets/svg/kabala-integeto.svg" alt="" width="84" height="84" loading="lazy">
         <p class="next-steps__calm">Minden egy beszélgetéssel indul.</p>
       </div>
@@ -444,7 +444,7 @@
   <!-- ============ kapcsolat.gyik ============ -->
   <section class="section section--white" id="gyik" aria-labelledby="gyik-cim">
     <div class="container faq-layout">
-      <div class="faq-layout__aside">
+      <div class="faq-layout__aside" data-reveal>
         <p class="eyebrow">Gyakori kérdések</p>
         <h2 id="gyik-cim">Kérdések és válaszok</h2>
         <p>Összegyűjtöttük, amit a szülők az első hívás előtt kérdezni szoktak. Ha valamire nem talál választ, kérdezzen bátran.</p>
@@ -457,7 +457,7 @@
         </nav>
       </div>
       <div class="faq-groups">
-        <div class="faq-group" id="gyik-elso-lepes">
+        <div class="faq-group" data-reveal id="gyik-elso-lepes">
           <h3 class="faq-group__title"><span class="faq-group__num">1</span>Az első lépés</h3>
           <div class="faq">
             <details id="gyik-kinovi">
@@ -483,7 +483,7 @@
           </div>
         </div>
 
-        <div class="faq-group" id="gyik-papirok">
+        <div class="faq-group" data-reveal id="gyik-papirok">
           <h3 class="faq-group__title"><span class="faq-group__num">2</span>Szakértői vélemény, papírok</h3>
           <div class="faq">
             <details id="gyik-szakertoi">
@@ -505,7 +505,7 @@
           </div>
         </div>
 
-        <div class="faq-group" id="gyik-programok">
+        <div class="faq-group" data-reveal id="gyik-programok">
           <h3 class="faq-group__title"><span class="faq-group__num">3</span>Programok</h3>
           <div class="faq">
             <details id="gyik-melyik">
@@ -527,7 +527,7 @@
           </div>
         </div>
 
-        <div class="faq-group" id="gyik-gyakorlati">
+        <div class="faq-group" data-reveal id="gyik-gyakorlati">
           <h3 class="faq-group__title"><span class="faq-group__num">4</span>Gyakorlati kérdések</h3>
           <div class="faq">
             <details id="gyik-ar">
@@ -555,7 +555,7 @@
             </details>
           </div>
         </div>
-        <div class="card faq-more">
+        <div class="card faq-more" data-reveal>
           <p><b>Nem találta a választ?</b> Kérdezzen bátran, szívesen segítünk.</p>
           <div class="cluster btn-row">
             <a class="btn btn--sun" href="tel:+36306325350"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.5a11 11 0 0 0 7.1 7.1l1.5-2.1 4.2 1.6V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7 2 2 0 0 1 5 3.5z"/></svg>Hívom: 30/632 5350</a>

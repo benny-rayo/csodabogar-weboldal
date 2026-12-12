@@ -51,7 +51,7 @@
 }
 </script>
 </head>
-<body>
+<body data-page="galeria">
 <a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
 <!-- ===== global.header ===== -->
 <header class="site-header" id="fejlec">
@@ -112,7 +112,7 @@
     <div class="container split">
       <div class="page-hero__text">
         <p class="eyebrow rise">Galéria</p>
-        <h1 class="sticker-title rise" id="hero-cim"><span>Bepillantás a Csodabogár</span> <span class="is-navy">mindennapjaiba</span></h1>
+        <h1 class="sticker-title rise" id="hero-cim"><span><span class="w" style="--i:0">Bepillantás</span> <span class="w" style="--i:1">a</span> <span class="w" style="--i:2">Csodabogár</span></span> <span class="is-navy"><span class="hand-underline"><span class="w" style="--i:3">mindennapjaiba</span><svg class="hand-underline__svg el-only" hidden viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M7 18C60 12 118 9 176 11.5S262 19 293 13" pathLength="1"/></svg></span></span></h1>
         <p class="lead rise" style="--d:.12s">Gyöngyfűzés és bábozás, üvegre festett erdő, szerdai délutánok Zafírral és nyári napok a tóparton. Így néz ki nálunk egy átlagos hét.</p>
         <p class="gallery-hero__note rise" style="--d:.18s"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>A gyerekek arcát nem mutatjuk. A képeken a kezek, az alkotások és Zafír a főszereplők. <mark class="todo" title="ELLENŐRIZENDŐ: minden programnál érvényes, hogy a gyerekek arca nem látszhat a képeken (Margaréta a MOZAIK-képeknél kérte)?">Ellenőrizendő: minden képre érvényes?</mark></p>
         <div class="cluster btn-row rise" style="--d:.22s">
@@ -156,7 +156,7 @@
         <p class="filter-bar__count" aria-live="polite" data-gallery-count="galeriaracs">24 kép</p>
       </div>
 
-      <ul class="gallery-grid" id="galeriaracs" data-lightbox>
+      <ul class="gallery-grid" id="galeriaracs" data-lightbox data-reveal-stagger="photo">
         <li class="g-item g-item--big tape" data-tags="zafirral" style="--t:-1.2deg"><button class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/kutyas-karikak-zafir-1400.webp" data-caption="Szerda délután Zafírral">
           <img src="assets/img/foto/kutyas-karikak-zafir-700.webp" srcset="assets/img/foto/kutyas-karikak-zafir-700.webp 700w, assets/img/foto/kutyas-karikak-zafir-1400.webp 1400w" sizes="(min-width: 900px) 580px, 92vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Karikákból épített alagút, egy gyerek átmászik rajta, a háttérben Zafír figyel">
           <span class="g-item__cat" aria-hidden="true">Zafírral</span><span class="mosaic__cap" aria-hidden="true">Szerda délután Zafírral</span></button></li>
@@ -234,7 +234,7 @@
       <p class="gallery__hint">Kattintson egy képre a nagyításhoz. A nagy nézetben a nyilakkal lapozhat, az Esc bezárja.</p>
 
       <!-- ============ galeria.fb ============ -->
-      <aside class="card fb-band" aria-labelledby="fb-cim">
+      <aside class="card fb-band" aria-labelledby="fb-cim" data-reveal>
         <img class="fb-band__bug" src="assets/svg/kabala-integeto.svg" alt="" width="110" height="110" loading="lazy">
         <div>
           <h2 id="fb-cim">Még több kép a Facebookon</h2>
