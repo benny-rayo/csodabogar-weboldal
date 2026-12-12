@@ -1,0 +1,625 @@
+/* ==========================================================================
+   Csodabogár Fejlesztő Műhely · elevated.css ("A Csodabogár füzet", csiszolt réteg)
+   A site.css UTÁN töltődik, és csak felülír / kiegészít. A site.css változatlan.
+   Specifikáció: docs/elevated-design.md
+   Visszavonás: a src/build/partials/head.html "elevated" sorának törlése, majd build.
+   Szerkezet:
+     E0  Tokenek (finomított színek, tipó, térköz, árnyék, mozgás)
+     E1  Alapok, tipográfia, linkek, fókusz
+     E2  Papír: textúra, kockás lap, szakaszhátterek, elválasztók
+     E3  Fejléc, menü, mobil menü
+     E4  Gombok
+     E5  Matrica-címsor, margójegyzet, kézzel rajzolt aláhúzás
+     E6  Pill, chip, kör-badge
+     E7  Kártyák (alap, füzetlap, program, idézet)
+     E8  Polaroid, ragasztószalag, fotókeret
+     E9  Statisztika, lépések, buborék, GYIK
+     E10 CTA-sáv, lábléc, mobil alsó sáv
+     E11 Főoldal: hero
+     E12 Főoldal: további szakaszok
+     E13 Mozgásrendszer: megjelenés, oldalváltás, parallax
+     E14 Csökkentett mozgás, nyomtatás
+   ========================================================================== */
+
+/* ---------- E0. Tokenek ---------- */
+:root{
+  /* Papír és lap */
+  --krem:#FAF4E8;            /* füzetlap alap (változatlan) */
+  --krem-mely:#F4ECDC;
+  --feher:#FFFCF7;           /* "fehér lap" szakaszok: meleg törtfehér, a kártyák tiszta #fff-e kiemelkedik rajta */
+  --racs:#E0EDF0;            /* kockavonal: halványabb, hogy szöveg mögött ne zajongjon */
+  --racs-eros:#CFE3E9;
+  --margo:#F2A7A3;
+
+  /* Tinta */
+  --tinta:#3B2416;
+  --tinta-2:#6B4A36;
+  --navy:#143C8C;
+  --navy-900:#0E2A63;
+
+  /* Logószínek, finomítva: mélyebb, melegebb piros; a többi inkább halvány tónusként él */
+  --piros:#E2302A;           /* matrica-címsor piros */
+  --piros-600:#CF2C24;       /* fő gomb (fehér szöveg 5.2:1) */
+  --piros-700:#BE231C;       /* kis piros szöveg */
+  --piros-900:#8C1A13;       /* gomb pereme */
+  --sarga:#FFD23F;
+  --sarga-mely:#F2B90F;
+  --sarga-perem:#B98600;
+  --zold:#3DA047; --zold-700:#26762F;
+  --kek:#1F6FD1;  --kek-700:#1C64C0;
+
+  /* Halvány tónusok (washes) */
+  --wash-kek:#EAF3FC;
+  --wash-zold:#EAF5E6;
+  --wash-sarga:#FFF4D6;
+  --wash-piros:#FDECE9;
+  --wash-turkiz:#E3F4F5;
+  --wash-lila:#F1EBFA;
+  --wash-narancs:#FFEFE4;
+
+  /* Ég */
+  --eg-felso:#B2DEF9;
+  --eg-kozep:#D2EDFC;
+  --eg-also:#EDF8FF;
+
+  /* Tipográfia: folyékony skála (min 390px, max 1440px körül) */
+  --fs-body:clamp(1.0625rem,1.02rem + .2vw,1.1875rem);    /* 17 -> 19 */
+  --fs-small:1rem;                                        /* 16 */
+  --fs-xs:.9375rem;                                       /* 15, csak címkékhez */
+  --fs-lead:clamp(1.125rem,1.04rem + .42vw,1.3125rem);    /* 18 -> 21 */
+  --fs-h4:clamp(1.1875rem,1.1rem + .4vw,1.4375rem);       /* 19 -> 23 */
+  --fs-h3:clamp(1.375rem,1.22rem + .7vw,1.875rem);        /* 22 -> 30 */
+  --fs-h2:clamp(1.875rem,1.4rem + 2.1vw,3rem);            /* 30 -> 48 */
+  --fs-h1:clamp(2.375rem,1.55rem + 3.7vw,4.5rem);         /* 38 -> 72 */
+  --fs-hand:clamp(1.375rem,1.25rem + .55vw,1.75rem);
+  --lh-body:1.62;
+  --lh-tight:1.04;
+  --measure:62ch;
+
+  /* 8-as rács */
+  --s-1:8px; --s-2:16px; --s-3:24px; --s-4:32px; --s-5:40px; --s-6:48px; --s-7:64px; --s-8:80px; --s-9:96px; --s-10:128px;
+  --section-y:clamp(4.5rem,2.75rem + 5.5vw,8rem);         /* 72 -> 128 */
+  --gutter:clamp(16px,4.2vw,40px);
+
+  /* Sugarak: hierarchia szerint */
+  --r-xs:3px; --r-sm:10px; --r-md:16px; --r-lg:24px; --r-xl:32px;
+
+  /* Árnyékok: többrétegű, meleg (a tinta barnájából), felülről jövő fény */
+  --sh-1:0 1px 1px rgba(59,36,22,.05),0 2px 6px -2px rgba(59,36,22,.10);
+  --sh-2:0 1px 2px rgba(59,36,22,.06),0 6px 14px -6px rgba(59,36,22,.14),0 18px 32px -18px rgba(59,36,22,.16);
+  --sh-3:0 2px 3px rgba(59,36,22,.06),0 12px 24px -10px rgba(59,36,22,.18),0 32px 56px -28px rgba(59,36,22,.22);
+  --sh-4:0 3px 6px rgba(59,36,22,.07),0 18px 34px -12px rgba(59,36,22,.22),0 48px 80px -36px rgba(59,36,22,.28);
+  --sh-photo:0 1px 1.5px rgba(59,36,22,.12),0 8px 16px -8px rgba(59,36,22,.22),0 26px 44px -22px rgba(59,36,22,.30);
+  --sh-photo-lift:0 2px 3px rgba(59,36,22,.10),0 16px 26px -10px rgba(59,36,22,.24),0 40px 64px -28px rgba(59,36,22,.34);
+  /* a régi tokenek is a meleg árnyékokra mutatnak, így minden oldal profitál */
+  --shadow-sm:var(--sh-1);
+  --shadow-md:var(--sh-2);
+  --shadow-lg:var(--sh-3);
+
+  /* Mozgás */
+  --ease-out:cubic-bezier(.22,1,.36,1);        /* megjelenés, emelkedés */
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);    /* hero belépő */
+  --ease-in-out:cubic-bezier(.65,0,.35,1);     /* rajzolódás, repülés */
+  --ease-soft:cubic-bezier(.45,.05,.35,1);     /* lebegés */
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);  /* pattanás */
+  --ease-spring-soft:cubic-bezier(.3,1.35,.55,1);
+  --dur-fast:140ms; --dur:260ms; --dur-slow:600ms;
+  --t-press:90ms; --t-hover:220ms; --t-lift:380ms; --t-reveal:720ms; --t-draw:1100ms;
+}
+
+/* ---------- E1. Alapok, tipográfia, linkek, fókusz ---------- */
+body{line-height:var(--lh-body);font-weight:500;font-feature-settings:"kern" 1;font-optical-sizing:auto}
+h1,h2,h3,h4{letter-spacing:-.012em;font-kerning:normal}
+h2{font-size:var(--fs-h2);line-height:1.06;letter-spacing:-.018em}
+h3{font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.01em}
+h4{font-size:var(--fs-h4);line-height:1.2}
+.lead{font-size:var(--fs-lead);line-height:1.52}
+p{max-width:var(--measure)}
+::selection{background:#FFE58A;color:var(--tinta)}
+
+/* szövegközi linkek: puhább aláhúzás, hoverre telt */
+a{text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);text-decoration-thickness:2px;text-underline-offset:.22em;
+  transition:color var(--t-hover) var(--ease-out),text-decoration-color var(--t-hover) var(--ease-out)}
+a:hover{text-decoration-color:currentColor}
+
+/* fókusz: vastag navy gyűrű + halvány sárga udvar, minden felületen jól látszik */
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:8px}
+a:not(.btn):focus-visible{background:rgba(255,210,63,.35);border-radius:4px}
+.site-footer :focus-visible,.section--navy :focus-visible{outline-color:var(--sarga)}
+
+/* kézzel rajzolt aláhúzás (közös maszk): .text-link, .card__more, menü, lábléc */
+:root{--squiggle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.6C14 3.4 27 7.9 41 5.6S67 2.5 81 4.8 106 7.6 118 4.1' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.text-link,.card--program .card__more{position:relative;text-decoration:none}
+.text-link::after,.card--program .card__more::before{content:"";position:absolute;left:0;right:1.6em;bottom:.05em;height:7px;background:currentColor;
+  -webkit-mask:var(--squiggle) center/100% 100% no-repeat;mask:var(--squiggle) center/100% 100% no-repeat;
+  scale:0 1;transform-origin:left center;transition:scale var(--t-lift) var(--ease-out)}
+.text-link:hover::after,.card--program:hover .card__more::before,.card--program .card__more:focus-visible::before{scale:1 1}
+.text-link::after{scale:1 1;opacity:.35}
+.text-link:hover::after{opacity:1}
+
+/* ---------- E2. Papír: textúra, kockás lap, szakaszhátterek, elválasztók ---------- */
+/* finom papírszemcse az egész oldalon (egy rögzített, kattintás-átengedő réteg, keverés nélkül) */
+body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .09 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px}
+
+/* kockás füzetlap: halványabb vonal; a lap tetején (hero) puha fény. Egymás alatti kockás szakaszoknál
+   nincs fény, mert az illesztésnél csíkot rajzolna. */
+.grid-paper{background-color:var(--krem);
+  background-image:linear-gradient(var(--racs) 1px,transparent 1px),linear-gradient(90deg,var(--racs) 1px,transparent 1px);
+  background-size:var(--grid) var(--grid);background-position:-1px -1px}
+:is(.hero,.page-hero,.prog-hero).grid-paper:not(.grid-paper--margo){
+  background-image:radial-gradient(120% 70% at 50% -8%,rgba(255,255,255,.62),rgba(255,255,255,0) 62%),
+    linear-gradient(var(--racs) 1px,transparent 1px),linear-gradient(90deg,var(--racs) 1px,transparent 1px);
+  background-size:100% 100%,var(--grid) var(--grid),var(--grid) var(--grid);background-position:0 0,-1px -1px,-1px -1px}
+.grid-paper--blue{background-color:#ECF7FD;
+  background-image:linear-gradient(#D3EBF8 1px,transparent 1px),linear-gradient(90deg,#D3EBF8 1px,transparent 1px)}
+@media (min-width:1100px){
+  .grid-paper--margo{background-image:linear-gradient(90deg,transparent calc(var(--margo-x,72px) - 1px),var(--margo) calc(var(--margo-x,72px) - 1px),var(--margo) calc(var(--margo-x,72px) + 1px),transparent calc(var(--margo-x,72px) + 1px)),
+    linear-gradient(var(--racs) 1px,transparent 1px),linear-gradient(90deg,var(--racs) 1px,transparent 1px);
+    background-size:100% 100%,var(--grid) var(--grid),var(--grid) var(--grid);background-position:0 0,-1px -1px,-1px -1px}
+}
+.divider--grid{background-image:linear-gradient(var(--racs) 1px,transparent 1px),linear-gradient(90deg,var(--racs) 1px,transparent 1px)}
+.divider--grid-blue{background-color:#ECF7FD;background-image:linear-gradient(#D3EBF8 1px,transparent 1px),linear-gradient(90deg,#D3EBF8 1px,transparent 1px)}
+
+.section--white{background:var(--feher)}
+.section--sky{background:linear-gradient(180deg,var(--eg-felso) 0%,var(--eg-kozep) 52%,var(--eg-also) 100%)}
+.section-head{max-width:44rem;margin-bottom:clamp(2.5rem,1.6rem + 3vw,4rem)}
+.section-head h2{margin-bottom:.3em}
+.section-head p{color:var(--tinta)}
+
+/* elválasztók: kézzel vágott, organikusabb formák */
+.divider--wave{--divider-shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,52C150,30 290,24 455,38C620,52 745,66 915,54C1080,42 1250,26 1440,38V80H0z'/%3E%3C/svg%3E")}
+.divider--torn{--divider-shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,80V40L15,47L33,49L50,49L58,45L78,47L96,43L110,44L125,47L133,44L144,51L161,44L179,44L194,44L202,50L213,44L233,50L244,51L258,48L269,50L285,50L304,43L316,42L326,41L338,45L346,45L358,42L376,43L387,42L404,38L424,37L441,43L449,43L461,40L469,35L479,43L490,41L509,42L521,36L535,39L545,39L562,39L571,40L580,34L595,39L607,38L622,32L633,31L642,31L659,38L669,29L688,33L701,31L716,36L730,32L739,37L747,33L765,30L782,37L797,36L807,33L816,37L828,34L848,38L868,35L882,38L895,34L908,33L921,41L940,39L954,37L963,36L981,42L993,42L1010,42L1026,43L1039,43L1050,42L1067,44L1079,47L1095,44L1103,44L1114,46L1127,47L1143,48L1155,47L1172,49L1184,49L1203,48L1222,51L1237,47L1247,50L1266,47L1282,49L1299,44L1316,48L1332,46L1348,49L1363,48L1372,43L1385,47L1396,47L1411,41L1425,42L1434,41L1440,41V80z'/%3E%3C/svg%3E");
+  --div-h:clamp(18px,2.6vw,34px);filter:drop-shadow(0 -1px 0 rgba(59,36,22,.07))}
+.divider.divider--deckle{--divider-shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,80V50Q15,31 29,52Q44,32 59,51Q71,32 84,52Q101,37 118,51Q130,30 142,52Q153,28 164,54Q181,32 197,51Q208,33 219,51Q232,36 244,51Q259,34 274,54Q289,33 304,53Q320,34 337,52Q356,29 374,54Q391,36 408,52Q421,38 434,53Q449,30 463,52Q482,30 500,51Q513,29 526,52Q544,33 563,50Q579,29 595,50Q607,33 619,52Q636,35 653,49Q665,35 676,51Q689,30 701,49Q714,28 726,48Q742,33 759,48Q771,32 784,50Q801,31 819,49Q832,30 844,49Q860,32 877,49Q889,31 902,48Q916,30 929,46Q941,27 953,46Q968,29 984,47Q1003,28 1022,47Q1040,31 1057,46Q1076,25 1094,47Q1107,26 1119,49Q1132,24 1144,49Q1160,30 1176,47Q1187,25 1198,48Q1215,32 1232,50Q1248,32 1263,48Q1280,35 1297,49Q1312,28 1328,51Q1341,27 1354,50Q1365,34 1377,51Q1388,35 1399,51Q1415,36 1431,51Q1435,28 1440,52V80z'/%3E%3C/svg%3E");
+  --div-h:clamp(16px,2.2vw,30px)}
+
+/* ---------- E3. Fejléc, menü, mobil menü ---------- */
+.site-header{--hdr-h:68px;border-bottom:0;transition:margin-bottom var(--t-lift) var(--ease-out);view-transition-name:site-header}
+.site-header::before{background:rgba(250,244,232,.94);box-shadow:0 1px 0 rgba(59,36,22,.07);
+  transition:background-color var(--t-lift) var(--ease-out),box-shadow var(--t-lift) var(--ease-out)}
+.site-header__inner{min-height:var(--hdr-h);transition:min-height var(--t-lift) var(--ease-out)}
+@media (min-width:900px){.site-header{--hdr-h:80px}}
+/* görgetéskor: alacsonyabb, áttetszőbb, homályos háttér; a margin kiegyenlíti a magasságváltozást, így semmi nem ugrik */
+.site-header.is-scrolled{--hdr-h:60px;margin-bottom:8px}
+@media (min-width:900px){.site-header.is-scrolled{--hdr-h:66px;margin-bottom:14px}}
+.site-header.is-scrolled::before{background:rgba(250,244,232,.8);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);
+  box-shadow:0 1px 0 rgba(59,36,22,.06),0 10px 28px -18px rgba(59,36,22,.35)}
+.brand img{transition:rotate var(--dur) var(--ease-spring),scale var(--t-lift) var(--ease-out)}
+.site-header.is-scrolled .brand img{scale:.88}
+.brand:hover img{rotate:-8deg}
+.brand__name{letter-spacing:-.01em}
+
+.nav--desktop{gap:2px}
+.nav a{position:relative;padding:.5em .8em;border-radius:var(--r-sm);font-weight:700;transition:background-color var(--t-hover) var(--ease-out),color var(--t-hover)}
+.nav a:hover{background:rgba(20,60,140,.06);color:var(--navy)}
+.nav a::after{content:"";position:absolute;left:.75em;right:.75em;bottom:.2em;height:7px;background:currentColor;opacity:.4;
+  -webkit-mask:var(--squiggle) center/100% 100% no-repeat;mask:var(--squiggle) center/100% 100% no-repeat;
+  scale:0 1;transform-origin:left center;transition:scale var(--t-lift) var(--ease-out)}
+.nav a:hover::after{scale:1 1}
+.nav a[aria-current="page"]{background:none;box-shadow:none}
+.nav a[aria-current="page"]::after{scale:1 1;opacity:1;background:var(--piros-600)}
+
+.menu-toggle{border-width:2.5px;box-shadow:0 3px 0 var(--navy);background:#fff}
+.menu-toggle:active{translate:0 2px;box-shadow:0 1px 0 var(--navy)}
+
+/* mobil menü: elegánsan nyíló panel, lépcsőzetesen beúszó tételek */
+html.js .mobile-menu{top:calc(var(--hdr-h) + env(safe-area-inset-top,0px));border-top:0;box-shadow:inset 0 1px 0 rgba(59,36,22,.08),0 30px 60px -30px rgba(59,36,22,.35)}
+html.js .mobile-menu.is-open{animation:el-menu-in 420ms var(--ease-out-expo) both}
+.mobile-menu__nav a{position:relative;font-size:1.625rem;letter-spacing:-.01em;border-radius:var(--r-md)}
+.mobile-menu__nav a:hover{background:rgba(20,60,140,.06)}
+.mobile-menu__nav a[aria-current="page"]{background:none;box-shadow:none}
+.mobile-menu__nav a[aria-current="page"]::after{content:"";position:absolute;left:1rem;width:5.5em;max-width:calc(100% - 2rem);bottom:.35rem;height:8px;background:var(--piros-600);
+  -webkit-mask:var(--squiggle) center/100% 100% no-repeat;mask:var(--squiggle) center/100% 100% no-repeat}
+.mobile-menu__programs{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2)}
+.mobile-menu.is-open .mobile-menu__nav a,.mobile-menu.is-open .mobile-menu__programs,.mobile-menu.is-open .mobile-menu__cta{animation:el-item-in 520ms var(--ease-out-expo) both}
+.mobile-menu.is-open .mobile-menu__nav a:nth-child(2){animation-delay:40ms}
+.mobile-menu.is-open .mobile-menu__nav a:nth-child(3){animation-delay:80ms}
+.mobile-menu.is-open .mobile-menu__nav a:nth-child(4){animation-delay:120ms}
+.mobile-menu.is-open .mobile-menu__nav a:nth-child(5){animation-delay:160ms}
+.mobile-menu.is-open .mobile-menu__programs{animation-delay:200ms}
+.mobile-menu.is-open .mobile-menu__cta{animation-delay:250ms}
+@keyframes el-menu-in{from{opacity:0;transform:translate3d(0,-8px,0)}}
+@keyframes el-item-in{from{opacity:0;transform:translate3d(0,10px,0)}}
+
+/* ---------- E4. Gombok: tapintható "matrica-gomb" ---------- */
+.btn{--btn-depth:4px;--btn-hi:rgba(255,255,255,.34);--btn-ring:0px;--btn-cast:rgba(59,36,22,.38);--btn-grad:none;
+  --btn-shadow:inset 0 1px 0 var(--btn-hi),inset 0 0 0 var(--btn-ring) var(--btn-border),0 var(--btn-depth) 0 var(--btn-edge),0 calc(var(--btn-depth) + 6px) 16px -8px var(--btn-cast);
+  border:0;padding:.74em 1.55em .66em;min-height:52px;letter-spacing:.005em;
+  background-color:var(--btn-bg);background-image:var(--btn-grad);box-shadow:var(--btn-shadow);
+  transition:translate var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),background-color var(--t-hover),filter var(--t-hover)}
+.btn:hover{translate:0 -2px;rotate:0deg;--btn-depth:6px;box-shadow:var(--btn-shadow)}
+.btn:active{translate:0 3px;--btn-depth:1px;box-shadow:var(--btn-shadow);transition-duration:var(--t-press)}
+.btn:focus-visible{outline-offset:5px;border-radius:var(--r-pill)}
+.btn--primary{--btn-bg:var(--piros-600);--btn-grad:linear-gradient(180deg,#DB3A31 0%,#C9281F 100%);--btn-edge:var(--piros-900);--btn-border:var(--piros-600);--btn-cast:rgba(140,26,19,.55)}
+.btn--primary:hover{--btn-grad:linear-gradient(180deg,#E0443A 0%,#CC2B22 100%)}
+.btn--secondary{--btn-bg:#fff;--btn-fg:var(--navy);--btn-edge:var(--navy);--btn-border:var(--navy);--btn-ring:2.5px;--btn-hi:rgba(255,255,255,0);--btn-cast:rgba(20,60,140,.28)}
+.btn--secondary:hover{--btn-bg:#F7FAFF}
+.btn--sun{--btn-bg:var(--sarga);--btn-grad:linear-gradient(180deg,#FFDA5A 0%,#FFC928 100%);--btn-fg:var(--tinta);--btn-edge:var(--sarga-perem);--btn-border:var(--sarga);--btn-hi:rgba(255,255,255,.55);--btn-cast:rgba(150,105,0,.45)}
+.btn--navy{--btn-grad:linear-gradient(180deg,#1A4699 0%,#123782 100%);--btn-cast:rgba(14,42,99,.5)}
+.btn--prog{--btn-grad:linear-gradient(180deg,color-mix(in srgb,var(--prog-btn,var(--prog)) 88%,#fff) 0%,var(--prog-btn,var(--prog)) 100%);--btn-cast:color-mix(in srgb,var(--prog-edge,var(--prog-ink)) 55%,transparent)}
+.btn--ghost{--btn-shadow:none;box-shadow:none}
+.btn--ghost:hover{--btn-shadow:none}
+.btn--lg{min-height:58px;font-size:1.1875rem;padding-inline:1.75em}
+.mobile-cta .btn,.btn--fb,.contact-card__btn{box-shadow:var(--btn-shadow)}
+.btn--fb{--btn-edge:var(--navy-900);--btn-ring:0px}
+.contact-card__btn{--btn-depth:3px}
+
+/* ---------- E5. Matrica-címsor, margójegyzet, kézzel rajzolt aláhúzás ---------- */
+.sticker-title{letter-spacing:-.022em;line-height:.98}
+@supports (paint-order:stroke) and (-webkit-text-stroke:1px #fff){
+  /* vékonyabb, tisztább fehér körvonal; a papíron egy hajszálnyi meleg él és lágy, kétrétegű árnyék adja a mélységet */
+  .sticker-title{-webkit-text-stroke:.118em #fff;paint-order:stroke fill;text-shadow:none;
+    filter:drop-shadow(0 0 .6px rgba(59,36,22,.34)) drop-shadow(0 .045em 0 rgba(20,60,140,.11)) drop-shadow(0 .1em .14em rgba(59,36,22,.13))}
+}
+.eyebrow{font-size:clamp(1.375rem,1.24rem + .5vw,1.75rem);color:var(--piros-700);rotate:-1.5deg;margin-bottom:.35rem;letter-spacing:.005em}
+.hand{letter-spacing:.005em}
+
+/* kézzel rajzolt aláhúzás egy kulcsszó alatt: <span class="hand-underline">szó<svg class="hand-underline__svg">…</svg></span> */
+.hand-underline{position:relative;display:inline-block;white-space:nowrap;isolation:isolate}
+.el-only.hand-underline__svg[hidden],.hand-underline__svg{display:block!important;position:absolute;z-index:-1;left:-3%;width:106%;bottom:-.14em;height:.36em;overflow:visible;pointer-events:none}
+.hand-underline__svg path{fill:none;stroke:var(--sarga);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.hand-underline__svg path+path{stroke:#FFE27A;stroke-width:5;opacity:.9}
+
+/* csak az elevated réteggel megjelenő díszítő elemek (a site.css alatt rejtve maradnak) */
+.el-only[hidden]{display:block!important}
+
+/* ---------- E6. Pill, chip, kör-badge ---------- */
+/* a pill nem tömör színfolt, hanem halvány tónus mély szöveggel és egy színpöttyel */
+.pill{--pill-bg:var(--wash-kek);--pill-fg:var(--kek-700);
+  background:var(--pill-bg);color:var(--pill-fg);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pill-fg) 16%,transparent);
+  font-weight:800;font-size:var(--fs-xs);padding:.44em 1em .4em .85em;gap:.5em;letter-spacing:.005em}
+.pill:not(:has(svg,img))::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:currentColor;box-shadow:0 0 0 2.5px color-mix(in srgb,currentColor 18%,transparent)}
+.pill--green{--pill-bg:var(--wash-zold);--pill-fg:var(--zold-700)}
+.pill--blue{--pill-bg:var(--wash-kek);--pill-fg:var(--kek-700)}
+.pill--red{--pill-bg:var(--wash-piros);--pill-fg:var(--piros-700)}
+.pill--teal{--pill-bg:var(--wash-turkiz);--pill-fg:var(--turkiz-700)}
+.pill--purple{--pill-bg:var(--wash-lila);--pill-fg:var(--lila-700)}
+.pill--orange{--pill-bg:var(--wash-narancs);--pill-fg:var(--narancs-700)}
+.pill--sun{--pill-bg:var(--wash-sarga);--pill-fg:var(--sarga-700)}
+.pill--prog{--pill-bg:var(--prog-soft);--pill-fg:var(--prog-ink)}
+.chip{font-weight:800}
+
+.badge-circle{box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(59,36,22,.07),var(--sh-2)}
+.badge-circle--red{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M8 18l10 6M4 32h11M8 46l10-6M112 18l-10 6M116 32h-11M112 46l-10-6'/%3E%3C/svg%3E") center 38%/86% no-repeat,radial-gradient(circle at 34% 28%,#E8473C 0%,var(--piros-600) 55%,#A9211A 100%)}
+
+/* ---------- E7. Kártyák ---------- */
+.card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2)}
+.card--flat{box-shadow:none;border:1.5px solid var(--racs-eros)}
+
+/* füzetlap kártya: halványabb rács, kutyafül-sarok, enyhe lapkunkorodás az árnyékban */
+.card--paper{background-color:#FFFEFA;background-image:linear-gradient(#E6F0F2 1px,transparent 1px),linear-gradient(90deg,#E6F0F2 1px,transparent 1px);
+  background-size:22px 22px;border-radius:4px 4px 20px 4px;box-shadow:var(--sh-1),0 14px 22px -16px rgba(59,36,22,.22)}
+
+/* programkártya: a programszín halvány átmenete fentről, vékony színes perem, "ugró" ikon */
+.card--program{border-top:0;padding-top:0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--prog-soft) 92%,#fff) 0,#fff 8.5rem);
+  box-shadow:inset 0 5px 0 var(--prog),var(--sh-2);
+  transition:translate var(--t-lift) var(--ease-spring-soft),box-shadow var(--t-lift) var(--ease-out),rotate var(--t-lift) var(--ease-spring-soft)}
+.card--program .card__icon{filter:drop-shadow(0 2px 2px rgba(59,36,22,.12)) drop-shadow(0 8px 10px rgba(59,36,22,.16));transition:none}
+.card--program h3{letter-spacing:-.01em}
+.card--program .card__meta span{font-size:.875rem;padding:.24em .75em .2em;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--prog-ink) 12%,transparent)}
+/* a build a számtartományt (pl. 6-10) .nowrap spanbe teszi: a belső span ne kapjon saját címkét */
+.card--program .card__meta span span{padding:0;background:none;box-shadow:none;font-size:inherit;border-radius:0}
+.card--program .card__more{align-self:flex-start;padding-block:.35em}
+@media (hover:hover){
+  .card--program:hover{translate:0 -6px;rotate:-.35deg;box-shadow:inset 0 5px 0 var(--prog),var(--sh-4)}
+  .card--program:hover .card__icon{rotate:0deg;scale:1;animation:el-hop 760ms var(--ease-out) both}
+}
+@keyframes el-hop{0%{transform:none}28%{transform:translate3d(0,-12px,0) rotate(-9deg)}55%{transform:translate3d(0,0,0) rotate(3deg) scale(1.04,.96)}74%{transform:translate3d(0,-3px,0) rotate(-2deg)}100%{transform:none}}
+
+/* idézet-kártya: kézírásos idézőjel, lágyabb buborékfarok */
+.card--quote{border-radius:var(--r-lg) var(--r-lg) var(--r-lg) 6px}
+.card--quote:not(.card--quote-ph)::before{content:"\201E";position:absolute;left:16px;top:-.86em;font-family:var(--font-hand);font-weight:600;font-size:5.5rem;line-height:1;color:var(--sarga);
+  -webkit-text-stroke:6px #fff;paint-order:stroke fill;pointer-events:none}
+.card--quote-ph{border:2.5px dashed #A9CDEA}
+
+/* ---------- E8. Polaroid, ragasztószalag, fotókeret ---------- */
+.polaroid{padding:10px 10px 0;border-radius:var(--r-xs);box-shadow:var(--sh-photo);
+  transition:rotate var(--t-lift) var(--ease-spring-soft),translate var(--t-lift) var(--ease-spring-soft),box-shadow var(--t-lift) var(--ease-out)}
+.polaroid>img{outline:1px solid rgba(59,36,22,.07);outline-offset:-1px}
+.polaroid figcaption{font-size:1.4rem;letter-spacing:.005em;padding:.4rem .25rem .65rem}
+@media (hover:hover){.polaroid:hover{translate:0 -4px;box-shadow:var(--sh-photo-lift)}}
+
+/* ragasztószalag: félig áttetsző, finom szálas textúra és fényes sáv */
+.tape::before{width:92px;height:26px;top:-13px;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%,rgba(0,0,0,.03)),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 4px),
+    var(--tape,rgba(255,213,74,.62));
+  box-shadow:0 1px 1.5px rgba(59,36,22,.10),inset 0 0 0 .5px rgba(59,36,22,.05)}
+.tape--blue{--tape:rgba(132,192,240,.6)}
+.tape--green{--tape:rgba(134,203,118,.6)}
+.tape--pink{--tape:rgba(255,150,174,.55)}
+
+/* ---------- E9. Statisztika, lépések, buborék, GYIK ---------- */
+.stat__num{-webkit-text-stroke:.11em #fff;letter-spacing:-.02em;text-shadow:0 .04em 0 rgba(20,60,140,.12),0 .09em .14em rgba(59,36,22,.14)}
+.stat__label{font-weight:700;color:var(--tinta)}
+
+.steps>li::before{width:3.25rem;height:3.25rem;font-size:1.625rem;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--step-color,var(--kek)) 72%,#fff) 0%,var(--step-color,var(--kek)) 58%);
+  box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(59,36,22,.06),0 8px 16px -8px rgba(59,36,22,.4)}
+
+.speech{box-shadow:var(--sh-2);border-radius:26px}
+.speech::after{filter:drop-shadow(0 3px 2px rgba(59,36,22,.06))}
+
+.faq{gap:12px}
+.faq details{background:#fff;border:1.5px solid rgba(59,36,22,.07);border-radius:var(--r-md);box-shadow:var(--sh-1);
+  transition:border-color var(--t-hover) var(--ease-out),box-shadow var(--t-lift) var(--ease-out)}
+.faq details[open]{border-color:color-mix(in srgb,var(--kek) 26%,#fff);box-shadow:var(--sh-2)}
+.faq summary{border-radius:calc(var(--r-md) - 2px);padding:1.1rem 1.15rem 1.1rem 1.35rem;transition:background-color var(--t-hover) var(--ease-out),color var(--t-hover)}
+.faq summary:hover{background:#FBF8F1}
+.faq summary::after{width:36px;height:36px;background:var(--wash-kek);box-shadow:inset 0 0 0 1.5px rgba(20,60,140,.12);transition:rotate var(--t-lift) var(--ease-spring),background-color var(--t-hover)}
+.faq details[open] summary::after{background:var(--sarga);box-shadow:none}
+/* záráskor az ikon már az animáció elején visszafordul */
+.faq details.is-closing summary::after{rotate:0deg;background:var(--wash-kek);box-shadow:inset 0 0 0 1.5px rgba(20,60,140,.12)}
+.faq details.is-closing{border-color:rgba(59,36,22,.07);box-shadow:var(--sh-1)}
+.faq details>div{padding:0 1.35rem 1.25rem}
+
+/* ---------- E10. CTA-sáv, lábléc, mobil alsó sáv ---------- */
+.cta-band{overflow:hidden}
+.cta-band::before{content:"";position:absolute;z-index:-1;right:-8%;top:-30%;width:min(60vw,720px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.cta-band h2{letter-spacing:-.018em}
+.cta-band__flight{clip-path:inset(0 0 0 0)}
+
+.site-footer{background:radial-gradient(90% 120% at 0% 0%,#1B4AA0 0%,rgba(27,74,160,0) 55%),var(--navy)}
+/* mobilon a lebegő alsó sáv helyét a lábléc adja (nem krémszínű csík a lap alján) */
+@media (max-width:719px){body:has(.mobile-cta){padding-bottom:0}body:has(.mobile-cta) .site-footer{padding-bottom:calc(1.5rem + 84px)}}
+.site-footer a:not(.btn){text-decoration-color:rgba(255,255,255,.4)}
+.site-footer a:not(.btn):hover{text-decoration-color:var(--sarga)}
+.program-links a{position:relative;text-decoration:none}
+.program-links a:hover{text-decoration:none}
+.program-links a span,.program-links a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat}
+.program-links a::after{content:"";position:absolute;left:calc(10px + .55rem);right:0;bottom:.35em;height:6px;background:var(--sarga);
+  -webkit-mask:var(--squiggle) left center/100% 100% no-repeat;mask:var(--squiggle) left center/100% 100% no-repeat;scale:0 1;transform-origin:left;transition:scale var(--t-lift) var(--ease-out)}
+.program-links a:hover::after{scale:1 1}
+@media (max-width:479px){.program-links{grid-template-columns:1fr}}
+.brand__badge{box-shadow:0 0 0 3px rgba(255,255,255,.28),0 8px 18px -8px rgba(0,0,0,.4)}
+
+/* mobil alsó sáv: üveges tálca; a hero gombjai és a CTA-sáv mellett elbújik (elevated.js) */
+.mobile-cta{bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:22px;
+  background:rgba(250,244,232,.82);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
+  box-shadow:0 0 0 1px rgba(59,36,22,.06),0 18px 36px -18px rgba(59,36,22,.45);
+  transition:transform 420ms var(--ease-out-expo),opacity 300ms var(--ease-out)}
+.mobile-cta .btn{min-height:50px;--btn-depth:3px}
+.mobile-cta.is-hidden{transform:translate3d(0,calc(100% + 28px),0);opacity:0;pointer-events:none}
+
+/* ---------- E11. Főoldal: hero ---------- */
+.hero{padding-block:clamp(1.5rem,1rem + 2.4vw,3.5rem) clamp(3.5rem,2.5rem + 4vw,6.5rem)}
+.hero .split{gap:clamp(2rem,1rem + 4vw,4.5rem)}
+.hero__kicker{display:block;margin-bottom:1.15rem;font-size:var(--fs-xs);font-weight:800;color:var(--tinta-2);letter-spacing:.005em}
+.hero__kicker .icon{display:inline-block;vertical-align:-.5em;box-sizing:content-box;width:1em;height:1em;padding:.32em;margin:0 .55rem 0 0;border-radius:50%;background:var(--wash-narancs);color:var(--narancs-700)}
+.hero__title{font-size:clamp(2.375rem,1.5rem + 3.6vw,4.375rem);margin-bottom:.42em}
+.hero__title>span+span{margin-top:.06em}
+.hero__title .w{display:inline-block}
+.hero__lead{max-width:34rem;margin-bottom:2rem;color:var(--tinta)}
+.hero .btn-row{--cluster-gap:14px 16px}
+/* "Minden egy beszélgetéssel indul.": kézírásos jegyzet, kis nyíllal a gombok felé */
+.hero .hero__micro{position:relative;display:inline-block;margin:1.1rem 0 0 2.6rem;font-family:var(--font-hand);font-weight:600;font-size:clamp(1.375rem,1.25rem + .5vw,1.625rem);line-height:1.1;color:var(--kek-700);rotate:-2deg;transform-origin:left center}
+.hero .hero__micro::before{content:"";position:absolute;left:-2.5rem;top:-.55em;width:2.1rem;height:1.6rem;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M38 27C24 28 11 22 7 6'/%3E%3Cpath d='M2.5 11.5 7 5l5.5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M38 27C24 28 11 22 7 6'/%3E%3Cpath d='M2.5 11.5 7 5l5.5 5'/%3E%3C/svg%3E") center/contain no-repeat}
+/* bizalmi címkék: kézzel vágott papírcímkék halvány tónusban, enyhén elforgatva */
+.hero__trust{gap:10px;margin-top:1.4rem}
+.hero__trust .pill{border-radius:6px 9px 7px 10px;padding:.42em .9em .38em .8em;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pill-fg) 14%,transparent),0 1px 1px rgba(59,36,22,.06)}
+.hero__trust .pill:nth-child(1){rotate:-1.5deg}
+.hero__trust .pill:nth-child(2){rotate:1deg}
+.hero__trust .pill:nth-child(3){rotate:-.6deg}
+
+/* vizuális oldal: legyezőszerű polaroid-köteg egy rögzített arányú dobozban (így a repülési pálya együtt skálázódik) */
+.hero__visual{min-height:0;aspect-ratio:560/500;max-width:520px;width:100%;isolation:isolate}
+.hero__visual::before{content:"";position:absolute;z-index:-1;inset:-6% -10% -4% -8%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(178,222,249,.55),rgba(178,222,249,0));pointer-events:none}
+.hero__visual .polaroid{position:absolute;margin:0}
+.hero__back{z-index:1;width:42%}
+.hero__back img{aspect-ratio:4/5;object-fit:cover}
+.hero__back--l{left:1%;top:6%;--tilt:-7deg}
+.hero__back--r{right:1%;left:auto;top:2%;--tilt:6.5deg}
+.hero__photo{z-index:2;width:70%;left:13%;right:auto;top:27%;--tilt:-2deg}
+.hero__photo img{aspect-ratio:5/4}
+.hero__photo figcaption{font-size:clamp(1.2rem,1.05rem + .5vw,1.45rem)}
+.hero__badge{z-index:4;left:-2%;top:auto;bottom:4%}
+.hero__badge .badge-circle{--size:clamp(84px,4vw + 60px,116px);rotate:-10deg}
+.hero__heart{z-index:4;left:auto;right:9%;top:auto;bottom:6%;width:36px;rotate:10deg}
+.hero__bug{z-index:5;width:clamp(84px,7vw + 40px,118px);right:auto;left:72%;top:4%;--r0:-3deg;--r1:3deg;
+  filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 12px 12px rgba(59,36,22,.2))}
+.hero__flight{display:block;position:absolute;z-index:0;left:-24%;top:-10%;width:130%;height:auto;aspect-ratio:728/600;pointer-events:none}
+.hero__flight svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero__trail{fill:none;stroke:#6BAEE2;stroke-width:3;stroke-linecap:round;stroke-dasharray:1.5 10}
+.hero__trail-reveal{fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.hero .deco.hero__cloud--2{right:2%;left:auto;bottom:16%;top:auto;width:110px;opacity:.8}
+
+@media (min-width:900px){
+  .hero .split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .hero__visual{justify-self:end;margin-top:1rem}
+  .hero__badge{left:-6%;bottom:6%}
+  .hero__bug{left:73%;top:-3%;right:auto}
+}
+/* keskenyebb asztali nézetben a repülési pálya kisebb és beljebb kezdődik, hogy a hurok ne érjen a címsorhoz */
+@media (min-width:900px) and (max-width:1199px){.hero__flight{left:-12%;top:-8%;width:118%}}
+@media (max-width:899px){
+  .hero{padding-bottom:3rem}
+  .hero__kicker{margin-bottom:.9rem}
+  .hero__lead{font-size:var(--fs-body);line-height:1.6;margin-bottom:1.5rem}
+  .hero .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero .btn-row .btn{min-height:54px;font-size:1.0625rem;padding-inline:.6em;width:100%}
+  .hero .hero__micro{margin-top:1rem}
+  .hero__trust{margin-top:1.1rem;gap:8px}
+  .hero__trust .pill{font-size:.875rem}
+  .hero__visual{max-width:440px;justify-self:center;margin-top:.5rem;aspect-ratio:560/470}
+  .hero__flight{display:none}
+  .hero__bug{left:70%;top:0}
+  .hero__photo{top:26%}
+}
+
+/* belépő: szavanként beúszó címsor, rajzolódó aláhúzás, kinyíló fotólegyező (csak CSS, egyszer) */
+.hero__kicker{animation:el-rise 700ms var(--ease-out-expo) 40ms both}
+.hero__title .w{animation:el-word 900ms var(--ease-out-expo) both;animation-delay:calc(120ms + var(--i,0) * 55ms)}
+.hand-underline__svg path{animation:el-draw 900ms var(--ease-in-out) 900ms both}
+.hand-underline__svg path+path{animation-delay:1050ms}
+.hero__lead{animation:el-rise 800ms var(--ease-out-expo) 420ms both}
+.hero .btn-row{animation:el-rise 800ms var(--ease-out-expo) 520ms both}
+.hero .hero__micro{animation:el-rise-tilt 800ms var(--ease-out-expo) 640ms both}
+.hero .hero__trust{animation:el-rise 800ms var(--ease-out-expo) 720ms both}
+.hero__photo{animation:el-photo-in 1000ms var(--ease-out-expo) 260ms both}
+.hero__back--l{animation:el-fan-l 1200ms var(--ease-spring-soft) 520ms both}
+.hero__back--r{animation:el-fan-r 1200ms var(--ease-spring-soft) 600ms both}
+.hero__badge{animation:el-pop 700ms var(--ease-spring) 1100ms both}
+.hero__heart{animation:el-pop 700ms var(--ease-spring) 1250ms both}
+@keyframes el-rise{from{opacity:0;transform:translate3d(0,16px,0)}}
+@keyframes el-rise-tilt{from{opacity:0;transform:translate3d(0,12px,0)}}
+@keyframes el-word{from{opacity:0;transform:translate3d(0,.32em,0) rotate(2deg)}}
+@keyframes el-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes el-photo-in{from{opacity:0;transform:translate3d(0,24px,0) scale(.97)}}
+@keyframes el-fan-l{from{opacity:0;transform:translate3d(28%,22%,0) rotate(6deg)}}
+@keyframes el-fan-r{from{opacity:0;transform:translate3d(-26%,26%,0) rotate(-7deg)}}
+@keyframes el-pop{from{opacity:0;transform:scale(.4)}}
+
+/* repülés: elevated.js vezérli (a pálya kirajzolódik, a katica végigrepül rajta, leszáll, utána lebeg).
+   JS nélkül / csökkentett mozgásnál a pálya készen áll, a katica a helyén lebeg. */
+html.el-motion .hero__bug{opacity:0;animation:el-appear 500ms var(--ease-out) 2600ms both}
+html.el-motion .hero__trail-reveal{animation:el-draw 1400ms var(--ease-in-out) 1800ms both}
+.hero__visual.is-flying .hero__bug,.hero__visual.is-landed .hero__bug{opacity:1;animation:none}
+.hero__visual.is-flying .hero__trail-reveal,.hero__visual.is-landed .hero__trail-reveal{animation:none}
+.hero__visual.is-landed .hero__bug{animation:float 6.5s var(--ease-soft) infinite;transition:transform 700ms var(--ease-spring-soft)}
+@keyframes el-appear{from{opacity:0;transform:scale(.6)}to{opacity:1}}
+
+/* ---------- E12. Főoldal: további szakaszok ---------- */
+/* Ismerős mondatok */
+.pain-grid{gap:2rem 1.75rem;padding-top:16px}
+.pain-card{padding:1.75rem 1.6rem 1.35rem;transition:rotate var(--t-lift) var(--ease-spring-soft),translate var(--t-lift) var(--ease-spring-soft),box-shadow var(--t-lift) var(--ease-out)}
+.pain-card blockquote{font-size:clamp(1.125rem,1.06rem + .28vw,1.25rem);line-height:1.5;margin-bottom:1.25rem}
+.pain-card__help{padding-top:.85rem;border-top:1.5px dashed rgba(59,36,22,.14);font-size:var(--fs-xs)}
+@media (hover:hover){.pain-card:hover{rotate:0deg;translate:0 -4px;box-shadow:var(--sh-2),0 22px 30px -20px rgba(59,36,22,.28)}}
+
+/* "Kedves Szülők!" levélkártya: füzetmargó-vonal a kép és a szöveg között */
+.reassure{padding:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);border-radius:var(--r-xl);box-shadow:var(--sh-3)}
+@media (min-width:720px){
+  .reassure{grid-template-columns:132px 1fr;column-gap:2.75rem;
+    background:linear-gradient(90deg,transparent calc(clamp(1.75rem,1.2rem + 2.2vw,2.75rem) + 132px + 1.3rem),var(--margo) 0,var(--margo) calc(clamp(1.75rem,1.2rem + 2.2vw,2.75rem) + 132px + 1.3rem + 2px),transparent 0),#fff}
+  .reassure img{width:124px;align-self:start;margin-top:.5rem}
+}
+.reassure h3{letter-spacing:-.012em}
+
+/* számok: tagolt sor, vékony szaggatott elválasztóval; a számok számolva jelennek meg (elevated.js) */
+.stats{gap:2.5rem 1rem}
+.stat{position:relative;padding-inline:.5rem}
+.stat__num .count{display:inline-block;text-align:center}
+.stat__num::after{content:"";display:block;width:2.1em;height:.16em;margin:.14em auto 0;background:currentColor;opacity:.75;
+  -webkit-mask:var(--squiggle) center/100% 100% no-repeat;mask:var(--squiggle) center/100% 100% no-repeat;-webkit-text-stroke:0}
+@media (min-width:900px){.stat+.stat::before{content:"";position:absolute;left:0;top:14%;bottom:14%;border-left:2px dashed rgba(59,36,22,.13)}}
+
+/* programok: kétoszlopos bevezető széles nézetben */
+.section-head--split{max-width:none}
+@media (min-width:1024px){
+  .section-head--split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(2.5rem,1rem + 4vw,5rem);align-items:end}
+  .section-head--split>.section-head__title{grid-row:1/span 3;align-self:start}
+  .section-head--split>p{grid-column:2;margin-bottom:.9em}
+  .section-head--split h2{margin-bottom:0}
+}
+.program-grid{column-gap:clamp(1.25rem,.5rem + 2vw,2rem)}
+.choose-card{box-shadow:var(--sh-2),0 18px 26px -20px rgba(59,36,22,.25)}
+
+/* Margaréta */
+.margareta__name .sticker-title span:last-child{letter-spacing:-.012em}
+.creds li{font-weight:700}
+.creds .icon-circle{box-shadow:inset 0 0 0 1.5px rgba(20,60,140,.1)}
+.collage .polaroid{box-shadow:var(--sh-photo)}
+
+/* Hogyan kezdünk: a szaggatott pálya rajzolódik, ahogy a lépések megjelennek */
+.steps--trail>li::after{transform-origin:left center}
+@media (max-width:899px){.steps--trail>li::after{transform-origin:center top}}
+html.el-reveal .steps--trail>li[data-reveal]:not(.is-revealed)::after{transform:scaleX(0)}
+html.el-reveal .steps--trail>li[data-reveal].is-revealed::after{animation:el-trail-x 900ms var(--ease-in-out) calc(var(--reveal-delay,0ms) + 250ms) both}
+@media (max-width:899px){
+  html.el-reveal .steps--trail>li[data-reveal]:not(.is-revealed)::after{transform:scaleY(0)}
+  html.el-reveal .steps--trail>li[data-reveal].is-revealed::after{animation-name:el-trail-y}
+}
+@keyframes el-trail-x{from{transform:scaleX(0)}}
+@keyframes el-trail-y{from{transform:scaleY(0)}}
+.hogyan__end img{transition:rotate var(--dur) var(--ease-spring)}
+.hogyan__end:hover img{rotate:-8deg}
+
+/* Zafír */
+.zafir__dog{filter:drop-shadow(0 4px 4px rgba(59,36,22,.14)) drop-shadow(0 18px 22px rgba(59,36,22,.2))}
+.zafir__facts .pill{font-size:var(--fs-xs)}
+
+/* Vélemények */
+.quotes{gap:3rem 1.75rem}
+.quote-meta .hand{font-size:1.65rem}
+
+/* Galéria: a mozaik képei nyomtatott fotók fehér kerettel, apró dőlésekkel */
+.mosaic{gap:1rem}
+@media (min-width:900px){.mosaic{gap:1.25rem;grid-auto-rows:184px}}
+.mosaic__item{border:6px solid #fff;border-radius:6px;background:#fff;box-shadow:var(--sh-photo);rotate:var(--m-tilt,0deg);
+  transition:rotate var(--t-lift) var(--ease-spring-soft),translate var(--t-lift) var(--ease-spring-soft),box-shadow var(--t-lift) var(--ease-out)}
+.mosaic>li:nth-child(3n+1) .mosaic__item{--m-tilt:-.6deg}
+.mosaic>li:nth-child(3n+2) .mosaic__item{--m-tilt:.5deg}
+.mosaic>li:nth-child(4n) .mosaic__item{--m-tilt:-.3deg}
+.mosaic__item img{border-radius:2px;transition:scale 900ms var(--ease-out)}
+.mosaic__item .photo-placeholder{border-radius:2px;border-width:2px}
+@media (hover:hover){.mosaic__item:hover{rotate:0deg;translate:0 -4px;box-shadow:var(--sh-photo-lift)}.mosaic__item:hover img{scale:1.04}}
+.mosaic__cap{box-shadow:var(--sh-1)}
+
+/* GYIK */
+.faq-layout__aside img{filter:drop-shadow(0 10px 12px rgba(59,36,22,.14))}
+
+/* ---------- E13. Mozgásrendszer ---------- */
+/* görgetéses megjelenés: [data-reveal] elem vagy [data-reveal-stagger] szülő (gyerekei lépcsőzetesen).
+   Csak akkor rejt, ha az elevated.js elindult (html.el-reveal), így JS nélkül minden látható. */
+html.el-reveal [data-reveal]:not(.is-revealed){opacity:0}
+html.el-reveal [data-reveal].is-revealed:not(.is-instant){animation:el-reveal var(--t-reveal) var(--ease-out) var(--reveal-delay,0ms) backwards}
+html.el-reveal [data-reveal="fade"].is-revealed:not(.is-instant){animation-name:el-fade}
+html.el-reveal [data-reveal="photo"].is-revealed:not(.is-instant){animation-name:el-reveal-photo;animation-duration:900ms}
+@keyframes el-reveal{from{opacity:0;transform:translate3d(0,18px,0)}}
+@keyframes el-fade{from{opacity:0}}
+@keyframes el-reveal-photo{from{opacity:0;transform:translate3d(0,22px,0) scale(.97)}}
+
+/* CTA-sáv papírrepülője: a pálya balról jobbra "rajzolódik" */
+html.el-reveal .cta-band__flight[data-reveal]:not(.is-revealed){opacity:1;clip-path:inset(0 100% 0 0)}
+html.el-reveal .cta-band__flight[data-reveal].is-revealed{animation:el-wipe 1500ms var(--ease-in-out) 300ms both}
+@keyframes el-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* parallax (elevated.js: [data-parallax]); a transform külön tulajdonság, így a drift/float animációval összeadódik */
+[data-parallax]{will-change:transform}
+
+/* lebegés és vonulás: lassabb, kisebb kitérés, hogy soha ne vonja el a figyelmet */
+@keyframes float{0%,100%{translate:0 0;rotate:var(--r0,-2deg)}50%{translate:0 var(--float-y,-8px);rotate:var(--r1,2deg)}}
+.float{animation-duration:var(--float-dur,8s)}
+.drift{animation-duration:var(--drift-dur,38s)}
+
+/* görgetéshez kötött, finom felhő-mélység az égkék sávokban (ahol a böngésző támogatja) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .section--sky .deco.drift:not([data-parallax]){animation:drift var(--drift-dur,38s) ease-in-out infinite alternate,el-sky-depth linear both;animation-timeline:auto,view();animation-range:normal,cover}
+  }
+}
+@keyframes el-sky-depth{from{transform:translate3d(0,28px,0)}to{transform:translate3d(0,-28px,0)}}
+
+/* oldalváltás: dokumentumok közötti View Transition, finom áttűnéssel; a fejléc helyben marad */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:el-vt-out 200ms var(--ease-in-out) both}
+::view-transition-new(root){animation:el-vt-in 380ms var(--ease-out) both}
+::view-transition-group(site-header){animation-duration:0s}
+@keyframes el-vt-out{to{opacity:0}}
+@keyframes el-vt-in{from{opacity:0;transform:translate3d(0,10px,0)}}
+
+/* ---------- E14. Csökkentett mozgás, nyomtatás ---------- */
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  html.el-reveal [data-reveal]:not(.is-revealed){opacity:1}
+  html.el-reveal .cta-band__flight[data-reveal]:not(.is-revealed){clip-path:none}
+  .hero__title .w,.hero__kicker,.hero__lead,.hero .btn-row,.hero .hero__micro,.hero .hero__trust,.hero__photo,.hero__back--l,.hero__back--r,.hero__badge,.hero__heart{animation:none!important}
+  .hand-underline__svg path,.hero__trail-reveal{animation:none!important;stroke-dashoffset:0}
+  html.el-motion .hero__bug{opacity:1;animation:none}
+  .section--sky .deco.drift{animation-timeline:auto!important}
+  .card--program:hover,.polaroid:hover,.pain-card:hover,.mosaic__item:hover{translate:none;rotate:var(--tilt,0deg)}
+  .card--program:hover .card__icon{animation:none}
+  .mobile-cta{transition:none}
+  [data-parallax]{transform:none!important;will-change:auto}
+}
+@media print{
+  body::after{display:none}
+  [data-reveal]{opacity:1!important;animation:none!important}
+}

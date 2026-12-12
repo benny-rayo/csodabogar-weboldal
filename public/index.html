@@ -33,6 +33,8 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
+<!-- elevated réteg (docs/elevated-design.md): ennek az egy sornak a törlésével visszaáll az eredeti megjelenés -->
+<link rel="stylesheet" href="assets/css/elevated.css"><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("el-motion")</script><script src="assets/js/elevated.js" defer></script>
 <link rel="preload" as="image" href="assets/img/foto/zafir-tabor-polok-700.webp" imagesrcset="assets/img/foto/zafir-tabor-polok-700.webp 700w, assets/img/foto/zafir-tabor-polok-1400.webp 1331w" imagesizes="(min-width: 900px) 470px, 82vw" fetchpriority="high">
 <script type="application/ld+json">
 {
@@ -151,21 +153,21 @@
 
   <!-- ============ home.hero ============ -->
   <section class="hero grid-paper" aria-labelledby="hero-cim">
-    <img class="deco drift deco--hide-sm" src="assets/svg/felho.svg" alt="" width="170" height="102" style="width:170px;left:47%;top:18px;opacity:.95">
+    <img class="deco drift deco--hide-sm hero__cloud" data-parallax="0.14" src="assets/svg/felho.svg" alt="" width="170" height="102" style="width:170px;left:47%;top:18px;opacity:.95">
+    <img class="deco drift deco--hide-sm hero__cloud hero__cloud--2 el-only" hidden data-parallax="0.3" src="assets/svg/felho.svg" alt="" width="110" height="66" style="--drift-dur:46s">
     <img class="deco float" src="assets/svg/mancs-zold.svg" alt="" width="46" height="46" style="width:46px;left:1.5%;bottom:30px;--r0:-14deg;--r1:-8deg">
     <img class="deco float deco--hide-sm" src="assets/svg/mancs-sarga.svg" alt="" width="36" height="36" style="width:36px;left:5.2%;bottom:4px;--r0:10deg;--r1:16deg;--float-delay:-2s">
-    <img class="deco deco--hide-sm" src="assets/svg/csillag.svg" alt="" width="34" height="34" style="width:34px;left:44%;bottom:96px;rotate:12deg">
     <div class="container split">
       <div class="hero__text">
-        <p class="hero__kicker rise"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Csodabogár Fejlesztő Műhely · Tata · <span class="nowrap">5-16</span> éves gyerekeknek</p>
-        <h1 class="sticker-title hero__title rise" id="hero-cim"><span>Minden gyerek egy csodabogár.</span> <span class="is-navy">Segítünk, hogy előbújjon.</span></h1>
-        <p class="lead hero__lead rise" style="--d:.12s">Egyéni fejlesztés, iskolaelőkészítés, szorongásoldás és kutyás foglalkozások <span class="nowrap">5-16</span> éves gyerekeknek Tatán, Píri Margaréta vezetésével. Foglalkozásainkon a gyermek erősségeire támaszkodva, a kis lépések elvét követve segítjük az elakadások feloldását.</p>
-        <div class="cluster btn-row rise" style="--d:.2s">
+        <p class="hero__kicker"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Csodabogár Fejlesztő Műhely · Tata · <span class="nowrap">5-16</span> éves gyerekeknek</p>
+        <h1 class="sticker-title hero__title" id="hero-cim"><span><span class="w" style="--i:0">Minden</span> <span class="w" style="--i:1">gyerek</span> <span class="w" style="--i:2">egy</span> <span class="w" style="--i:3">csodabogár.</span></span> <span class="is-navy"><span class="w" style="--i:4">Segítünk,</span> <span class="w" style="--i:5">hogy</span> <span class="hand-underline"><span class="w" style="--i:6">előbújjon.</span><svg class="hand-underline__svg el-only" hidden viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M7 18C60 12 118 9 176 11.5S262 19 293 13" pathLength="1"/></svg></span></span></h1>
+        <p class="lead hero__lead">Egyéni fejlesztés, iskolaelőkészítés, szorongásoldás és kutyás foglalkozások <span class="nowrap">5-16</span> éves gyerekeknek Tatán, Píri Margaréta vezetésével. Foglalkozásainkon a gyermek erősségeire támaszkodva, a kis lépések elvét követve segítjük az elakadások feloldását.</p>
+        <div class="cluster btn-row">
           <a class="btn btn--primary btn--lg" href="kapcsolat.html#urlap">Időpontot kérek</a>
           <a class="btn btn--secondary btn--lg" href="programok.html">Programjaink</a>
         </div>
-        <p class="hero__micro rise" style="--d:.24s">Minden egy beszélgetéssel indul.</p>
-        <ul class="hero__trust rise" style="--d:.28s" aria-label="Röviden rólunk">
+        <p class="hero__micro">Minden egy beszélgetéssel indul.</p>
+        <ul class="hero__trust" aria-label="Röviden rólunk">
           <li class="pill pill--green">10 éve Tatán</li>
           <li class="pill pill--blue">közel 1000 gyerek</li>
           <li class="pill pill--red">10 nyári tábor</li>
@@ -173,15 +175,20 @@
       </div>
       <div class="hero__visual">
         <div class="hero__flight" aria-hidden="true">
-          <svg viewBox="0 0 560 300" width="560" height="300"><path class="flight-trail" d="M40,268 C120,210 150,290 230,226 S330,70 420,112 S520,96 556,26"/></svg>
-          <img class="flying-bug" src="assets/svg/favicon.svg" alt="" width="34" height="34">
+          <svg viewBox="0 0 728 600" width="560" height="300" focusable="false"><defs><mask id="hero-repules-maszk" maskUnits="userSpaceOnUse" x="-80" y="-80" width="880" height="760"><path class="hero__trail-reveal" d="M112,492 C60,462 42,336 70,250 C86,200 116,120 112,62 C108,18 86,0 66,0 C40,0 22,22 22,46 C22,72 42,92 66,92 C100,92 124,70 150,46 C230,-28 420,-36 520,26 C566,54 598,86 612,109" pathLength="1"/></mask></defs><path class="flight-trail hero__trail" d="M112,492 C60,462 42,336 70,250 C86,200 116,120 112,62 C108,18 86,0 66,0 C40,0 22,22 22,46 C22,72 42,92 66,92 C100,92 124,70 150,46 C230,-28 420,-36 520,26 C566,54 598,86 612,109" mask="url(#hero-repules-maszk)"/></svg>
         </div>
-        <figure class="polaroid tape hero__photo tilt-r">
+        <figure class="polaroid tape tape--blue hero__back hero__back--l el-only" hidden aria-hidden="true">
+          <img src="assets/img/foto/tetoteri-szoba-ugroiskola-700.webp" srcset="assets/img/foto/tetoteri-szoba-ugroiskola-700.webp 700w, assets/img/foto/tetoteri-szoba-ugroiskola-1400.webp 1400w" sizes="(min-width: 900px) 220px, 40vw" width="1400" height="1867" decoding="async" alt="">
+        </figure>
+        <figure class="polaroid tape tape--green hero__back hero__back--r el-only" hidden aria-hidden="true">
+          <img src="assets/img/foto/zafir-simogatas-kezek-700.webp" srcset="assets/img/foto/zafir-simogatas-kezek-700.webp 700w, assets/img/foto/zafir-simogatas-kezek-1400.webp 1400w" sizes="(min-width: 900px) 220px, 40vw" width="1400" height="1867" decoding="async" alt="">
+        </figure>
+        <figure class="polaroid tape hero__photo">
           <img src="assets/img/foto/zafir-tabor-polok-700.webp" srcset="assets/img/foto/zafir-tabor-polok-700.webp 700w, assets/img/foto/zafir-tabor-polok-1400.webp 1331w" sizes="(min-width: 900px) 470px, 82vw" width="1331" height="1305" fetchpriority="high" alt="Zafír, a terápiás golden retriever mosolyogva fekszik a katicás pólós gyerekek között a szőnyegen">
           <figcaption>együtt bátrabbak vagyunk</figcaption>
         </figure>
         <div class="hero__badge" aria-hidden="true"><div class="badge-circle badge-circle--red"><span class="badge-circle__num">16</span><span class="badge-circle__label">éves korig</span></div></div>
-        <img class="hero__bug float" src="assets/svg/kabala-repulo.svg" alt="" width="150" height="107" style="--r0:-4deg;--r1:4deg">
+        <img class="hero__bug float" src="assets/svg/kabala-repulo-solo.svg" alt="" width="120" height="129" style="--r0:-4deg;--r1:4deg">
         <img class="deco float deco--hide-sm hero__heart" src="assets/svg/sziv.svg" alt="" width="40" height="37" style="--r0:-12deg;--r1:-4deg;--float-delay:-3s">
       </div>
     </div>
@@ -192,10 +199,10 @@
   <section class="section section--white" aria-labelledby="ismeros-cim">
     <img class="deco deco--hide-sm" src="assets/svg/level.svg" alt="" width="40" height="52" style="width:40px;left:4%;top:56px;rotate:20deg">
     <div class="container">
-      <div class="section-head section-head--center">
+      <div class="section-head section-head--center" data-reveal>
         <h2 id="ismeros-cim">Ismerősek az alábbi mondatok?</h2>
       </div>
-      <div class="pain-grid">
+      <div class="pain-grid" data-reveal-stagger>
         <figure class="card card--paper tape pain-card">
           <blockquote>„Reggelente fáj a hasa, és nem akar iskolába menni. Már azt sem tudom, szimulál-e.”</blockquote>
           <figcaption class="pain-card__help">Ebben segíthet: <a href="program-mozaik.html">MOZAIK szorongásoldó műhely</a></figcaption>
@@ -221,7 +228,7 @@
           <figcaption class="pain-card__help">Ebben segíthet: <a href="program-szulokonzultacio.html">Szülőkonzultáció</a></figcaption>
         </figure>
       </div>
-      <div class="card reassure">
+      <div class="card reassure" data-reveal>
         <img src="assets/svg/kabala-ulo.svg" alt="" width="120" height="122" loading="lazy">
         <div>
           <h3>Kedves Szülők! Nincsenek egyedül.</h3>
@@ -238,7 +245,7 @@
   <section class="section section--tight grid-paper" aria-labelledby="szamok-cim">
     <div class="container">
       <h2 class="visually-hidden" id="szamok-cim">A Csodabogár számokban</h2>
-      <ul class="stats">
+      <ul class="stats" data-reveal-stagger>
         <li class="stat"><span class="stat__num">10</span><span class="stat__label">éve Tatán</span></li>
         <li class="stat stat--approx" style="--stat-color:var(--navy)"><span class="stat__num"><span class="stat__pre">közel</span> 1000</span><span class="stat__label">gyerek fordult meg nálunk</span></li>
         <li class="stat" style="--stat-color:var(--zold)"><span class="stat__num">10</span><span class="stat__label">nyári tábor az Öreg-tó partján</span></li>
@@ -250,13 +257,15 @@
   <section class="section grid-paper" id="programjaink" aria-labelledby="programok-cim" style="padding-top:calc(var(--section-y) * .5)">
     <img class="deco float deco--hide-sm" src="assets/svg/kabala-repulo.svg" alt="" width="96" height="68" style="width:96px;right:3%;top:20px">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Programjaink</p>
-        <h2 id="programok-cim">Melyik segíthet most leginkább?</h2>
+      <div class="section-head section-head--split" data-reveal>
+        <div class="section-head__title">
+          <p class="eyebrow">Programjaink</p>
+          <h2 id="programok-cim">Melyik segíthet most leginkább?</h2>
+        </div>
         <p>Komplex, egyénre szabott képességfelmérés és -fejlesztés, iskolaelőkészítés, gyógypedagógiai foglalkozások (a diszlexia és a diszgráfia prevenciója és korrekciója), MOZAIK szorongásoldó program kiscsoportban, állatasszisztált foglalkozások és nyári tábor, Píri Margaréta (Margó) vezetésével.</p>
         <p>Van gyerek, akinek egyéni figyelem kell, és van, akinek egy kis csoport, ahol kiderül, hogy a félelmeivel sincs egyedül. Az alábbiakban röviden bemutatjuk programjainkat, melyekről részletesen az aloldalakon olvashatnak.</p>
       </div>
-      <div class="grid grid--3 program-grid">
+      <div class="grid grid--3 program-grid" data-reveal-stagger>
         <article class="card card--program" data-program="egyeni-fejlesztes">
           <img class="card__icon" src="assets/svg/ikon-egyeni-fejlesztes.svg" alt="" width="92" height="92" loading="lazy">
           <h3>Egyéni fejlesztés</h3>
@@ -313,7 +322,7 @@
           <a class="btn btn--sun" href="programok.html#valasztas">Segítsenek választani</a>
         </aside>
       </div>
-      <p class="section-foot"><a class="text-link" href="programok.html">Összes program részletesen <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+      <p class="section-foot" data-reveal><a class="text-link" href="programok.html">Összes program részletesen <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
     </div>
   </section>
   <div class="divider divider--torn" style="--divider-color:var(--feher)" aria-hidden="true"></div>
@@ -321,7 +330,7 @@
   <!-- ============ home.margareta ============ -->
   <section class="section section--white margareta" aria-labelledby="margareta-cim">
     <div class="container split split--flip">
-      <div class="margareta__text">
+      <div class="margareta__text" data-reveal>
         <p class="eyebrow">Ki vár a műhelyben?</p>
         <h2 class="margareta__name" id="margareta-cim"><span class="sticker-title"><span>Píri Margaréta,</span> <span class="is-navy">pszichológus és gyógypedagógus</span></span></h2>
         <p class="hand margo-line">a gyerekeknek csak <span class="margo">Margó</span></p>
@@ -336,7 +345,7 @@
         <p class="hand motto-line">„Kérlek, fogadj el olyannak, amilyen vagyok, s akkor egyre jobb leszek!”<small>Simon András</small></p>
         <a class="btn btn--secondary" href="rolunk.html">Ismerjék meg Margarétát</a>
       </div>
-      <div class="collage">
+      <div class="collage" data-reveal="photo">
         <figure class="polaroid tape">
           <img class="ratio-4-5" src="assets/img/foto/margareta-portre-700.webp" srcset="assets/img/foto/margareta-portre-700.webp 700w, assets/img/foto/margareta-portre-1400.webp 1170w" sizes="(min-width: 900px) 320px, 80vw" width="1170" height="1170" loading="lazy" decoding="async" alt="Píri Margaréta, a Csodabogár Fejlesztő Műhely vezetője mosolyog">
           <figcaption>Margaréta</figcaption>
@@ -367,18 +376,18 @@
     <img class="deco drift deco--hide-sm" src="assets/svg/felho.svg" alt="" width="110" height="66" style="width:110px;right:18%;bottom:60px;--drift-dur:34s">
     <img class="deco deco--hide-sm" src="assets/svg/papirrepulo.svg" alt="" width="90" height="58" style="width:90px;left:2%;bottom:90px">
     <div class="container">
-      <div class="section-head section-head--center">
+      <div class="section-head section-head--center" data-reveal>
         <p class="eyebrow">Az első lépés</p>
         <h2 id="hogyan-cim">Hogyan kezdünk?</h2>
         <p>Nem kell előre tudniuk, melyik program való a gyermeküknek. Ezt együtt találjuk ki.</p>
       </div>
-      <ol class="steps steps--trail">
+      <ol class="steps steps--trail" data-reveal-stagger>
         <li><h3>Felhívnak vagy írnak.</h3><p>Pár mondatban elmondják, mi aggasztja Önöket. Beutaló vagy szakértői vélemény nem kell hozzá.</p></li>
         <li><h3>Megismerkedünk.</h3><p>Először Önökkel beszélgetünk, aztán játékos feladatokkal megnézzük, mi megy már könnyen a gyermeknek, és hol akad el. Itt nincs rossz válasz, és nem lehet megbukni. <mark class="todo" title="ADAT KELL: az első alkalom hossza, díja, és hogy a szülő bent lehet-e">Adat kell: első alkalom hossza, díja</mark></p></li>
         <li><h3>Közösen tervezünk.</h3><p>Elmondjuk, mit láttunk, és javaslatot teszünk: egyéni fejlesztés, csoport, vagy először egy szülői beszélgetés. A döntés az Önöké.</p></li>
         <li><h3>Fejlesztés és visszajelzés.</h3><p>Kis lépésekben haladunk, a gyermek erősségeire építve. Rendszeresen elmondjuk, hol tartunk, és mit tehetnek otthon.</p></li>
       </ol>
-      <div class="hogyan__end">
+      <div class="hogyan__end" data-reveal>
         <img src="assets/svg/kabala-integeto.svg" alt="" width="84" height="84" loading="lazy">
         <a class="btn btn--primary btn--lg" href="kapcsolat.html#urlap">Időpontot kérek</a>
       </div>
@@ -389,7 +398,7 @@
   <!-- ============ home.zafir ============ -->
   <section class="section grid-paper grid-paper--blue zafir" aria-labelledby="zafir-cim" data-program="kutyas-foglalkozasok">
     <div class="container split">
-      <div class="zafir__visual">
+      <div class="zafir__visual" data-reveal="photo">
         <img class="paw float" src="assets/svg/mancs-piros.svg" alt="" width="40" height="40" loading="lazy" style="left:-2%;top:30%;--r0:-20deg;--r1:-12deg">
         <img class="paw float" src="assets/svg/mancs-zold.svg" alt="" width="40" height="40" loading="lazy" style="left:30%;bottom:-6px;--r0:12deg;--r1:20deg;--float-delay:-2s">
         <img class="paw float" src="assets/svg/mancs-kek.svg" alt="" width="40" height="40" loading="lazy" style="left:46%;top:0;--r0:-6deg;--r1:4deg;--float-delay:-4s">
@@ -401,7 +410,7 @@
         <img class="zafir__dog pop" src="assets/img/zafir.webp" alt="Zafír, a Csodabogár terápiás golden retrievere" width="645" height="951" loading="lazy">
         <p class="speech zafir__speech" lang="hu">Szia! Én vagyok Zafír. Szerdánként várlak játszani!</p>
       </div>
-      <div>
+      <div data-reveal>
         <p class="eyebrow">Bemutatjuk Zafírt</p>
         <h2 id="zafir-cim">Zafír mellett könnyebb megszólalni</h2>
         <p>Zafír golden retriever, a Csiga-Biga Mozgás- és Képességfejlesztő Alapítvány terápiás kutyája. A Csodabogár kutyás csoportjaiban a gyerekek már a születésnapját is együtt ünnepelték vele.</p>
@@ -424,11 +433,11 @@
   <!-- ============ home.velemenyek ============ -->
   <section class="section section--white" aria-labelledby="velemeny-cim">
     <div class="container">
-      <div class="section-head section-head--center">
+      <div class="section-head section-head--center" data-reveal>
         <p class="eyebrow">Szülők mondták <img src="assets/svg/sziv.svg" alt="" width="26" height="24" style="display:inline-block;width:26px;vertical-align:-3px;margin-left:.2rem"></p>
         <h2 id="velemeny-cim">Amit a szülők mesélnek</h2>
       </div>
-      <div class="quotes">
+      <div class="quotes" data-reveal-stagger>
         <figure>
           <div class="card card--quote">
             <blockquote>
@@ -459,7 +468,7 @@
           <figcaption class="quote-meta"><span class="avatar-ph" title="Szülő fotója (opcionális)"></span><span><span class="hand">Keresztnév</span><small>édesanya / édesapa · Kutyás foglalkozás</small></span></figcaption>
         </figure>
       </div>
-      <p class="quotes__foot">Önök is jártak nálunk? Örülünk, ha megírják a tapasztalataikat. <a href="https://www.facebook.com/tataifejlesztes/reviews" rel="noopener">Vélemény írása</a> <mark class="todo" title="ADAT KELL: a Google Cégprofil értékelő linkje. Margaréta szerint ezt Benedek tudja megadni.">Adat kell: Google értékelés link (Benedektől)</mark></p>
+      <p class="quotes__foot" data-reveal>Önök is jártak nálunk? Örülünk, ha megírják a tapasztalataikat. <a href="https://www.facebook.com/tataifejlesztes/reviews" rel="noopener">Vélemény írása</a> <mark class="todo" title="ADAT KELL: a Google Cégprofil értékelő linkje. Margaréta szerint ezt Benedek tudja megadni.">Adat kell: Google értékelés link (Benedektől)</mark></p>
     </div>
   </section>
   <div class="divider divider--wave divider--grid" style="--divider-color:var(--krem)" aria-hidden="true"></div>
@@ -467,26 +476,26 @@
   <!-- ============ home.galeria ============ -->
   <section class="section grid-paper" aria-labelledby="galeria-cim">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Galéria</p>
         <h2 id="galeria-cim">Bepillantás a műhelybe</h2>
         <p>Fejlesztő játékok a polcokon, közös alkotások, zene, nyári tóparti napok, és persze Zafír. Így telnek nálunk a délutánok.</p>
       </div>
       <ul class="mosaic" data-lightbox>
-        <li><button class="mosaic__item mosaic__item--big" type="button" data-lightbox-item data-full="assets/img/foto/kutyas-karikak-zafir-1400.webp" data-caption="Karikás akadálypálya, a háttérben Zafír">
+        <li><button data-reveal="photo" class="mosaic__item mosaic__item--big" type="button" data-lightbox-item data-full="assets/img/foto/kutyas-karikak-zafir-1400.webp" data-caption="Karikás akadálypálya, a háttérben Zafír">
           <img src="assets/img/foto/kutyas-karikak-zafir-700.webp" srcset="assets/img/foto/kutyas-karikak-zafir-700.webp 700w, assets/img/foto/kutyas-karikak-zafir-1400.webp 1400w" sizes="(min-width: 900px) 590px, 92vw" width="1400" height="1867" loading="lazy" decoding="async" alt="Karikákból épített alagút a szőnyegen, egy gyerek átmászik rajta, a háttérben Zafír figyel">
           <span class="mosaic__cap" aria-hidden="true">Zafírral</span></button></li>
-        <li><button class="mosaic__item mosaic__item--wide" type="button" data-lightbox-item data-full="assets/img/mozaik-kor-gyerekek.webp" data-caption="A MOZAIK műhely jelképe: kézen fogva, körben">
+        <li><button data-reveal="photo" class="mosaic__item mosaic__item--wide" type="button" data-lightbox-item data-full="assets/img/mozaik-kor-gyerekek.webp" data-caption="A MOZAIK műhely jelképe: kézen fogva, körben">
           <img src="assets/img/mozaik-kor-gyerekek-700.webp" srcset="assets/img/mozaik-kor-gyerekek-700.webp 700w, assets/img/mozaik-kor-gyerekek.webp 1400w" sizes="(min-width: 900px) 590px, 92vw" width="1400" height="598" loading="lazy" alt="Illusztráció: gyerekek kézen fogva körben, a MOZAIK műhely jelképe">
           <span class="mosaic__cap" aria-hidden="true">MOZAIK</span></button></li>
-        <li><button class="mosaic__item" type="button" data-lightbox-item data-caption="Gyöngyfűzés finommotoros fejlesztés közben"><span class="photo-placeholder photo-placeholder--sm"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: gyerekkezek gyöngyöt fűznek</span></span></button></li>
-        <li><button class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/iskolaelokeszito-hajgumi-ujjak-1400.webp" data-caption="Színes gumik az ujjakon, ügyességi feladat"><img src="assets/img/foto/iskolaelokeszito-hajgumi-ujjak-700.webp" srcset="assets/img/foto/iskolaelokeszito-hajgumi-ujjak-700.webp 700w, assets/img/foto/iskolaelokeszito-hajgumi-ujjak-1400.webp 1316w" sizes="(min-width: 900px) 290px, 46vw" width="1316" height="640" loading="lazy" decoding="async" alt="Színes gumik egy gyerek ujjain, mellette a minta, amelyet ki kell rakni"></button></li>
-        <li><button class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/mozaik-uvegfestes-kezek-1400.webp" data-caption="A MOZAIK csoport közösen festett erdője"><img src="assets/img/foto/mozaik-uvegfestes-kezek-700.webp" srcset="assets/img/foto/mozaik-uvegfestes-kezek-700.webp 700w, assets/img/foto/mozaik-uvegfestes-kezek-1400.webp 768w" sizes="(min-width: 900px) 290px, 46vw" width="768" height="1024" loading="lazy" decoding="async" alt="Üveglapra festett színes formák aranyszínű kontúrral, két gyerekkéz ecsettel dolgozik rajta"></button></li>
-        <li><button class="mosaic__item" type="button" data-lightbox-item data-caption="Barátságtábor az Öreg-tó partján"><span class="photo-placeholder photo-placeholder--sm"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: Barátságtábor, gyerekek a tóparton</span></span></button></li>
-        <li><button class="mosaic__item" type="button" data-lightbox-item data-caption="Színes CSODABOGÁR betűfüzér a műhelyben"><span class="photo-placeholder photo-placeholder--sm"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: CSODABOGÁR betűfüzér a falon</span></span></button></li>
-        <li><button class="mosaic__item" type="button" data-lightbox-item data-caption="Gyerekek önarcképei a tanév végéről"><span class="photo-placeholder photo-placeholder--sm"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: gyerek önarcképek, év végi összeállítás</span></span></button></li>
+        <li><button data-reveal="photo" class="mosaic__item" type="button" data-lightbox-item data-caption="Gyöngyfűzés finommotoros fejlesztés közben"><span class="photo-placeholder photo-placeholder--sm"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: gyerekkezek gyöngyöt fűznek</span></span></button></li>
+        <li><button data-reveal="photo" class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/iskolaelokeszito-hajgumi-ujjak-1400.webp" data-caption="Színes gumik az ujjakon, ügyességi feladat"><img src="assets/img/foto/iskolaelokeszito-hajgumi-ujjak-700.webp" srcset="assets/img/foto/iskolaelokeszito-hajgumi-ujjak-700.webp 700w, assets/img/foto/iskolaelokeszito-hajgumi-ujjak-1400.webp 1316w" sizes="(min-width: 900px) 290px, 46vw" width="1316" height="640" loading="lazy" decoding="async" alt="Színes gumik egy gyerek ujjain, mellette a minta, amelyet ki kell rakni"></button></li>
+        <li><button data-reveal="photo" class="mosaic__item" type="button" data-lightbox-item data-full="assets/img/foto/mozaik-uvegfestes-kezek-1400.webp" data-caption="A MOZAIK csoport közösen festett erdője"><img src="assets/img/foto/mozaik-uvegfestes-kezek-700.webp" srcset="assets/img/foto/mozaik-uvegfestes-kezek-700.webp 700w, assets/img/foto/mozaik-uvegfestes-kezek-1400.webp 768w" sizes="(min-width: 900px) 290px, 46vw" width="768" height="1024" loading="lazy" decoding="async" alt="Üveglapra festett színes formák aranyszínű kontúrral, két gyerekkéz ecsettel dolgozik rajta"></button></li>
+        <li><button data-reveal="photo" class="mosaic__item" type="button" data-lightbox-item data-caption="Barátságtábor az Öreg-tó partján"><span class="photo-placeholder photo-placeholder--sm"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: Barátságtábor, gyerekek a tóparton</span></span></button></li>
+        <li><button data-reveal="photo" class="mosaic__item" type="button" data-lightbox-item data-caption="Színes CSODABOGÁR betűfüzér a műhelyben"><span class="photo-placeholder photo-placeholder--sm"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: CSODABOGÁR betűfüzér a falon</span></span></button></li>
+        <li><button data-reveal="photo" class="mosaic__item" type="button" data-lightbox-item data-caption="Gyerekek önarcképei a tanév végéről"><span class="photo-placeholder photo-placeholder--sm"><span class="photo-placeholder__tag">fotóhely</span><span class="photo-placeholder__label">Fotó: gyerek önarcképek, év végi összeállítás</span></span></button></li>
       </ul>
-      <p class="section-foot"><a class="btn btn--secondary" href="galeria.html">Tovább a galériába</a></p>
+      <p class="section-foot" data-reveal><a class="btn btn--secondary" href="galeria.html">Tovább a galériába</a></p>
     </div>
   </section>
   <div class="divider divider--wave divider--mirror" style="--divider-color:var(--feher)" aria-hidden="true"></div>
@@ -494,13 +503,13 @@
   <!-- ============ home.gyik ============ -->
   <section class="section section--white" id="gyik" aria-labelledby="gyik-cim">
     <div class="container faq-layout">
-      <div class="faq-layout__aside">
+      <div class="faq-layout__aside" data-reveal>
         <p class="eyebrow">Gyakori kérdések</p>
         <h2 id="gyik-cim">Amit a szülők az első hívás előtt kérdezni szoktak</h2>
         <img src="assets/svg/kabala-olvaso.svg" alt="" width="160" height="163" loading="lazy">
         <p><a class="btn btn--secondary" href="kapcsolat.html#gyik">További kérdések és válaszok</a></p>
       </div>
-      <div class="faq">
+      <div class="faq" data-reveal-stagger>
         <details id="gyik-kinovi" open>
           <summary>Honnan tudjam, hogy szükség van-e fejlesztésre, vagy majd kinövi?</summary>
           <div><p>Ha egy nehézség hónapok óta tart, ha a gyermek sokat szenved miatta, vagy ha Önök érzik, hogy valami nincs rendben, érdemes megnézetni. Sok minden valóban kinövi magát. Az olvasás, az írás és a szorongás terén viszont a korai segítség sokkal rövidebb és könnyebb utat jelent. Egy beszélgetés után tisztábban fogják látni, kell-e bármit tenni.</p></div>
@@ -536,14 +545,14 @@
      icon (pl. assets/svg/ikon-mozaik.svg, program aloldalon a kabala mellé), speech -->
 <div class="divider divider--cloud divider--top" style="--divider-color:var(--feher)" aria-hidden="true"></div>
 <section class="section section--sky cta-band" aria-labelledby="cta-band-cim">
-  <img class="deco drift deco--hide-sm" src="assets/svg/felho.svg" alt="" width="150" height="90" style="right:6%;top:18%">
-  <img class="deco drift deco--hide-sm" src="assets/svg/felho.svg" alt="" width="110" height="66" style="left:52%;bottom:10%;--drift-dur:32s;opacity:.85">
-  <div class="cta-band__flight deco deco--hide-sm" aria-hidden="true">
+  <img class="deco drift deco--hide-sm" data-parallax="0.12" src="assets/svg/felho.svg" alt="" width="150" height="90" style="right:6%;top:18%">
+  <img class="deco drift deco--hide-sm" data-parallax="0.22" src="assets/svg/felho.svg" alt="" width="110" height="66" style="left:52%;bottom:18%;--drift-dur:32s;opacity:.85">
+  <div class="cta-band__flight deco deco--hide-sm" aria-hidden="true" data-reveal>
     <svg viewBox="0 0 260 120" width="260" height="120"><path class="flight-trail" d="M8,100 C60,96 70,40 120,52 S190,92 214,40"/></svg>
     <img src="assets/svg/papirrepulo.svg" alt="" width="70" height="45" style="position:absolute;right:-6px;top:6px">
   </div>
   <div class="container cta-band__inner">
-    <div class="cta-band__text">
+    <div class="cta-band__text" data-reveal>
       <p class="eyebrow">Beszélgessünk</p>
       <h2 id="cta-band-cim">Nem kell tudniuk, melyik program a jó. Elég, ha elmondják, mi aggasztja Önöket.</h2>
       <p class="lead">Egy rövid telefon vagy üzenet elég az induláshoz. Meghallgatjuk, mi történik otthon, az óvodában vagy az iskolában, és megmondjuk, miben tudunk segíteni.</p>
@@ -553,7 +562,7 @@
       </div>
       <p class="cta-band__small"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Tata, Alkotmány u. 2. <span aria-hidden="true">·</span> <a href="mailto:tataifejlesztes@gmail.com">tataifejlesztes@gmail.com</a></p>
     </div>
-    <div class="cta-band__visual" aria-hidden="true">
+    <div class="cta-band__visual" aria-hidden="true" data-reveal>
       <p class="speech speech--right">Szívesen segítünk!</p>
       <img class="cta-band__bug float" src="assets/svg/kabala-integeto.svg" alt="" width="180" height="180" style="--r0:-3deg;--r1:3deg">
       <img class="cta-band__icon" src="assets/svg/mancs-piros.svg" alt="" width="72" height="72">
@@ -561,7 +570,7 @@
   </div>
 </section>
 <!-- ===== global.footer ===== -->
-<div class="divider divider--zigzag" style="--divider-color:var(--navy)" aria-hidden="true"></div>
+<div class="divider divider--zigzag divider--deckle" style="--divider-color:var(--navy)" aria-hidden="true"></div>
 <footer class="site-footer section--navy">
   <img class="deco site-footer__paw1" src="assets/svg/mancs-sarga.svg" alt="" width="40" height="40">
   <img class="deco site-footer__paw2" src="assets/svg/mancs-piros.svg" alt="" width="34" height="34">

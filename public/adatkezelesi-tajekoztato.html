@@ -34,6 +34,8 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
+<!-- elevated réteg (docs/elevated-design.md): ennek az egy sornak a törlésével visszaáll az eredeti megjelenés -->
+<link rel="stylesheet" href="assets/css/elevated.css"><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("el-motion")</script><script src="assets/js/elevated.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
@@ -181,7 +183,7 @@
 </main>
 
 <!-- ===== global.footer ===== -->
-<div class="divider divider--zigzag" style="--divider-color:var(--navy)" aria-hidden="true"></div>
+<div class="divider divider--zigzag divider--deckle" style="--divider-color:var(--navy)" aria-hidden="true"></div>
 <footer class="site-footer section--navy">
   <img class="deco site-footer__paw1" src="assets/svg/mancs-sarga.svg" alt="" width="40" height="40">
   <img class="deco site-footer__paw2" src="assets/svg/mancs-piros.svg" alt="" width="34" height="34">
