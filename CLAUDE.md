@@ -38,11 +38,11 @@
 - A márkanév **„Csodabogár Fejlesztő Műhely”**, KÜLÖN írva. Mondatban köznévként „fejlesztő műhely”.
 - Tények: **5-16 éves** gyerekek. **Egyéni fejlesztés 5 éves kortól.** „**10 éve Tatán**”, „**közel 1000 gyerek**” (NEM 1000+). „**10 nyári tábor**” az Öreg-tó partján.
 - Kutyás foglalkozás Zafírral (golden retriever): óvodás csoport szerdánként 16:15-től, kisiskolás csoport szerdánként 17:30-tól, 10 alkalom, zárt csoportok.
-- MOZAIK szorongásoldó műhely: 6-10 év, csütörtökönként 17:00-tól, 10 alkalom, 90 perc. Merész Macska: 10 éves kortól (Margaréta 2026. októberi e-mailjei szerint; korábban 12 volt).
+- MOZAIK szorongásoldó műhely: 6-10 év, csütörtökönként 17:00-tól, 10 alkalom, 90 perc. Merész Macska: 10 éves kortól, egyéni, 10-15 alkalom, 50 perc. Egyéni fejlesztés: hetente 1x, 45-50 perc. Iskolaelőkészítő: hetente 1-2x (a felmérés és a szülői konzultáció alapján). Barátságtábor: napközis, hétfőtől péntekig.
 - A szülőket **magázzuk**. Tegezés csak ott lehet, ahol Zafír vagy a kabalafigura a gyerekhez szól.
 - **Hosszú gondolatjelet (– és —) soha ne használj**, helyette sima kötőjel vagy átfogalmazás.
 - Ne írj olyat, hogy „nem rontott el semmit”. Melegen írj, vád-keret nélkül (pl. „Nincsenek egyedül.”).
-- Díjat ne írj ki, amíg Margaréta nem kéri. A hero-ban a neve mellé ne kerüljenek végzettségek.
+- Díjak (Margaréta 2026-12-12-én megadta, kiírhatók): szülőkonzultáció 25 000 Ft; egyéni (gyógypedagógiai) fejlesztés 8 500 Ft/alkalom; Merész Macska 12 000 Ft/alkalom; állatasszisztált (kutyás) foglalkozás 6 000 Ft/alkalom (50 perc). Más programra díjat ne találj ki. A hero-ban a neve mellé ne kerüljenek végzettségek.
 - Ne legyenek aprólékos eszközfelsorolások. Ahol Margaréta maga beszél, ott írhatsz első személyben.
 - Kedvelt mondatai: „Minden egy beszélgetéssel indul.” és „Foglalkozásainkon a gyermek erősségeire támaszkodva, a kis lépések elvét követve segítjük az elakadások feloldását.”
 - Ne találj ki tényt. A hiányzó adat helye: `<mark class="todo" title="ADAT KELL: ...">Adat kell: ...</mark>`, a bizonytalané: „Ellenőrizendő: ...”. A cetli felirata érthető kérdés legyen. A hero-ban legfeljebb 2 cetli lehet.
