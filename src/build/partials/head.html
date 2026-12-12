@@ -4,7 +4,7 @@
 <meta name="description" content="{{description}}">
 <meta name="robots" content="{{robots|index, follow}}">
 <link rel="canonical" href="{{canonical}}">
-<meta name="theme-color" content="#FAF4E8">
+<meta name="theme-color" content="#FCF8F1">
 <meta name="color-scheme" content="light">
 <!-- Open Graph: az abszolút URL-eket a build a SITE_URL-ből tölti ki -->
 <meta property="og:type" content="{{og_type|website}}">
@@ -29,5 +29,5 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/site.js" defer></script>
-<!-- elevated réteg (docs/elevated-design.md): ennek az egy sornak a törlésével visszaáll az eredeti megjelenés -->
-<link rel="stylesheet" href="assets/css/elevated.css"><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("el-motion")</script><script src="assets/js/elevated.js" defer></script>
+<!-- modern réteg (docs/modern-design.md): ennek az egy sornak a törlésével visszaáll a site.css alapmegjelenés -->
+<link rel="stylesheet" href="assets/css/modern.css"><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("m-motion")</script><script src="assets/js/modern.js" defer></script>
