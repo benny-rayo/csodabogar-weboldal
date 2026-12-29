@@ -20,7 +20,7 @@
 ## Technika
 - A forrás a `src/build/pages/` és a `src/build/partials/` alatt van. A `public/*.html` fájlokat a `python3 src/build/build.py` gyártja, ezeket **soha ne szerkeszd kézzel**.
 - Jelölők a forrásban: `<!-- @include NÉV kulcs="érték" -->`, `<!-- @icon NÉV -->`, `<!-- @svg NÉV -->`.
-- Közös stílus: `public/assets/css/site.css`, a tokenek a fájl elején vannak. Közös JS: `public/assets/js/site.js`. Új CSS-t a fájl végére, külön kommentblokkba tegyél.
+- Közös stílus: `public/assets/css/site.css`, a tokenek a fájl elején vannak. Közös JS: `public/assets/js/site.js`. Új CSS-t a fájl végére, külön kommentblokkba tegyél. Erre épül rá az `elevated.css` és az `elevated.js` (a végleges kinézet rétege, `docs/elevated-design.md`), ami a `site.css`-t felülírhatja.
 - Űrlap: `form[data-endpoint="/api/kapcsolat"]` → `api/kapcsolat.js` → Supabase `kapcsolat_uzenetek` tábla (RLS be van kapcsolva, és nincs nyilvános szabály) + Resend e-mail.
 - Minden változtatás után futtasd: build, `python3 src/build/test_site.py` (0 hiba kell), `node --test tests/*.test.js`.
 - A domain (canonical, og:url, og:image, JSON-LD, sitemap.xml) a `build.py` `SITE_URL` értékéből jön. A JSON-LD-ben relatív hivatkozást írj (`#id`, `oldal.html`, `assets/...`), a build teszi abszolúttá.
