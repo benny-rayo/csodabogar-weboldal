@@ -192,12 +192,12 @@
 ### E-5
 - **Kérdés:** Így fogalmaznál?
 - **Válasz:** (2. kör, 2026-12-29) Törlendő!
-- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Egyéni fejlesztés: a „Mennyi idő múlva lesz eredmény?” kérdés törölve (HTML + JSON-LD). A Kapcsolat oldal hasonló, de más szövegű kérdése („Mennyi idő múlva látszik eredmény?”) és az Egyéni oldal „Reális elvárás” dobozának mondata maradt.
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Egyéni fejlesztés: a „Mennyi idő múlva lesz eredmény?” kérdés törölve (HTML + JSON-LD). (Javító kör, 2026-12-29) A Kapcsolat oldal hasonló kérdése („Mennyi idő múlva látszik eredmény?”) is törölve (HTML + JSON-LD). Az Egyéni oldal „Reális elvárás” dobozában csak ennyi maradt: „Rendszeresen átbeszéljük Önökkel, hol tartunk, és ha kell, módosítunk a terven.”
 
 ### E-6
 - **Kérdés:** Ha a szakértői véleményben fejlesztés van előírva, azt kiválthatja vagy kiegészítheti a nálad végzett fejlesztés? Mit írjunk erről?
 - **Válasz:** (2. kör, 2026-12-29) Igen, természetesen. A Szakértői Bizottság által kiállított szakvélemény képezheti a fejlesztések alapját – kiegészítve a saját megfigyelésekkel, szüksége esetén elvégzett felmérés eredményével.
-- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Egyéni fejlesztés GYIK + JSON-LD, Margó szövegével (gondolatjel nélkül, „szükség esetén az elvégzett felmérés”), cetli ki.
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Egyéni fejlesztés GYIK + JSON-LD, Margó szövegével (gondolatjel nélkül), cetli ki. (Javító kör, 2026-12-29) Pontosítva Margó szavaira: „szükség esetén elvégzett felmérés eredményével”.
 
 ### I-1
 - **Kérdés:** Az iskolaelőkészítő jellemzően ősszel indul, vagy bármikor el lehet kezdeni?
@@ -312,7 +312,7 @@
 ### KU-3
 - **Kérdés:** Mi a pontos neve Zafír terápiás vizsgájának?
 - **Válasz:** Zafír a Csigabiga Mozgás- és képességfejlesztő Alapítvány terápiás kutyája
-- **Állapot:** [E] KÉSZ. „a Csiga-Biga Mozgás- és Képességfejlesztő Alapítvány terápiás kutyája” (névkártya, biztonság doboz, GYIK + JSON-LD; „hivatásos” és a vizsga-cetlik kivéve; GYIK kérdés: „Zafír terápiás kutya?”). MEGJEGYZÉS: Margó „Csigabiga Mozgás- és képességfejlesztő Alapítvány”-t írt; a többi oldallal (index, rolunk) egyezően a „Csiga-Biga” alak maradt, ezt központilag érdemes eldönteni. 
+- **Állapot:** [E] KÉSZ. „a Csiga-Biga Mozgás- és Képességfejlesztő Alapítvány terápiás kutyája” (névkártya, biztonság doboz, GYIK + JSON-LD; „hivatásos” és a vizsga-cetlik kivéve; GYIK kérdés: „Zafír terápiás kutya?”). MEGJEGYZÉS: Margó „Csigabiga Mozgás- és képességfejlesztő Alapítvány”-t írt; a többi oldallal (index, rolunk) egyezően a „Csiga-Biga” alak maradt. | (Javító kör, 2026-12-29) KÉSZ. Mindenhol Margó írásmódja szerepel: „Csigabiga Mozgás- és Képességfejlesztő Alapítvány” (index, rolunk, kutyás oldal HTML + JSON-LD). 
 
 ### KU-4
 - **Kérdés:** Zafír jár rendszeresen állatorvosi ellenőrzésre, és megvannak az oltásai? (Egy mondatban kiírnánk.)
@@ -502,7 +502,7 @@
 ### KA-11
 - **Kérdés:** A „Kedves Szülők! Nehézség, zavar, elakadás? TANÁCSTALANNAK ÉRZIK MAGUKAT? ... kételyeik eloszlatásában is segítségükre lesznek!” szövegedet külön blokként nem tettük be, mert nem találtunk neki jó helyet. A címe és egy mondata ide került. Így jó, vagy hová szeretnéd?
 - **Válasz:** “segítségére Leszek” / Egyes szám első személyben fogalmazzunk!
-- **Állapot:** [E] KÉSZ. Hero: „...a kételyeik eloszlatásában is szívesen segítségükre leszek.” Egyes szám első személy a Kapcsolat oldal Margó-hangú részein (nyitvatartás, e-mail, üzenet, köszönő kártya, lépések, új GYIK-válaszok). A régebbi GYIK-válaszok (indexszel közösek) többes számban maradtak: központi döntés kell, hogy az egész oldal egyes számú legyen-e. | (2. kör, 2026-12-29) KÉSZ. A Kapcsolat oldalon mindenhol egyes szám első személy, ahol Margó a cselekvő (űrlap, GYIK + JSON-LD), a láblécben is („nem tudom felvenni, visszahívom Önöket”). Többes szám ott maradt, ahol közös cselekvésről vagy a kutyás csapatról van szó.
+- **Állapot:** [E] KÉSZ. Hero: „...a kételyeik eloszlatásában is szívesen segítségükre leszek.” Egyes szám első személy a Kapcsolat oldal Margó-hangú részein (nyitvatartás, e-mail, üzenet, köszönő kártya, lépések, új GYIK-válaszok). A régebbi GYIK-válaszok (indexszel közösek) többes számban maradtak: központi döntés kell, hogy az egész oldal egyes számú legyen-e. | (2. kör, 2026-12-29) KÉSZ. A Kapcsolat oldalon mindenhol egyes szám első személy, ahol Margó a cselekvő (űrlap, GYIK + JSON-LD), a láblécben is („nem tudom felvenni, visszahívom Önöket”). Többes szám ott maradt, ahol közös cselekvésről vagy a kutyás csapatról van szó. (Javító kör, 2026-12-29) A kutyás GYIK-válaszban „senkit nem kérek” (HTML + JSON-LD), az űrlap hibaüzeneteiben „Kérem” és „hívjon”.
 
 ### Ö-1
 - **Kérdés:** Egy régi katalógusban Piac tér 1. szerepel. Az Alkotmány u. 2. a helyes cím?

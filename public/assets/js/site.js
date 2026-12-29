@@ -165,7 +165,12 @@
       counter.textContent = (index + 1) + '. kép / ' + current.length;
     }
     groups.forEach(function (g) {
-      var items = $$('[data-lightbox-item]', g);
+      // a fotóhelyek nem nagyíthatók: amíg nincs valódi kép, a gombjuk inaktív
+      var items = $$('[data-lightbox-item]', g).filter(function (it) {
+        var ph = !!$('.photo-placeholder', it);
+        if (ph) it.disabled = true;
+        return !ph;
+      });
       items.forEach(function (it, i) {
         it.addEventListener('click', function (e) {
           e.preventDefault();
@@ -252,9 +257,9 @@
         }
       }
       function messageFor(el) {
-        if (el.validity.valueMissing) return el.getAttribute('data-msg-missing') || (el.type === 'checkbox' ? 'Kérjük, jelölje be.' : 'Kérjük, töltse ki ezt a mezőt.');
-        if (el.validity.typeMismatch && el.type === 'email') return el.getAttribute('data-error') || 'Kérjük, valós e-mail-címet adjon meg (pl. nev@pelda.hu).';
-        if (el.validity.patternMismatch) return el.getAttribute('data-error') || 'Kérjük, ellenőrizze a formátumot.';
+        if (el.validity.valueMissing) return el.getAttribute('data-msg-missing') || (el.type === 'checkbox' ? 'Kérem, jelölje be.' : 'Kérem, töltse ki ezt a mezőt.');
+        if (el.validity.typeMismatch && el.type === 'email') return el.getAttribute('data-error') || 'Kérem, valós e-mail-címet adjon meg (pl. nev@pelda.hu).';
+        if (el.validity.patternMismatch) return el.getAttribute('data-error') || 'Kérem, ellenőrizze a formátumot.';
         return el.validationMessage;
       }
       form.addEventListener('submit', function (e) {
@@ -304,7 +309,7 @@
           var btn = $('[type="submit"]', form);
           btn.parentNode.insertBefore(box, btn);
         }
-        box.innerHTML = '<p><strong>Most nem sikerült elküldeni az üzenetet.</strong> ' + (msg || 'Kérjük, próbálja újra pár perc múlva, vagy hívjon minket: <a href="tel:+36306325350">+36 30 632 5350</a>, illetve írjon: <a href="mailto:tataifejlesztes@gmail.com">tataifejlesztes@gmail.com</a>.') + '</p>';
+        box.innerHTML = '<p><strong>Most nem sikerült elküldeni az üzenetet.</strong> ' + (msg || 'Kérem, próbálja újra pár perc múlva, vagy hívjon: <a href="tel:+36306325350">+36 30 632 5350</a>, illetve írjon: <a href="mailto:tataifejlesztes@gmail.com">tataifejlesztes@gmail.com</a>.') + '</p>';
         box.focus && box.setAttribute('tabindex', '-1');
         box.focus();
       }
@@ -453,8 +458,9 @@
       var group = d.querySelector('[data-filter-group="' + out.getAttribute('data-gallery-count') + '"]');
       if (!list || !group) return;
       function update() {
-        var shown = $$('[data-tags]', list).filter(function (li) { return !li.hidden; }).length;
-        out.textContent = shown + ' kép';
+        // csak a valódi képek számítanak, a fotóhelyek nem; ha nincs ilyen, a számláló nem látszik
+        var shown = $$('[data-tags]', list).filter(function (li) { return !li.hidden && !li.querySelector('.photo-placeholder'); }).length;
+        out.textContent = shown ? shown + ' kép' : '';
       }
       // a core szűrő (3.) előbb fut, mert korábban iratkozott fel
       $$('[data-filter]', group).forEach(function (b) { b.addEventListener('click', update); });
@@ -476,6 +482,35 @@
     });
   }
 
-  function init() { initCopy(); initGalleryCount(); initLightboxTrap(); }
+  /* ---------- 12. Mobil alsó sáv: elbújik, amíg a hero vagy a CTA-sáv gombjai, illetve az űrlap látszik ---------- */
+  function initMobileCta() {
+    var bar = d.querySelector('[data-mobile-cta]');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    var targets = $$('main > section:first-of-type .btn-row, .cta-band .btn-row, .contact-form').filter(function (r) {
+      return r.matches('.contact-form') || r.querySelector('a[href*="#urlap"], a[href^="tel:"]');
+    });
+    if (!targets.length) return;
+    var seen = [];
+    function apply() { bar.classList.toggle('is-hidden', seen.length > 0); }
+    // első állapot átmenet nélkül, hogy betöltéskor ne csússzon ki
+    targets.forEach(function (t) {
+      var r = t.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) seen.push(t);
+    });
+    bar.style.transition = 'none';
+    apply();
+    window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { bar.style.transition = ''; }); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var i = seen.indexOf(e.target);
+        if (e.isIntersecting && i < 0) seen.push(e.target);
+        if (!e.isIntersecting && i > -1) seen.splice(i, 1);
+      });
+      apply();
+    });
+    targets.forEach(function (t) { io.observe(t); });
+  }
+
+  function init() { initCopy(); initGalleryCount(); initLightboxTrap(); initMobileCta(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();
