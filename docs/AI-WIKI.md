@@ -30,7 +30,7 @@ A projekt „emlékezete”. Minden munkamenet ezzel kezd (a `CLAUDE.md` után),
 | Stílus, JS | `public/assets/css/site.css` (új CSS a végére), `public/assets/js/site.js` |
 | Űrlap-függvény, tesztjei | `api/kapcsolat.js`, `tests/kapcsolat.test.js` |
 | Vercel-projekt adatai | ez a fájl, 6. |
-| „Elevated” design-ráncfelvarrás (csak a `claude/elevated-design` mellékágon): spec, minták, visszavonás | `docs/elevated-design.md`; réteg: `public/assets/css/elevated.css`, `public/assets/js/elevated.js` |
+| „Elevated” design-réteg (2026-12-29 óta ez a fő változat): spec, minták | `docs/elevated-design.md`; réteg: `public/assets/css/elevated.css`, `public/assets/js/elevated.js` |
 
 ---
 
@@ -143,6 +143,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 | 2026-12-29 (8.) | Telefonszám minden szélességen az első képernyőn: fejléc (gép), hero „Hívom” sor (tablet, mobil), alsó sáv | A cél a hívás. Az alsó sáv elbújik, ahol a hero, a CTA vagy az űrlap gombja látszik; a logika egy helyen él: `site.js` 12. rész. |
 | 2026-12-29 (8.) | Görgetés-animáció: a repülő katica pöttyös vonalat rajzol a margóban (1280 px-től), alatta a fejléc élén sétál | A felhasználó kérte, „ami hozzáillik a stílushoz”. Tartalmat nem takarhat, ezért az útvonal a valódi elrendezésből számolódik. Önálló rész: `site.js` 13. és a `site.css` katica-blokkja, egyben kivehető. Csökkentett mozgásnál nincs. |
 | 2026-12-29 (8.) | A galéria számlálója és nagyított nézete csak a valódi képeket veszi, a fotóhelyek a végén vannak | A „24 kép” félrevezető volt, 11 közülük üres fotóhely. |
+| 2026-12-29 (8.) | Az elevated változat a fő változat és a nyilvános demó | A felhasználó döntése („Legyen a feljavított”). A `claude/elevated-design` beolvadt a fejlesztési ágba. A korábbi kinézet utolsó állapota: `ceec320` commit, onnan visszaállítható. |
 
 ---
 
@@ -174,16 +175,15 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - **Inline `.nowrap` span flex dobozban külön elemmé válik** (szétesett pipás lista, „6-10 év” jelvény, `summary`). A `build.py` `NO_WRAP_TAGS` listája ezért tartalmazza a `summary`-t is.
 - **Fehér kocka a teljes oldalas képernyőképen:** a `loading="lazy"` + `decoding="async"` képek a Playwright fullPage képén üresek lehetnek. Valódi görgetéssel kell ellenőrizni, mielőtt hibának vesszük.
 - **Gyorsítótár:** az `assets/` egy hétig a böngészőben marad (`vercel.json`), ezért a build a CSS- és JS-hivatkozásokra tartalomfüggő `?v=` jelölést tesz (`bust_cache`). CSS- vagy JS-módosítás után ezért mindig kell build, különben a CI elavult `public/`-ot jelez. Képet csere esetén új néven kell feltenni.
-- **Három ág, egy tartalom:** előbb a fő ág, utána merge az elevatedbe, onnan a modernbe. A `public/*.html` ütközéseit a build írja felül, csak a `src/` ütközéseit kell kézzel feloldani.
+- **Két ág, egy tartalom:** előbb a fő ág (`claude/determined-volta-vmsoax`), utána merge a modernbe. A `public/*.html` ütközéseit a build írja felül, csak a `src/` ütközéseit kell kézzel feloldani.
 
 ---
 
 ## 6. Jelenlegi állapot (2026-12-29, 8. munkamenet vége)
 
 - 15 oldal kész: főoldal, programok + 7 programoldal, rólunk, galéria, kapcsolat, adatkezelési tájékoztató, impresszum, 404.
-- **Három változat, azonos tartalommal:**
-  - `claude/determined-volta-vmsoax`: a jelenlegi oldal, ez a nyilvános demó.
-  - `claude/elevated-design`: a „feljavított” változat, mind a 15 oldal kész (`docs/elevated-design.md`, azon az ágon). A felhasználó ezt kérte („az kell nekem”), de még nem ez az éles demó.
+- **Két változat, azonos tartalommal:**
+  - `claude/determined-volta-vmsoax`: a feljavított (elevated) változat, ez a nyilvános demó. A `claude/elevated-design` ág tartalma ide beolvadt, külön már nem kell fejleszteni.
   - `claude/modern-design`: teljes újratervezés; a főoldal és a közös elemek készek, a többi oldal a felhasználó döntésére vár (`docs/modern-design.md`, azon az ágon).
 - **Margó 2. kérdőív-köre beépítve** mindhárom ágba (111/143 kitöltött sor; `docs/valaszok-margo-2026-12.md`, soronként állapottal), és a decemberi válaszok hiányosságai is pótolva.
 - **Valódi fotók** (`docs/fotok.md`): a 2. körben 6 új kép a docx-ből, ideiglenes minőségben. A jó minőségű eredetiket a felhasználó kéri el.
@@ -191,14 +191,14 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - Kód: `github.com/benny-rayo/csodabogar-weboldal` (még nincs `main`).
 - **Demó a Vercelen, nyilvános:** https://csodabogar-weboldal.vercel.app (csapat „Antal” / `antal1`, projekt `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). A mellékágak előnézete Vercel-bejelentkezést kér (`ssoProtection: preview`), megosztó link 23 órára kérhető. `noindex` fejléc a vercel.app címeken. Minden push új verziót tesz ki.
 - **Az űrlap a demón nem küld:** nincs Supabase-projekt, a Resend-fiók üres (nincs domain, nincs API-kulcs), nincsenek Vercel-környezeti változók.
-- **Elevated design (7. munkamenet), csak a `claude/elevated-design` mellékágon:** mind a 15 oldal átdolgozva (finomított tokenek, meleg rétegzett árnyékok, legyezős polaroid-hero-k, repülő katica, kézi aláhúzások, görgetéses megjelenés, felszámoló számok, View Transitions). Tesztek zöldek (30/30, 6/6).
+- **Elevated design:** mind a 15 oldal átdolgozva (finomított tokenek, meleg rétegzett árnyékok, legyezős polaroid-hero-k, repülő katica, kézi aláhúzások, görgetéses megjelenés, felszámoló számok, View Transitions). Tesztek zöldek (30/30, 6/6).
 - Tartalom: 10 hiányzó adat és 5 ellenőrizendő pont (`docs/hianyzo-adatok.md`), ebből 3 a fejlesztőé (jogi átnézés, Supabase-régió, DPA) és 1 az élesítés dátuma.
 
 ---
 
 ## 7. Következő lépések
 
-1. **Döntés a változatról:** ha az elevated lesz a végleges, a `claude/elevated-design` ágat a fejlesztési ágba kell olvasztani (a tartalom már azonos). A modern ág többi oldala csak külön kérésre.
+1. **Modern változat** (`claude/modern-design`) többi oldala: csak ha a felhasználó külön kéri.
 2. **Margó maradék kérdései** (`docs/hianyzo-adatok.md`, üres sorok: K-7, K-10, F-5, F-6, R-7, I-2, KU-2, SZ-5): első alkalom hossza/díja, szülői vélemények engedéllyel, tábor korosztálya és 2027-es dátuma, Zafír kora, gyerekarcok.
 3. **Fotók:** a 6 új kép jó minőségű eredetije (FK-2, FN-1, FK-11, FK-13, FK-14, FK-16); a FE-1 helyére ígért kép nem volt a docx-ben; a még hiányzó képek (FK-1, FK-3...FK-10, FK-12, FK-15, FK-17, FK-18). A FK-16-ot az új eredetinél is meg kell vágni.
 4. **Benedektől:** a Google Cégprofil értékelő linkje (Margó szerint ő tudja).
@@ -263,7 +263,7 @@ Legújabb alul. Minden munkamenet egy bejegyzés: mit kértek, mit csináltunk, 
 - Ellenőrzés: változatonként külön tesztelő (nem az építő), két körben; egy designer-átnézés 15 tétellel, mind beépítve.
 - Fontosabb designváltozások: mobilon Margó portréja a szöveg elé kerül, telefonszám az első képernyőn minden szélességen, egységes piros főgomb, a programoldalak főgombja a hajtás fölött, galéria valódi képekkel elöl, új kivágás a kutyás oldal hero-képén.
 - Menet közbeni kérés: görgetés-animáció. Elkészült a katica (döntésnapló). 1280 px alatt a katica alsó fele kb. 14 px-t a fejléc alá lóg, ez szándékos. Safariban és Firefoxban nem néztük.
-- Ágak: a jelenlegi, az elevated és a modern is frissült.
+- Ágak: a jelenlegi, az elevated és a modern is frissült. A végén a felhasználó az elevated változatot választotta, ez lett a nyilvános demó.
 - Nyitott: lásd 7. rész.
 
 ---

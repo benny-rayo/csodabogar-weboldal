@@ -1,6 +1,6 @@
 # Elevated design: „A Csodabogár füzet”, csiszolt változat
 
-Állapot: 1. fázis kész (globális réteg + a főoldal mint mintaoldal). Ág: `claude/elevated-design`.
+Állapot: mind a 15 oldal kész, 2026-12-29 óta ez a fő változat és a nyilvános demó (a `claude/elevated-design` ág beolvadt a fejlesztési ágba).
 Fájlok: `public/assets/css/elevated.css`, `public/assets/js/elevated.js`, `public/assets/svg/kabala-repulo-solo.svg`,
 módosítva: `src/build/partials/head.html` (egy sor), `footer.html`, `cta-band.html`, `src/build/pages/index.html`.
 
@@ -147,4 +147,4 @@ Szabályok: csak `transform` és `opacity` animál (a GYIK-nál a magasság röv
 **Visszavonás**
 - Teljes: töröld a `src/build/partials/head.html` „elevated réteg” sorát, majd `python3 src/build/build.py`. Az `el-only` díszítések rejtve maradnak, a `data-reveal` és `data-parallax` attribútumok hatástalanok, a szöveg és a szerkezet ugyanaz.
 - Részleges: az `elevated.css` blokkjai (E0-E14) egymástól függetlenek; egy blokk törlése csak azt a részt állítja vissza. A mozgás az `elevated.js` egyes moduljainak törlésével kapcsolható ki (a fájl elején a modullista).
-- Git: az egész ág (`claude/elevated-design`) egyben elvethető.
+- Git: a réteg előtti utolsó állapot a `ceec320` commit.
