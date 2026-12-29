@@ -21,6 +21,7 @@ A projekt „emlékezete”. Minden munkamenet ezzel kezd (a `CLAUDE.md` után),
 | Hiányzó / ellenőrizendő tartalom (automatikus, a cetlikből) | `docs/hianyzo-adatok.md` |
 | Margó válaszai a kérdőívre és a beépítés állapota soronként | `docs/valaszok-margo-2026-12.md` |
 | Kérdőív Margónak (143 kérdés, sorszámmal; válaszok beépítése innen) | `docs/kerdesek-margonak-2026-12.md`; a kiküldött Word: `_margonak/` (gitignore), generátor: `src/kerdoiv/` |
+| Design-változatok: elevated és modern (mellékágakon) | ez a fájl, 6.; `docs/elevated-design.md`, `docs/modern-design.md` a saját águkon |
 | Fotók: melyik kép hol van, honnan jött, mi vár engedélyre | `docs/fotok.md` |
 | Margaréta eredeti fotói (nincs a repóban, gitignore) | `_foto-eredeti/` (újra letölthető a Gmailből, az üzenet-id-k a `docs/fotok.md` B) részében) |
 | Élesítés lépései (GitHub, Supabase, Resend, Vercel, domain) | `README.md` |
@@ -135,6 +136,13 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 | 2026-12-12 (7.) | Az „elevated” design külön mellékágon (`claude/elevated-design`) készül, a fő ág és Margó demója érintetlen | A felhasználó kérte: ha nem tetszik, nem használja. A Vercel külön előnézeti linket ad az ágnak (csak bejelentkezéssel látható). |
 | 2026-12-12 (7.) | Az elevated kinézet külön réteg: `elevated.css` + `elevated.js`, a `head.html` egy sora tölti be; a `site.css`/`site.js` változatlan | Könnyű értékelni és visszavonni; a mozgás progresszív kiegészítés (JS nélkül és reduced motion mellett teljes, statikus oldal). Szöveg egy betű sem változott. |
 | 2026-12-07 (5.) | Végzettséglista jelölése egységes: `<span class="creds__text">cím <small>részlet</small></span>` (Főoldal + Rólunk) | Két agent eltérő CSS-t írt ugyanarra; egy jelölés, egy szabály. |
+| 2026-12-29 (8.) | Egy „Törlendő!” válasz ugyanannak az állításnak minden előfordulására vonatkozik | F-9 (diszkréció) és E-5 („mikor látszik eredmény”) több oldalon és a JSON-LD-ben is szerepelt. Kivétel, amit Margó külön jóváhagyott: MM-6 „köztünk marad”, KA-4 „csak én olvasom”. |
+| 2026-12-29 (8.) | Az alapítvány neve: „Csigabiga Mozgás- és Képességfejlesztő Alapítvány” | Margó így írta le a KU-3 válaszában (korábban „Csiga-Biga” állt az oldalon). Nyilvános forrást nem találtunk, élesítés előtt rákérdezni. |
+| 2026-12-29 (8.) | Gyerekarc a docx-ből kiszedett képeken: kivágva vagy elmosva; a kutyás csoportkép (FE-2) maradhat | Csak a FE-2-re írta Margó, hogy van szülői engedély. |
+| 2026-12-29 (8.) | Az időpontkérő gomb mindenhol piros; a programszín csak ikonon, címkén, „Részletek” gombon | A szülő egy színt tanuljon meg. Designer-javaslat, a felhasználó előre jóváhagyta az ilyen javításokat. |
+| 2026-12-29 (8.) | Telefonszám minden szélességen az első képernyőn: fejléc (gép), hero „Hívom” sor (tablet, mobil), alsó sáv | A cél a hívás. Az alsó sáv elbújik, ahol a hero, a CTA vagy az űrlap gombja látszik; a logika egy helyen él: `site.js` 12. rész. |
+| 2026-12-29 (8.) | Görgetés-animáció: a repülő katica pöttyös vonalat rajzol a margóban (1280 px-től), alatta a fejléc élén sétál | A felhasználó kérte, „ami hozzáillik a stílushoz”. Tartalmat nem takarhat, ezért az útvonal a valódi elrendezésből számolódik. Önálló rész: `site.js` 13. és a `site.css` katica-blokkja, egyben kivehető. Csökkentett mozgásnál nincs. |
+| 2026-12-29 (8.) | A galéria számlálója és nagyított nézete csak a valódi képeket veszi, a fotóhelyek a végén vannak | A „24 kép” félrevezető volt, 11 közülük üres fotóhely. |
 
 ---
 
@@ -161,34 +169,44 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - **Kérdőív-kör (docx oda-vissza):** a kérdések sorszámot kapnak (K-1, R-3...), a docx-generátor a repóban van (`src/kerdoiv/`), a visszaküldött fájlból python-docx-szel sorszám szerint kinyerhetők a válaszok (`docs/valaszok-...md`). A subagentek az awk-mintával csak a saját soraikat olvassák. Egy válasz gyakran több oldalt érint (ár, Klára, végzettség): a közös tényeket a briefben előre ki kell emelni, és a fő munkamenetnek a csoportok közötti hatásokat (pl. ugyanaz az idézet több oldalon) ellenőriznie kell.
 - **Párhuzamos agentek közös CSS-fájllal (7. munkamenet):** mindegyik a saját scratchpad-CSS-ébe ír, teszteléshez ideiglenesen `/* TMP-X START/END */` blokkba másolja az `elevated.css` végére, és utána kitörli. A fő munkamenet fűzi be a végleges blokkokat. Ha egy agent már kész, a másik még dolgozik, a kész rész git-plumbinggal commitolható úgy, hogy a félkész TMP-blokk ne kerüljön be (`git hash-object -w` a HEAD + kész CSS fájlra, majd `git update-index --cacheinfo`). A programoldal-sablon közös rétegeinél a sorrend számít (C-K a B-K előtt).
 - **Python-szkripttel szerkesztett wiki:** szerkesztés után mindig `grep -n "^## "`, hogy egy rossz szeletelés ne vágja le a fájl végét (6. munkamenetben megtörtént, git-ből helyreállítva).
+- **Válaszkör után tételes audit kell:** a 2. körben egy független agent a decemberi válaszokat is végignézte, és 11 olyat talált, ami kimaradt vagy csak félig volt beépítve („kihagyni” válasz mellett megmaradt lépés, JSON-LD-ben maradt kérdés). Minden kérdőív-kör végén a teljes listát kell összevetni az oldallal, ne csak az újakat.
+- **Docx-be ágyazott fotók:** a `word/media/` alatt eredeti méretben kiszedhetők; a sorhoz tartozó képet a `document.xml` kapcsolati azonosítója adja meg (a képszámozás a visszaküldött fájlban eltolódik).
+- **Inline `.nowrap` span flex dobozban külön elemmé válik** (szétesett pipás lista, „6-10 év” jelvény, `summary`). A `build.py` `NO_WRAP_TAGS` listája ezért tartalmazza a `summary`-t is.
+- **Fehér kocka a teljes oldalas képernyőképen:** a `loading="lazy"` + `decoding="async"` képek a Playwright fullPage képén üresek lehetnek. Valódi görgetéssel kell ellenőrizni, mielőtt hibának vesszük.
+- **Három ág, egy tartalom:** előbb a fő ág, utána merge az elevatedbe, onnan a modernbe. A `public/*.html` ütközéseit a build írja felül, csak a `src/` ütközéseit kell kézzel feloldani.
 
 ---
 
-## 6. Jelenlegi állapot (2026-12-12, 6. munkamenet vége)
+## 6. Jelenlegi állapot (2026-12-29, 8. munkamenet vége)
 
 - 15 oldal kész: főoldal, programok + 7 programoldal, rólunk, galéria, kapcsolat, adatkezelési tájékoztató, impresszum, 404.
-- **Margó kérdőív-válaszai beépítve** (98/143 kitöltött; `docs/valaszok-margo-2026-12.md`, soronként állapottal). Árak, programadatok, cégadatok, Klára törlése, dr. Simon (2021), tábor alapadatai bent vannak.
-- **Valódi fotók** (`docs/fotok.md`): 27 kép; egy engedélyezett gyerekarcos kép (kutyás csoport) is kint van. A többi gyerekarcos kép engedély nélkül nem kerül ki.
-- Tesztek zöldek (30/30 nézet, 6/6 API-teszt).
-- Kód: `github.com/benny-rayo/csodabogar-weboldal`, ág: `claude/determined-volta-vmsoax` (még nincs `main`).
-- **Demó a Vercelen, nyilvános:** https://csodabogar-weboldal.vercel.app (csapat „Antal” / `antal1`, projekt `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). Vercel Authentication csak az előnézeti linkekre (`ssoProtection: preview`), az éles link bejelentkezés nélkül nyílik; `noindex` fejléc a vercel.app címeken. Minden push új verziót tesz ki.
+- **Három változat, azonos tartalommal:**
+  - `claude/determined-volta-vmsoax`: a jelenlegi oldal, ez a nyilvános demó.
+  - `claude/elevated-design`: a „feljavított” változat, mind a 15 oldal kész (`docs/elevated-design.md`, azon az ágon). A felhasználó ezt kérte („az kell nekem”), de még nem ez az éles demó.
+  - `claude/modern-design`: teljes újratervezés; a főoldal és a közös elemek készek, a többi oldal a felhasználó döntésére vár (`docs/modern-design.md`, azon az ágon).
+- **Margó 2. kérdőív-köre beépítve** mindhárom ágba (111/143 kitöltött sor; `docs/valaszok-margo-2026-12.md`, soronként állapottal), és a decemberi válaszok hiányosságai is pótolva.
+- **Valódi fotók** (`docs/fotok.md`): a 2. körben 6 új kép a docx-ből, ideiglenes minőségben. A jó minőségű eredetiket a felhasználó kéri el.
+- Tesztek zöldek mindhárom ágon (30/30 nézet, 6/6 API-teszt). Két független tesztkör és egy designer-átnézés a jelenlegi és az elevated változaton.
+- Kód: `github.com/benny-rayo/csodabogar-weboldal` (még nincs `main`).
+- **Demó a Vercelen, nyilvános:** https://csodabogar-weboldal.vercel.app (csapat „Antal” / `antal1`, projekt `csodabogar-weboldal`, id `prj_hr9kj9YbfT4lonYcqj4xEiOQRAu3`). A mellékágak előnézete Vercel-bejelentkezést kér (`ssoProtection: preview`), megosztó link 23 órára kérhető. `noindex` fejléc a vercel.app címeken. Minden push új verziót tesz ki.
 - **Az űrlap a demón nem küld:** nincs Supabase-projekt, a Resend-fiók üres (nincs domain, nincs API-kulcs), nincsenek Vercel-környezeti változók.
-- **Elevated design (7. munkamenet), csak a `claude/elevated-design` mellékágon:** mind a 15 oldal átdolgozva (finomított tokenek, meleg rétegzett árnyékok, legyezős polaroid-hero-k, repülő katica, kézi aláhúzások, görgetéses megjelenés, felszámoló számok, View Transitions). Tesztek zöldek (30/30, 6/6). A felhasználó döntésére vár; a fő ágon semmi nem változott.
-- Tartalom: 11 hiányzó adat és 10 ellenőrizendő pont (`docs/hianyzo-adatok.md`), ebből 3 a fejlesztőé (jogi átnézés, Supabase-régió, DPA) és 1 az élesítés dátuma.
+- **Elevated design (7. munkamenet), csak a `claude/elevated-design` mellékágon:** mind a 15 oldal átdolgozva (finomított tokenek, meleg rétegzett árnyékok, legyezős polaroid-hero-k, repülő katica, kézi aláhúzások, görgetéses megjelenés, felszámoló számok, View Transitions). Tesztek zöldek (30/30, 6/6).
+- Tartalom: 10 hiányzó adat és 5 ellenőrizendő pont (`docs/hianyzo-adatok.md`), ebből 3 a fejlesztőé (jogi átnézés, Supabase-régió, DPA) és 1 az élesítés dátuma.
 
 ---
 
 ## 7. Következő lépések
 
-1. **Margó maradék kérdései** (`docs/hianyzo-adatok.md`): első alkalom hossza/díja, szülői vélemények engedéllyel, tábor korosztálya és 2027-es dátuma, Zafír kora, buszmegálló neve, néhány „így fogalmazna-e” megerősítés, gyerekarcok (K-7).
-2. **Benedektől:** a Google Cégprofil értékelő linkje (Margó szerint ő tudja).
-3. Fotók: további szülői engedélyek (`docs/fotok.md` E), G)); kért új képek (FK-1...FK-18).
-4. Űrlap: Supabase-projekt (Frankfurt) + migráció; Resend: domain hitelesítés + API-kulcs; Vercel-környezeti változók (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `NOTIFY_EMAIL`, `FROM_EMAIL`). A felhasználó jóváhagyására vár.
-5. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
-6. Jogi: élesítési dátum beírása, szakértői átnézés, DPA-k.
-7. Domain (`tataifejlesztes.hu`) bekötése, régi URL-ek átirányítása, Search Console + sitemap.
-8. **Elevated design döntés:** ha a felhasználó elfogadja, a `claude/elevated-design` ágat be kell olvasztani a fejlesztési ágba (ha közben a fő ágon szövegváltozás történt, előbb azt kell a mellékágba merge-ölni, és újrabuildelni). Ha nem kell, az ág egyszerűen megmarad/törölhető. Ötlet a folytatáshoz: a felhasználó visszajelzése alapján finomhangolás (pl. a mozgás mennyisége, a MOZAIK mobil hero bal szélén levágott polaroid).
-9. Apróság: a `.steps--stairs` és `.stairs-cat` CSS már sehol nincs használva, törölhető.
+1. **Döntés a változatról:** ha az elevated lesz a végleges, a `claude/elevated-design` ágat a fejlesztési ágba kell olvasztani (a tartalom már azonos). A modern ág többi oldala csak külön kérésre.
+2. **Margó maradék kérdései** (`docs/hianyzo-adatok.md`, üres sorok: K-7, K-10, F-5, F-6, R-7, I-2, KU-2, SZ-5): első alkalom hossza/díja, szülői vélemények engedéllyel, tábor korosztálya és 2027-es dátuma, Zafír kora, gyerekarcok.
+3. **Fotók:** a 6 új kép jó minőségű eredetije (FK-2, FN-1, FK-11, FK-13, FK-14, FK-16); a FE-1 helyére ígért kép nem volt a docx-ben; a még hiányzó képek (FK-1, FK-3...FK-10, FK-12, FK-15, FK-17, FK-18). A FK-16-ot az új eredetinél is meg kell vágni.
+4. **Benedektől:** a Google Cégprofil értékelő linkje (Margó szerint ő tudja).
+5. **Rákérdezni Margónál:** az alapítvány pontos írásmódja (Csigabiga); a kutyás oldalon a „Mese, zene, mozgás” lépéshez kér-e egy mondatot.
+6. Űrlap: Supabase-projekt (Frankfurt) + migráció; Resend: domain hitelesítés + API-kulcs; Vercel-környezeti változók (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `NOTIFY_EMAIL`, `FROM_EMAIL`). A felhasználó jóváhagyására vár.
+7. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
+8. Jogi: élesítési dátum beírása, szakértői átnézés, DPA-k.
+9. Domain (`tataifejlesztes.hu`) bekötése, régi URL-ek átirányítása, Search Console + sitemap.
+10. Apróság: a `.steps--stairs` és `.stairs-cat` CSS már sehol nincs használva, törölhető.
 
 ---
 
@@ -237,6 +255,15 @@ Legújabb alul. Minden munkamenet egy bejegyzés: mit kértek, mit csináltunk, 
 - 1. fázis: design-vezető subagent auditált, megírta a `docs/elevated-design.md` specet, elkészítette az `elevated.css`/`elevated.js` réteget, a partialokat és a főoldalt mintaoldalnak.
 - 2. fázis: 3 párhuzamos subagent (A rólunk + galéria + kapcsolat + jogi + 404; B programok + egyéni + iskola + szülő; C mozaik + macska + kutyás + tábor), közös brief a scratchpadban, CSS scratchpad-fájlokban; a fő munkamenet fűzte be és commitolta csoportonként.
 - Eredmény: 15 oldal, teljes teszt 0 hibás nézet, 6/6 API-teszt, szöveg változatlan. Push: `claude/elevated-design`, Vercel-előnézet.
+
+### 2026-12-29 · 8. munkamenet (Margó 2. kérdőív-köre, fotók, tesztkörök, designcsomag)
+- Kérés: Margó újra visszaküldte a kérdőívet, új válaszokkal és beágyazott fotókkal. Mindent egyenként építsünk be mindkét változatba, a képeket szedjük ki a docx-ből, a végén ellenőrizzük vissza, kattintsuk végig, nézzük meg designer szemmel, és a javaslatokat magunktól építsük be.
+- Beépítés: 14 új vagy módosult válasz és 6 fotó; egy független audit a teljes kérdőívet is összevetette az oldallal, 11 korábbi hiányt pótoltunk.
+- Ellenőrzés: változatonként külön tesztelő (nem az építő), két körben; egy designer-átnézés 15 tétellel, mind beépítve.
+- Fontosabb designváltozások: mobilon Margó portréja a szöveg elé kerül, telefonszám az első képernyőn minden szélességen, egységes piros főgomb, a programoldalak főgombja a hajtás fölött, galéria valódi képekkel elöl, új kivágás a kutyás oldal hero-képén.
+- Menet közbeni kérés: görgetés-animáció. Elkészült a katica (döntésnapló). 1280 px alatt a katica alsó fele kb. 14 px-t a fejléc alá lóg, ez szándékos. Safariban és Firefoxban nem néztük.
+- Ágak: a jelenlegi, az elevated és a modern is frissült.
+- Nyitott: lásd 7. rész.
 
 ---
 

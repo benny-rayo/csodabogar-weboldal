@@ -128,6 +128,7 @@ def interactive_checks(page):
             loc = f.locator(f"[name={name}]")
             if loc.count():
                 loc.fill("teszt@pelda.hu" if name == "email" else "30 123 4567")
+        page.wait_for_timeout(700)  # az üres küldés után az oldal még a hibás mezőhöz görget, a force kattintás ezt nem várja meg
         for cb in f.locator("input[type=checkbox][required]").all():
             cb.check(force=True)
         f.locator("[type=submit]").click()
