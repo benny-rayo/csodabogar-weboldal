@@ -173,6 +173,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 - **Docx-be ágyazott fotók:** a `word/media/` alatt eredeti méretben kiszedhetők; a sorhoz tartozó képet a `document.xml` kapcsolati azonosítója adja meg (a képszámozás a visszaküldött fájlban eltolódik).
 - **Inline `.nowrap` span flex dobozban külön elemmé válik** (szétesett pipás lista, „6-10 év” jelvény, `summary`). A `build.py` `NO_WRAP_TAGS` listája ezért tartalmazza a `summary`-t is.
 - **Fehér kocka a teljes oldalas képernyőképen:** a `loading="lazy"` + `decoding="async"` képek a Playwright fullPage képén üresek lehetnek. Valódi görgetéssel kell ellenőrizni, mielőtt hibának vesszük.
+- **Gyorsítótár:** az `assets/` egy hétig a böngészőben marad (`vercel.json`), ezért a build a CSS- és JS-hivatkozásokra tartalomfüggő `?v=` jelölést tesz (`bust_cache`). CSS- vagy JS-módosítás után ezért mindig kell build, különben a CI elavult `public/`-ot jelez. Képet csere esetén új néven kell feltenni.
 - **Három ág, egy tartalom:** előbb a fő ág, utána merge az elevatedbe, onnan a modernbe. A `public/*.html` ütközéseit a build írja felül, csak a `src/` ütközéseit kell kézzel feloldani.
 
 ---
