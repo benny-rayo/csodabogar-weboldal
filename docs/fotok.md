@@ -384,7 +384,7 @@ Forrás: a visszaküldött Word-dokumentumba illesztett képek. Az eredetik: `_f
 | FK-11 | `meseterapia-meseterkep-rajzok-700/-1400.webp` (812x609) | Galéria „Meseterápia mesetérképpel” | y 850-2002: ebből a bal oldali rész: a kezek és a mesetérkép. A fiú feje és az „A POKOL” feliratú gyerekrajz tudatosan nincs a képen. |
 | FK-13 | `betukartyak-iras-kez-700/-1400.webp` (1400x1050) | Egyéni fejlesztés, „betűk, hangok” | Teljes kép, csak kezek; a füzetben nincs név. |
 | FK-14 | `fejleszto-jatekok-polc-700/-1400.webp` (840x960) | Szülőkonzultáció, Rólunk („a polcok”), Galéria | x 600-1440, y 600-1560: csak a polc. |
-| FK-16 | `babozas-margaretaval-700.webp` (560x420) | Galéria „Bábozás a csoportban” | x 885-1745, y 318-963. A bal oldali gyerekek és a tükör levágva, az előtérben ülő kislány és a mögötte lévő gyerek arca erősen elmosva. A kivágást szűkítettük, így az elmosott kislányból csak egy sáv látszik. Margó és a báb éles. |
+| FK-16 | `babozas-margaretaval-700.webp` (488x400) | Galéria „Bábozás a csoportban” | x 885-1745, y 318-963. A bal oldali gyerekek és a tükör levágva, az előtérben ülő kislány és a mögötte lévő gyerek arca erősen elmosva. A kivágást kétszer szűkítettük, az elmosott kislány már nincs a képen. Margó és a báb éles. |
 
 - **FK-16:** a gyerekek arcához nincs szülői engedély, ezért a vágatlan eredeti nem kerülhet ki. Jobb minőségű eredetinél is meg kell ismételni a kivágást és az elmosást.
 - **FE-1:** nincs engedély, a `8b0d2ecd-...` kép nem kerül ki. **FN-2:** a macskás tusrajz továbbra sincs az oldalon.
