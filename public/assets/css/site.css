@@ -1671,3 +1671,22 @@ body.todos-hidden .symbol--unknown{display:none}
 .card--program .card__meta span span{padding:0;background:none}
 .site-footer__about p{text-wrap:wrap}
 @media (min-width:900px){.filter-bar{gap:.6rem .75rem}.filter-bar .chip-list{gap:.4rem}}
+
+/* 2. tesztkör: táblagépen is legyen telefonszám a heróban (a fejlécben 1100 px-től van) */
+@media (min-width:720px) and (max-width:1099px){.hero-tel{display:block}}
+/* 340 px alatti kijelzőn a hosszú címek se lógjanak ki */
+.prog-hero .split>*{min-width:0}
+@media (max-width:340px){.prog-hero h1{font-size:2.2rem}}
+/* Rólunk hero: a margóvonal és a mancs csak ott, ahol a szöveg mellett van hely */
+@media (max-width:1359px){.about-hero.grid-paper--margo{--margo-x:-10px}.about-hero>.deco.float{display:none}}
+/* Szűrősor: szűkebb gépi nézetben a kérdés külön sorban, a számláló a gombok sorában */
+@media (min-width:900px) and (max-width:1199px){.filter-bar__label{flex-basis:100%}}
+@media (min-width:900px) and (max-width:1023px){.filter-bar .chip{padding-inline:.8rem;font-size:1rem}}
+/* Ragadós kollázs csak akkor, ha teljes magasságában elfér */
+@media (min-width:900px) and (max-height:859px){.collage--rich{position:relative;top:auto}}
+/* Programoldalak: a két hero-gomb gépen egymás mellett */
+@media (min-width:1200px){.prog-hero .btn-row{gap:.75rem}.prog-hero .btn-row .btn--lg{font-size:1.125rem;padding-inline:1.15em}}
+/* Fotóhely a galériákban: nem kattintható */
+.mosaic__item:disabled{cursor:default;color:inherit}
+/* Alacsonyabb gépi ablakban a programoldalak fő gombja is a hajtás fölé férjen */
+@media (min-width:1024px) and (max-height:940px){.prog-hero h1{font-size:clamp(2.7rem,1.6rem + 3vw,4.1rem)}.prog-hero .facts{gap:.4rem .75rem}}

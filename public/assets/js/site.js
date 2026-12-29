@@ -165,7 +165,12 @@
       counter.textContent = (index + 1) + '. kép / ' + current.length;
     }
     groups.forEach(function (g) {
-      var items = $$('[data-lightbox-item]', g);
+      // a fotóhelyek nem nagyíthatók: amíg nincs valódi kép, a gombjuk inaktív
+      var items = $$('[data-lightbox-item]', g).filter(function (it) {
+        var ph = !!$('.photo-placeholder', it);
+        if (ph) it.disabled = true;
+        return !ph;
+      });
       items.forEach(function (it, i) {
         it.addEventListener('click', function (e) {
           e.preventDefault();
@@ -477,12 +482,12 @@
     });
   }
 
-  /* ---------- 12. Mobil alsó sáv: elbújik, amíg a hero vagy a CTA-sáv gombjai látszanak ---------- */
+  /* ---------- 12. Mobil alsó sáv: elbújik, amíg a hero vagy a CTA-sáv gombjai, illetve az űrlap látszik ---------- */
   function initMobileCta() {
     var bar = d.querySelector('[data-mobile-cta]');
     if (!bar || !('IntersectionObserver' in window)) return;
-    var targets = $$('main > section:first-of-type .btn-row, .cta-band .btn-row').filter(function (r) {
-      return r.querySelector('a[href*="#urlap"], a[href^="tel:"]');
+    var targets = $$('main > section:first-of-type .btn-row, .cta-band .btn-row, .contact-form').filter(function (r) {
+      return r.matches('.contact-form') || r.querySelector('a[href*="#urlap"], a[href^="tel:"]');
     });
     if (!targets.length) return;
     var seen = [];
