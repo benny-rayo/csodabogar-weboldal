@@ -184,7 +184,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 /* görgetéskor: alacsonyabb, áttetszőbb, homályos háttér; a margin kiegyenlíti a magasságváltozást, így semmi nem ugrik */
 .site-header.is-scrolled{--hdr-h:60px;margin-bottom:8px}
 @media (min-width:900px){.site-header.is-scrolled{--hdr-h:66px;margin-bottom:14px}}
-.site-header.is-scrolled::before{background:rgba(250,244,232,.8);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);
+.site-header.is-scrolled::before{background:rgba(250,244,232,.97);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);
   box-shadow:0 1px 0 rgba(59,36,22,.06),0 10px 28px -18px rgba(59,36,22,.35)}
 .brand img{transition:rotate var(--dur) var(--ease-spring),scale var(--t-lift) var(--ease-out)}
 .site-header.is-scrolled .brand img{scale:.88}
