@@ -23,6 +23,7 @@ Futtatás (a projekt bármely mappájából):
 
 A kész public/*.html fájlokat NE szerkeszd kézzel: a következő build felülírja őket.
 """
+import hashlib
 import os
 import re
 import sys
@@ -119,6 +120,15 @@ def keep_ranges_together(html):
     return "".join(parts)
 
 
+def bust_cache(html):
+    """A helyi CSS és JS hivatkozás tartalomfüggő ?v=... jelölést kap: a böngésző egy hétig tárolja ezeket
+    (vercel.json), a jelölés nélkül a visszatérő látogató az új HTML-hez a régi stílust kapná."""
+    def add(m):
+        digest = hashlib.sha256((SITE / m.group(2)).read_bytes()).hexdigest()[:8]
+        return f'{m.group(1)}{m.group(2)}?v={digest}"'
+    return re.sub(r'((?:href|src)="/?)(assets/(?:css|js)/[^"?]+\.(?:css|js))"', add, html)
+
+
 def page_url(name):
     """Tiszta (kiterjesztés nélküli) abszolút URL, ahogy a Vercel cleanUrls kiszolgálja."""
     return SITE_URL + "/" if name == "index" else f"{SITE_URL}/{name}"
@@ -202,6 +212,7 @@ def render(name):
 
     banner = f"<!-- GENERÁLT FÁJL: ne szerkeszd kézzel. Forrás: src/build/pages/{name}.html, build: python3 src/build/build.py -->\n"
     text = re.sub(r"^(<!doctype html>\s*)", r"\1" + banner, text, count=1, flags=re.I)
+    text = bust_cache(text)
     (SITE / f"{name}.html").write_text(text, encoding="utf-8")
 
 
