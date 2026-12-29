@@ -83,12 +83,12 @@ def svg_inline(name, extra_class="", ui=False):
     return re.sub(r"<svg\b", "<svg" + attrs, src, count=1)
 
 
-RANGE_RE = re.compile(r"(?<![\w-])(\d{1,2}-\d{1,2})(?![\w-])")
-NO_WRAP_TAGS = {"script", "style", "title", "textarea", "option", "head"}
+RANGE_RE = re.compile(r"(?<![\w-])(\d{1,2}-\d{1,2}|[^\W\d]{2,}-e|Öreg-tó\w*)(?![\w-])")
+NO_WRAP_TAGS = {"script", "style", "title", "textarea", "option", "head", "svg", "summary"}  # a summary flex doboz, benne a span külön elemmé válna
 
 
 def keep_ranges_together(html):
-    """Korosztály-tartományok (3-16, 6-10) ne törjenek két sorba a kötőjelnél.
+    """Korosztály-tartományok (3-16, 6-10), az -e kérdőszós alakok (segíthet-e) és az Öreg-tó ne törjenek két sorba a kötőjelnél.
     A fontokban nincs nem törő kötőjel (U+2011), ezért <span class="nowrap">-be tesszük
     a látható szövegben (címkéken, attribútumokban, script/title/option belsejében nem)."""
     parts = re.split(r"(<[^>]+>)", html)

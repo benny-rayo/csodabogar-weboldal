@@ -389,3 +389,6 @@ Forrás: a visszaküldött Word-dokumentumba illesztett képek. Az eredetik: `_f
 - **FK-16:** a gyerekek arcához nincs szülői engedély, ezért a vágatlan eredeti nem kerülhet ki. Jobb minőségű eredetinél is meg kell ismételni a kivágást és az elmosást.
 - **FE-1:** nincs engedély, a `8b0d2ecd-...` kép nem kerül ki. **FN-2:** a macskás tusrajz továbbra sincs az oldalon.
 - Meglévő képek új helyen (Rólunk): `margareta-portre` a csapatkártyán, `bejarati-ajto-tabla` az „itt jöjjenek be” helyen.
+- **Kutyás oldal hero (javító kör, 2026-12-29):** új álló kivágás, `kutyas-kapu-zafirral-700/-1400.webp` (960x1280, a `kutyas-csoport-zafirral-1400`-ból, x 440-1400, y 215-1495): Zafír feje és a kapu gépen és mobilon is látszik, a bal szélső gyerekarcok nincsenek a képen. Az eredeti `kutyas-csoport-zafirral` fájlok megmaradtak (FE-2: van engedély).
+- **Rólunk (javító kör, 2026-12-29):** a hero nagy képe `tetoteri-szoba-ugroiskola`, a betűfüzér-fotóhely a kis képre került. „A műhely” blokk nagy képe `pihenosarok-fotel-parnak`, alatta a bejárat, a polcok és az `ugroiskola-szonyeg-targyak`.
+- **Galéria (javító kör, 2026-12-29):** a rácsban a valódi képek állnak elöl, a fotóhelyek a végén. A számláló csak a valódi képeket számolja.
