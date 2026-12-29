@@ -1683,10 +1683,52 @@ body.todos-hidden .symbol--unknown{display:none}
 @media (min-width:900px) and (max-width:1199px){.filter-bar__label{flex-basis:100%}}
 @media (min-width:900px) and (max-width:1023px){.filter-bar .chip{padding-inline:.8rem;font-size:1rem}}
 /* Ragadós kollázs csak akkor, ha teljes magasságában elfér */
-@media (min-width:900px) and (max-height:859px){.collage--rich{position:relative;top:auto}}
+@media (min-width:900px) and (min-height:700px) and (max-height:859px){.collage--rich{zoom:.82}}
+@media (min-width:900px) and (max-height:699px){.collage--rich{position:relative;top:auto}}
 /* Programoldalak: a két hero-gomb gépen egymás mellett */
 @media (min-width:1200px){.prog-hero .btn-row{gap:.75rem}.prog-hero .btn-row .btn--lg{font-size:1.125rem;padding-inline:1.15em}}
 /* Fotóhely a galériákban: nem kattintható */
 .mosaic__item:disabled{cursor:default;color:inherit}
 /* Alacsonyabb gépi ablakban a programoldalak fő gombja is a hajtás fölé férjen */
 @media (min-width:1024px) and (max-height:940px){.prog-hero h1{font-size:clamp(2.7rem,1.6rem + 3vw,4.1rem)}.prog-hero .facts{gap:.4rem .75rem}}
+
+/* ---------- Görgetéskísérő katica (site.js 13. rész) ----------
+   .katica-reteg: gépen (1280 px-től) az egész oldal fölötti, kattinthatatlan réteg a pöttyös röppályával;
+   .katica-sav: kisebb kijelzőn a ragadós fejléc alsó éle, ezen sétál a katica. */
+.katica-reteg{position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;contain:strict;z-index:2;pointer-events:none;opacity:0;transition:opacity .12s linear}
+.katica-reteg.is-kesz{opacity:1;transition-duration:.35s}
+.katica-reteg>svg{position:absolute;left:0;top:0;max-width:none;overflow:hidden}
+.katica-palya{fill:none;stroke:#5BA7E0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 10;opacity:.8}
+.katica-maszk{fill:none;stroke:#fff;stroke-width:12}
+.katica{--katica:44px;position:absolute;left:0;top:0;width:var(--katica);height:var(--katica);will-change:transform;transition:opacity .2s}
+.katica.is-rejtve{opacity:0}
+.katica__test{position:absolute;inset:0;transition:scale .35s var(--ease-spring);animation:katica-lebeg 2.6s var(--ease-soft) infinite alternate}
+.katica__test>img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.katica__szarnyak{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.katica__szarny{fill:#DDF1FD;fill-opacity:.92;stroke:#5BA7E0;stroke-width:7;transform-box:view-box;transform-origin:100px 98px;animation:katica-szarny 1.3s var(--ease-soft) infinite alternate}
+.katica__szarny--j{animation-name:katica-szarny-j}
+.katica.is-repul .katica__szarny{animation-duration:.13s}
+.katica.is-leszallt .katica__test,.katica.is-leszallt .katica__szarny{animation-play-state:paused}
+.katica.is-leszallt .katica__szarnyak{scale:.55;transition:scale .3s var(--ease-out)}
+@keyframes katica-lebeg{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
+@keyframes katica-szarny{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes katica-szarny-j{from{transform:rotate(14deg)}to{transform:rotate(-16deg)}}
+
+.katica-sav{position:absolute;left:0;right:0;bottom:-2px;height:2px;pointer-events:none;opacity:0;transition:opacity .2s}
+.katica-sav.is-kesz{opacity:1}
+.katica-sav__nyom{position:absolute;left:0;right:0;top:-1px;height:4px;overflow:hidden}
+.katica-sav__pottyok{position:absolute;inset:0;background:radial-gradient(circle at 5px 2px,#5BA7E0 0 1.6px,transparent 2.1px) 0 0/10px 4px repeat-x}
+/* a nyom a fejlécen belül csúszik, a kilógó rész nem okozhat vízszintes görgetést */
+.katica-sav{overflow-x:clip}
+.katica-setal{position:absolute;left:0;top:-7px;width:22px;height:22px;will-change:transform}
+.katica-setal>img{width:22px;height:22px;max-width:none}
+html.menu-open .katica-sav{opacity:0}
+@media (min-width:1280px){.katica-sav{display:none}}
+@media (max-width:1279.98px){.katica-reteg{display:none}}
+@media print{.katica-reteg,.katica-sav{display:none!important}}
+@media (prefers-reduced-motion:reduce){.katica-reteg,.katica-sav{display:none!important}}
+
+/* 3. tesztkör: a Programok és a Galéria heróban csak táblagépen kell a telefonsor (mobilon ott az alsó sáv) */
+@media (max-width:719px){.hero-tel-tablet{display:none}}
+/* Barátságtábor hero: a fűcsomó ne lógjon rá a telefonsorra */
+@media (max-width:1139px){.prog-hero>.deco[src*="fuszal"]{display:none}}

@@ -138,6 +138,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 | 2026-12-29 (8.) | Gyerekarc a docx-ből kiszedett képeken: kivágva vagy elmosva; a kutyás csoportkép (FE-2) maradhat | Csak a FE-2-re írta Margó, hogy van szülői engedély. |
 | 2026-12-29 (8.) | Az időpontkérő gomb mindenhol piros; a programszín csak ikonon, címkén, „Részletek” gombon | A szülő egy színt tanuljon meg. Designer-javaslat, a felhasználó előre jóváhagyta az ilyen javításokat. |
 | 2026-12-29 (8.) | Telefonszám minden szélességen az első képernyőn: fejléc (gép), hero „Hívom” sor (tablet, mobil), alsó sáv | A cél a hívás. Az alsó sáv elbújik, ahol a hero, a CTA vagy az űrlap gombja látszik; a logika egy helyen él: `site.js` 12. rész. |
+| 2026-12-29 (8.) | Görgetés-animáció: a repülő katica pöttyös vonalat rajzol a margóban (1280 px-től), alatta a fejléc élén sétál | A felhasználó kérte, „ami hozzáillik a stílushoz”. Tartalmat nem takarhat, ezért az útvonal a valódi elrendezésből számolódik. Önálló rész: `site.js` 13. és a `site.css` katica-blokkja, egyben kivehető. Csökkentett mozgásnál nincs. |
 | 2026-12-29 (8.) | A galéria számlálója és nagyított nézete csak a valódi képeket veszi, a fotóhelyek a végén vannak | A „24 kép” félrevezető volt, 11 közülük üres fotóhely. |
 
 ---
@@ -195,7 +196,7 @@ Formátum: dátum · döntés · miért. Újat a táblázat végére írj.
 2. **Margó maradék kérdései** (`docs/hianyzo-adatok.md`, üres sorok: K-7, K-10, F-5, F-6, R-7, I-2, KU-2, SZ-5): első alkalom hossza/díja, szülői vélemények engedéllyel, tábor korosztálya és 2027-es dátuma, Zafír kora, gyerekarcok.
 3. **Fotók:** a 6 új kép jó minőségű eredetije (FK-2, FN-1, FK-11, FK-13, FK-14, FK-16); a FE-1 helyére ígért kép nem volt a docx-ben; a még hiányzó képek (FK-1, FK-3...FK-10, FK-12, FK-15, FK-17, FK-18). A FK-16-ot az új eredetinél is meg kell vágni.
 4. **Benedektől:** a Google Cégprofil értékelő linkje (Margó szerint ő tudja).
-5. **Rákérdezni Margónál:** az alapítvány pontos írásmódja (Csigabiga); a „Szerda délután Zafírral” képen nem látszik a kutya; a kutyás oldalon a „Mese, zene, mozgás” lépéshez kér-e egy mondatot.
+5. **Rákérdezni Margónál:** az alapítvány pontos írásmódja (Csigabiga); a kutyás oldalon a „Mese, zene, mozgás” lépéshez kér-e egy mondatot.
 6. Űrlap: Supabase-projekt (Frankfurt) + migráció; Resend: domain hitelesítés + API-kulcs; Vercel-környezeti változók (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `NOTIFY_EMAIL`, `FROM_EMAIL`). A felhasználó jóváhagyására vár.
 7. `main` ág létrehozása (PR a fejlesztési ágból), és a Vercelben a production ág átállítása `main`-re.
 8. Jogi: élesítési dátum beírása, szakértői átnézés, DPA-k.
@@ -249,6 +250,7 @@ Legújabb alul. Minden munkamenet egy bejegyzés: mit kértek, mit csináltunk, 
 - Beépítés: 14 új vagy módosult válasz és 6 fotó; egy független audit a teljes kérdőívet is összevetette az oldallal, 11 korábbi hiányt pótoltunk.
 - Ellenőrzés: változatonként külön tesztelő (nem az építő), két körben; egy designer-átnézés 15 tétellel, mind beépítve.
 - Fontosabb designváltozások: mobilon Margó portréja a szöveg elé kerül, telefonszám az első képernyőn minden szélességen, egységes piros főgomb, a programoldalak főgombja a hajtás fölött, galéria valódi képekkel elöl, új kivágás a kutyás oldal hero-képén.
+- Menet közbeni kérés: görgetés-animáció. Elkészült a katica (döntésnapló). 1280 px alatt a katica alsó fele kb. 14 px-t a fejléc alá lóg, ez szándékos. Safariban és Firefoxban nem néztük.
 - Ágak: a jelenlegi, az elevated és a modern is frissült.
 - Nyitott: lásd 7. rész.
 
