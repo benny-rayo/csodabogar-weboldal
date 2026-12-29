@@ -90,7 +90,8 @@ Időtartamok: `--t-press` 90 ms · `--t-hover` 220 ms · `--t-lift` 380 ms · `-
 - **Lépések**: a körök radiális fényes átmenetet és fehér gyűrűt kapnak; a pálya megjelenéskor kirajzolódik (asztalin vízszintesen, mobilon függőlegesen).
 - **CTA-sáv**: jobb felső fényfolt, a felhők parallaxszal, a papírrepülő pályája balról „rajzolódik”.
 - **Lábléc**: radiális kiemelés a navy háttéren, papírszél (deckle) elválasztó a cikcakk helyett, programlinkek sárga aláhúzással hoverre, 480 px alatt egy oszlop. Mobilon a lábléc adja az alsó sáv helyét (nincs krémszínű csík a lap alján).
-- **Mobil alsó sáv**: üveges tálca; elbújik, amíg a hero vagy a CTA-sáv gombjai látszanak.
+- **Mobil alsó sáv**: üveges tálca; elbújik, amíg a hero vagy a CTA-sáv gombjai látszanak. A logika a `site.js` 12. részében van (közös a két változatban), az elevated csak a kinézetet adja. A CTA-sáv szövege mobilon csak áttűnik (nem emelkedik), különben a sáv villanna.
+- **Programoldal hero (≥1024 px)**: a tények két oszlopban, a kerek ikon a visszalink sorában, így a fő gomb a hajtás fölé kerül. Mobilon a gombok alatt csendes „Hívom” sor (`hero-tel` partial), a fejlécben 1140 px fölött telefonszám.
 - **Elválasztók**: organikusabb hullám, generált tépett papírszél, papírszél a lábléc tetején. A kockás szakaszba vezető elválasztók kockásak maradnak.
 - **Főoldal hero**: polaroid-legyező (két hátsó kép `-7°` és `+6.5°`, elöl a fő fotó `-2°`), rögzített 560:500 arányú dobozban, így a repülési pálya együtt skálázódik. Mögötte halvány égkék folt. A „Minden egy beszélgetéssel indul.” kézírásos jegyzet kis nyíllal a gombok felé. Mobilon a gombok egymás mellett, a lead kisebb, a hero kb. 880 px (korábban kb. 1150 px).
 - **Főoldal további részei**: fájdalompont-kártyákon szaggatott elválasztó a „segíthet” sor fölött; a Margó-kártya füzetmargó-vonalat kap; a programok szakaszfeje két oszlopos (≥1024 px); a galéria mozaikja 6 px fehér fotókeretet és apró dőléseket kap a lekerekített dobozok helyett.
@@ -118,7 +119,7 @@ Szabályok: csak `transform` és `opacity` animál (a GYIK-nál a magasság röv
 - A szövegek egyetlen betűje sem (a főoldalon csak markup: szavanként `span.w`, díszítő elemek, attribútumok).
 - A fontok, a logó, a négy logószín, a programok színkódja (`data-program`).
 - Az oldalszerkezet, a navigáció, az űrlap, a jogi oldalak, a JSON-LD, a sitemap.
-- A `site.css` és a `site.js` (érintetlen; az elevated réteg csak felülír és kiegészít).
+- A `site.css` és a `site.js` (a két változatban azonos; az elevated réteg csak felülír és kiegészít).
 - A programoldalak és más aloldalak forrása (csak a globális réteg hat rájuk).
 - Nincs külső kérés, CDN vagy könyvtár; minden saját fájl.
 - Egytémás, világos design.

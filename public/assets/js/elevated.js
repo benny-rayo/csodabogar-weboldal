@@ -8,7 +8,7 @@
      3. Számolás         .stat__num számai 0-tól a célig (a valódi szám a felolvasóé)
      4. Hero repülés     .hero__visual: a pálya kirajzolódik, a katica végigrepül, leszáll, lebeg
      5. Parallax         [data-parallax="0.2"] (széles nézetben)
-     6. Mobil alsó sáv   [data-mobile-cta] elbújik, amíg a hero vagy a CTA-sáv gombjai látszanak
+     6. Mobil alsó sáv   a site.js 12. része vezérli, itt csak a kinézete más (elevated.css, E10)
      7. GYIK             .faq details sima nyitás/zárás (Web Animations)
    ========================================================================== */
 (function () {
@@ -208,30 +208,7 @@
     update();
   }
 
-  /* ---------- 6. Mobil alsó sáv ---------- */
-  function initMobileCta() {
-    var bar = d.querySelector('[data-mobile-cta]');
-    if (!bar || !hasIO) return;
-    var targets = $$('main > section:first-of-type .btn-row, .cta-band .btn-row');
-    if (!targets.length) return;
-    var seen = [];
-    function apply() { bar.classList.toggle('is-hidden', seen.length > 0); }
-    // első állapot átmenet nélkül, hogy betöltéskor ne csússzon ki
-    var vh = w.innerHeight;
-    targets.forEach(function (t) { var r = t.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) seen.push(t); });
-    bar.style.transition = 'none';
-    apply();
-    w.requestAnimationFrame(function () { w.requestAnimationFrame(function () { bar.style.transition = ''; }); });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var i = seen.indexOf(e.target);
-        if (e.isIntersecting && i < 0) seen.push(e.target);
-        if (!e.isIntersecting && i > -1) seen.splice(i, 1);
-      });
-      apply();
-    });
-    targets.forEach(function (t) { io.observe(t); });
-  }
+  /* ---------- 6. Mobil alsó sáv: a logika a site.js 12. részében van (egy helyen, hogy ne ütközzenek) ---------- */
 
   /* ---------- 7. GYIK: sima nyitás és zárás ---------- */
   function initFaq() {
@@ -270,7 +247,7 @@
   }
 
   function init() {
-    initHeader(); initReveal(); initCount(); initFlight(); initParallax(); initMobileCta(); initFaq();
+    initHeader(); initReveal(); initCount(); initFlight(); initParallax(); initFaq();
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();

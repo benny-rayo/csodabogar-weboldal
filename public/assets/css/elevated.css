@@ -166,7 +166,7 @@ body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:
 .section--sky{background:linear-gradient(180deg,var(--eg-felso) 0%,var(--eg-kozep) 52%,var(--eg-also) 100%)}
 .section-head{max-width:44rem;margin-bottom:clamp(2.5rem,1.6rem + 3vw,4rem)}
 .section-head h2{margin-bottom:.3em}
-.section-head p{color:var(--tinta)}
+.section-head p:not(.eyebrow){color:var(--tinta)}
 
 /* elválasztók: kézzel vágott, organikusabb formák */
 .divider--wave{--divider-shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,52C150,30 290,24 455,38C620,52 745,66 915,54C1080,42 1250,26 1440,38V80H0z'/%3E%3C/svg%3E")}
@@ -377,11 +377,11 @@ html.js .mobile-menu.is-open{animation:el-menu-in 420ms var(--ease-out-expo) bot
 @media (max-width:479px){.program-links{grid-template-columns:1fr}}
 .brand__badge{box-shadow:0 0 0 3px rgba(255,255,255,.28),0 8px 18px -8px rgba(0,0,0,.4)}
 
-/* mobil alsó sáv: üveges tálca; a hero gombjai és a CTA-sáv mellett elbújik (elevated.js) */
+/* mobil alsó sáv: üveges tálca; a hero gombjai és a CTA-sáv mellett elbújik (site.js, 12.) */
 .mobile-cta{bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px;border-radius:22px;
   background:rgba(250,244,232,.82);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
   box-shadow:0 0 0 1px rgba(59,36,22,.06),0 18px 36px -18px rgba(59,36,22,.45);
-  transition:transform 420ms var(--ease-out-expo),opacity 300ms var(--ease-out)}
+  transition:transform 420ms var(--ease-out-expo),opacity 300ms var(--ease-out),visibility 0s}
 .mobile-cta .btn{min-height:50px;--btn-depth:3px}
 .mobile-cta.is-hidden{transform:translate3d(0,calc(100% + 28px),0);opacity:0;pointer-events:none}
 
@@ -1103,8 +1103,8 @@ body[data-program="mozaik"] .symbol svg{filter:drop-shadow(0 4px 4px rgba(59,36,
 @media (max-width:599px){
   body[data-program="mozaik"] .symbols{gap:.7rem}
   body[data-program="mozaik"] .symbol{aspect-ratio:auto;grid-template-columns:auto 1fr;align-items:center;justify-items:start;place-content:stretch;
-    gap:.55rem;padding:.6rem .7rem .6rem 2rem;text-align:left}
-  body[data-program="mozaik"] .symbol::before{top:50%;left:.7rem;translate:0 -50%}
+    gap:.55rem;padding:.6rem .7rem .6rem 2.4rem;text-align:left}
+  body[data-program="mozaik"] .symbol::before{top:50%;left:.55rem;width:1.5rem;text-align:center;translate:0 -50%}
   body[data-program="mozaik"] .symbol svg{width:38px}
   body[data-program="mozaik"] .symbol b{font-size:1.125rem}
 }
@@ -1343,3 +1343,44 @@ body[data-program="szulokonzultacio"] .topic h3{letter-spacing:-.01em}
   body[data-page="programok"] .page-hero :is(.eyebrow,.sticker-title,.lead,.btn-row,.framed,.page-hero__mini,.page-hero__bug){animation:none!important}
   body[data-page="programok"] .prog-row:hover .prog-row__icon{animation:none}
 }
+
+/* ===== 2. kör, javító kör (2026-12-29): a site.css azonos nevű blokkjához igazítva ===== */
+/* Fejléc: a telefonszám itt csak 1140 px fölött fér el kényelmesen */
+@media (max-width:1139.98px){.site-header__tel{display:none}}
+/* ahol a fejlécben nincs hely a számnak, a heróban legyen ott */
+@media (min-width:720px) and (max-width:1139.98px){.hero-tel{display:block}}
+
+/* Hero: a telefonsor a gombokkal együtt érkezik */
+.hero-tel{animation:el-rise 800ms var(--ease-out-expo) 600ms both}
+@media (max-width:719px){.hero .hero__micro{margin-top:.6rem;text-align:left}}
+
+/* Programoldalak: tények két oszlopban, az ikon a visszalink sorában (gépen is) */
+@media (min-width:1024px){
+  body[data-program] .prog-hero__icon{left:9.6rem;right:auto;top:-9px;width:58px;height:58px;margin:0}
+  .prog-hero .facts{grid-template-columns:1fr 1fr;column-gap:1.25rem;width:auto;margin:1.25rem 0 1.5rem}
+  .prog-hero .fact:nth-child(2){border-top:0}
+}
+
+/* Zafír a főoldalon: a "10 alkalom" pecsét a gomb mellett marad */
+@media (min-width:1200px){.zafir__row{flex-wrap:nowrap}}
+
+/* Zafír a főoldalon: mobilon a matrica ne takarja a képaláírást (itt nagyobb a kézírás, mint a site.css-ben) */
+@media (max-width:899px){.zafir__photo figcaption{padding-right:29%;font-size:1.3rem;white-space:nowrap}}
+
+/* Kutyás hero: a képaláírás balra, hogy Zafír matricája ne takarja */
+body[data-program="kutyas-foglalkozasok"] .prog-hero__visual--dog .polaroid:not(.prog-hero__back) figcaption{padding-right:34%}
+
+/* Rólunk hero mobilon: a képaláírás balra kerül, így a kabala nem ül rá */
+@media (max-width:899px){body[data-page="rolunk"] .about-hero__main figcaption{text-align:left;padding-right:24%}}
+
+/* Iskolaelőkészítő: a repülő "A" betű ne érjen a címsorhoz */
+@media (min-width:1024px){body[data-program="iskolaelokeszites"] .prog-hero .abc-float:first-of-type{margin-top:-22px}}
+
+/* Mobil CTA-sáv: csak áttűnik, nem emelkedik, különben a gombsor a képernyő alján ki-be ugrik, és az alsó sáv villan */
+@media (max-width:719px){html.el-reveal .cta-band__text[data-reveal].is-revealed:not(.is-instant){animation-name:el-fade}}
+
+/* Főoldali mozaik mobilon: a fotóhelyen elég a címke és a leírás, így semmi nem lóg ki */
+@media (max-width:719px){body:not([data-page]) .mosaic .photo-placeholder--sm{padding:.4rem}
+  body:not([data-page]) .mosaic .photo-placeholder--sm::before{display:none}}
+
+@media (prefers-reduced-motion:reduce){.hero-tel{animation:none}}
