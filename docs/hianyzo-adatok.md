@@ -11,19 +11,16 @@ Kedves Margaréta! Ez a lista az oldal összes sárga cetlijét tartalmazza, old
 
 Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beépítjük. Ami nem releváns, azt nyugodtan húzza át.
 
-**Összesen: 11 hiányzó adat és 10 ellenőrizendő pont.**
+**Összesen: 10 hiányzó adat és 2 ellenőrizendő pont.**
 
 ## Tartalom
 
-- [Főoldal](#főoldal) (6)
-- [Rólunk](#rólunk) (2)
+- [Főoldal](#főoldal) (5)
 - [Programok (áttekintő)](#programok-áttekintő) (1)
-- [Egyéni fejlesztés](#egyéni-fejlesztés) (3)
-- [Iskolaelőkészítő](#iskolaelőkészítő) (2)
 - [Kutyás foglalkozások Zafírral](#kutyás-foglalkozások-zafírral) (1)
 - [Barátságtábor](#barátságtábor) (1)
 - [Galéria](#galéria) (1)
-- [Kapcsolat](#kapcsolat) (3)
+- [Kapcsolat](#kapcsolat) (2)
 - [Adatkezelési tájékoztató](#adatkezelési-tájékoztató) (1)
 - [Fejlesztőnek és jogi átnézéshez](#fejlesztőnek-és-jogi-átnézéshez)
 
@@ -48,23 +45,6 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 
 - [ ] *Adat kell:* Megerősítés, hogyan zajlik pontosan az első alkalom, mennyi ideig tart
   <br><sub>Az oldalon: „...ismerjük meg a gyermeket. Hogy a szülő bent marad-e, azt a gyermek korához és kedvéhez igazítjuk. Otthon elég annyit mondani neki, hogy játszani és ügyesedni mennek.”</sub>
-- [ ] *Ellenőrizendő:* Margaréta megerősíti-e így
-  <br><sub>Az oldalon: „Amit Önök és a gyermek elmondanak, az köztünk marad. Az óvodával vagy az iskolával csak akkor vesszük fel a kapcsolatot, ha Önök ezt kérik.”</sub>
-
-
-## Rólunk
-
-<sub>Forrás: `src/build/pages/rolunk.html`</sub>
-
-**Ami itt elhangzik, köztünk marad.**
-
-- [ ] *Ellenőrizendő:* Margaréta megerősíti-e így
-  <br><sub>Az oldalon: „Diszkréten dolgozunk. Az óvodával vagy az iskolával csak akkor beszélünk, ha Önök ezt kérik.”</sub>
-
-**Gyakorlati tudnivalók**
-
-- [ ] *Adat kell:* Melyik a legközelebbi buszmegálló (a neve), és a vasútállomásról mennyi idő alatt lehet odaérni?
-  <br><sub>Az oldalon: „Városon belül a helyi járatú busszal pár perc alatt elérhető, a városi buszmegállótól gyalog 8-10 perc az út.”</sub>
 
 
 ## Programok (áttekintő)
@@ -74,37 +54,6 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 **Barátságtábor**
 
 - [ ] *Adat kell:* Hány éves gyerekeknek szól a tábor? (a szűrőben is: kisiskolás és nagyobb?)
-
-
-## Egyéni fejlesztés
-
-<sub>Forrás: `src/build/pages/program-egyeni-fejlesztes.html`</sub>
-
-**Egy foglalkozás íve**
-
-- [ ] *Ellenőrizendő:* Így épül-e fel egy foglalkozás? (a szövegíró javaslata, Margaréta jóváhagyásával)
-
-**Kérdések az egyéni fejlesztésről**
-
-- [ ] *Ellenőrizendő:* Margaréta így fogalmazna-e
-  <br><sub>Az oldalon: „...eltér. Van, akinél pár hónap alatt látványos a változás, és van, akinek hosszabb idő kell. Rendszeresen elmondjuk, hol tartunk, így Önök is látják a lépéseket.”</sub>
-- [ ] *Ellenőrizendő:* A szakértői véleményben előírt fejlesztést kiválthatja-e/kiegészítheti-e, ezt hogyan fogalmazzuk
-  <br><sub>Az oldalon: „Igen, hozzák el. A benne lévő javaslatokra építjük a fejlesztési tervet.”</sub>
-
-
-## Iskolaelőkészítő
-
-<sub>Forrás: `src/build/pages/program-iskolaelokeszites.html`</sub>
-
-**Menjen iskolába, vagy maradjon még egy évet?**
-
-- [ ] *Ellenőrizendő:* Az aktuális szabályozás a megjelenéskor (2027/28-tól változás várható), és hogy Margaréta végez-e iskolaérettségi felmérést
-  <br><sub>Az oldalon: „A hivatalos döntés jelenleg a szülő kérelmére az Oktatási Hivatalé.”</sub>
-
-**Kérdések az iskolaelőkészítőről**
-
-- [ ] *Ellenőrizendő:* Mikor érdemes elkezdeni, így fogalmazna-e Margaréta
-  <br><sub>Az oldalon: „...a nagycsoportos év elején, hogy legyen idő a lassú, nyugodt haladásra. Ha később jutnak el hozzánk, akkor is érdemes jelentkezni, mert néhány hónap is sokat számít.”</sub>
 
 
 ## Kutyás foglalkozások Zafírral
@@ -143,14 +92,12 @@ Elég, ha a válaszokat a kérdés mellé írja (vagy szóban elmondja), mi beé
 **1 Az első lépés**
 
 - [ ] *Adat kell:* Az első alkalom hossza és díja
-  <br><sub>Az oldalon: „Először Önökkel beszélgetünk, aztán játékos feladatokkal megismerjük a gyermeket. Hogy a szülő bent marad-e, azt a gyermek korához és kedvéhez igazítjuk.”</sub>
+  <br><sub>Az oldalon: „Először Önökkel beszélgetek, aztán játékos feladatokkal megismerem a gyermeket. Hogy a szülő bent marad-e, azt a gyermek korához és kedvéhez igazítom.”</sub>
 
 **2 Szakértői vélemény, papírok**
 
 - [ ] *Ellenőrizendő:* Margaréta így fogalmazna-e?
-  <br><sub>Az oldalon: „...mellett, azt kiegészítve dolgozunk. Nálunk általában rövidebb a várakozás, rugalmasabbak az időpontok, és a gyermek hosszabb távon ugyanazzal a szakemberrel dolgozik.”</sub>
-- [ ] *Ellenőrizendő:* Margaréta megerősíti-e így
-  <br><sub>Az oldalon: „Amit Önök és a gyermek elmondanak, az köztünk marad. Az óvodával vagy az iskolával csak akkor vesszük fel a kapcsolatot, ha Önök ezt kérik.”</sub>
+  <br><sub>Az oldalon: „...mellett, azt kiegészítve dolgozom. Nálam általában rövidebb a várakozás, rugalmasabbak az időpontok, és a gyermek hosszabb távon ugyanazzal a szakemberrel dolgozik.”</sub>
 
 
 ## Adatkezelési tájékoztató

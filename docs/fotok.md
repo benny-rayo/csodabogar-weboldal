@@ -373,3 +373,19 @@ Nem került be, de előkészítve: a Rólunk csapatkártyájába (`team-card__ph
 - **FN-2:** a macskás tusrajz nem használható (más alkotása); a Merész Macskánál illusztráció-helyőrző marad.
 - **K-7 és a többi FE-sor (FE-1, FE-3...FE-13): üres válasz** → ezek a képek nem kerülnek ki, minden más fotó arcmentes marad. A kért új képekre (FK-1...FK-18) sem jött válasz.
 
+## H) 2. kérdőív-kör fotói (2026-12-29)
+
+Forrás: a visszaküldött Word-dokumentumba illesztett képek. Az eredetik: `_foto-eredeti/kor2-<ID>.*` (gitignore). A Word tömörít, ezért **mind a hathoz jobb minőségű eredetit kérünk**; csere után ugyanez a fájlnév és kivágás maradhat. A `-1400` fájl a forrás méreténél nem nagyobb (nincs felskálázás), EXIF nélkül.
+
+| ID | Fájl (`public/assets/img/foto/`) | Hol | Kivágás (forrás px) és homályosítás |
+|---|---|---|---|
+| FK-2 | `margareta-zafir-csoportban-700/-1400.webp` (946x1000) | Főoldal és Rólunk kollázs | y 545-1545. A jobb szélen a tükörben látszó gyerek elmosva. A Zafírt ölelő gyerek hátulról, oldalról látszik. |
+| FN-1 | `anyak-napi-festes-hatulrol-700/-1400.webp` (960x720) | Galéria „Anyák napi páros festés” | Teljes kép; a vászon mögötti idegen arc elmosva. |
+| FK-11 | `meseterapia-meseterkep-rajzok-700/-1400.webp` (812x609) | Galéria „Meseterápia mesetérképpel” | y 850-2002: ebből a bal oldali rész: a kezek és a mesetérkép. A fiú feje és az „A POKOL” feliratú gyerekrajz tudatosan nincs a képen. |
+| FK-13 | `betukartyak-iras-kez-700/-1400.webp` (1400x1050) | Egyéni fejlesztés, „betűk, hangok” | Teljes kép, csak kezek; a füzetben nincs név. |
+| FK-14 | `fejleszto-jatekok-polc-700/-1400.webp` (840x960) | Szülőkonzultáció, Rólunk („a polcok”), Galéria | x 600-1440, y 600-1560: csak a polc. |
+| FK-16 | `babozas-margaretaval-700.webp` (560x420) | Galéria „Bábozás a csoportban” | x 885-1745, y 318-963. A bal oldali gyerekek és a tükör levágva, az előtérben ülő kislány és a mögötte lévő gyerek arca erősen elmosva. A kivágást szűkítettük, így az elmosott kislányból csak egy sáv látszik. Margó és a báb éles. |
+
+- **FK-16:** a gyerekek arcához nincs szülői engedély, ezért a vágatlan eredeti nem kerülhet ki. Jobb minőségű eredetinél is meg kell ismételni a kivágást és az elmosást.
+- **FE-1:** nincs engedély, a `8b0d2ecd-...` kép nem kerül ki. **FN-2:** a macskás tusrajz továbbra sincs az oldalon.
+- Meglévő képek új helyen (Rólunk): `margareta-portre` a csapatkártyán, `bejarati-ajto-tabla` az „itt jöjjenek be” helyen.
