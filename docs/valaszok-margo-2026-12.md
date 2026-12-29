@@ -1,6 +1,7 @@
 # Margó válaszai a kérdőívre (2026-12-12)
 
 > Forrás: a visszaküldött `kerdesek-margonak-2026-12.docx`. A kérdések teljes szövege és a forrásfájlok: `docs/kerdesek-margonak-2026-12.md` (ugyanazok a sorszámok).
+> A „2. kör, 2026-12-29” jelzésű válaszok és állapotok a másodszor visszaküldött kérdőívből (`kerdesek-margonak-2026-12_2.docx`), illetve az utána végzett ellenőrzésből valók.
 > Állapot oszlop: a beépítés után [KÉSZ], ha nem építhető be [NYITOTT] + miért.
 
 ### K-1
@@ -21,7 +22,7 @@
 ### K-4
 - **Kérdés:** Te vagy a képen, és kikerülhet a weboldalra (Főoldal és Rólunk)?
 - **Válasz:** Igen
-- **Állapot:** [A] KÉSZ (a portré alatti „Ellenőrizendő: portré” cetli törölve) | [B] KÉSZ (a portré alatti „Ellenőrizendő: portré” cetli törölve; a csapat-kártyán Margaréta portréja még fotóhely, ide a meglévő portré betehető, de kerek kép-CSS kellene) 
+- **Állapot:** [A] KÉSZ (a portré alatti „Ellenőrizendő: portré” cetli törölve) | [B] KÉSZ (a portré alatti „Ellenőrizendő: portré” cetli törölve; a csapat-kártyán Margaréta portréja még fotóhely, ide a meglévő portré betehető, de kerek kép-CSS kellene) | (2. kör, 2026-12-29) KÉSZ. Rólunk: a csapatkártyán is a portré van, kerek keretben.
 
 ### K-5
 - **Kérdés:** Maradhat Klára neve, illetve az idézet ezeken a helyeken? Írd mellé számonként: marad vagy törlöm. Ha az idézet helyett saját mondatot adnál, azt is ide írhatod.
@@ -101,12 +102,12 @@
 ### F-8
 - **Kérdés:** Így fogalmaznál?
 - **Válasz:** Segítségükre leszek a szakértői vélemények értelmezésében, az azok közti eligazodásban, a javaslatok értelmezésében és az irányok pontosításában. A családoknak – a diagnózison túl - az igazi segítséget a mindennapok megkönnyítése, a nehéz helyzetek optimálisabb és eredményesebb kezelése jelenti.
-- **Állapot:** [A] KÉSZ (Margó megfogalmazása többes számban, gondolatjel nélkül, HTML + JSON-LD) | [E] Kapcsolat „Ad-e a műhely hivatalos SNI- vagy BTMN-véleményt?” Margó szövegével (egyes szám első személy), HTML + JSON-LD, cetli ki. 
+- **Állapot:** [A] KÉSZ (Margó megfogalmazása többes számban, gondolatjel nélkül, HTML + JSON-LD) | [E] Kapcsolat „Ad-e a műhely hivatalos SNI- vagy BTMN-véleményt?” Margó szövegével (egyes szám első személy), HTML + JSON-LD, cetli ki. | (2. kör, 2026-12-29) KÉSZ. „segítségükre leszek” a Főoldalon is, a Kapcsolat válasza szóról szóra ugyanaz (HTML + JSON-LD).
 
 ### F-9
 - **Kérdés:** Így van? Maradhat ez a mondat mindhárom helyen?
-- **Válasz:** (üres)
-- **Állapot:** [A] NYITOTT (üres válasz, cetli marad) | [B] NYITOTT (üres válasz, a diszkréció-cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) Törlendő!
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Törölve: Főoldal és Kapcsolat „Diszkréten kezelik?” GYIK-elem (HTML + JSON-LD), Rólunk „Ami itt elhangzik, köztünk marad.” kártya (az értékek 2x2-es rácsban, „Négy egyszerű elv”).
 
 ### R-1
 - **Kérdés:** Te alapítottad a műhelyt? (Ha igen, maradhat az „alapítója”.)
@@ -166,7 +167,7 @@
 ### R-12
 - **Kérdés:** Melyik a legközelebbi buszmegálló, és a vasútállomásról mennyi idő alatt lehet odaérni?
 - **Válasz:** Városon belül a helyi buszjárattal pár perc alatt megközelíthető a műhely,  a városi buszmegálló gyalogosan 8-10 perc.
-- **Állapot:** [B] RÉSZBEN (beírva: helyi busszal pár perc, a városi buszmegállótól gyalog 8-10 perc; cetli szűkítve: a megálló neve és a vasútállomásról mennyi idő) 
+- **Állapot:** [B] RÉSZBEN (beírva: helyi busszal pár perc, a városi buszmegállótól gyalog 8-10 perc; cetli szűkítve: a megálló neve és a vasútállomásról mennyi idő) | (2. kör, 2026-12-29) KÉSZ. A megálló nevére és a vasútállomásra vonatkozó cetli törölve, a szöveg maradt.
 
 ### E-1
 - **Kérdés:** Jellemzően mennyi ideig tart egy fejlesztési szakasz (hány alkalom, hány hónap)?
@@ -180,23 +181,23 @@
 
 ### E-3
 - **Kérdés:** Így épül fel egy foglalkozás? Ha nem, írd meg, hogyan.
-- **Válasz:** (üres)
-- **Állapot:** [C] NYITOTT (üres válasz, „Egy foglalkozás íve” cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) Törlendő.
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Egyéni fejlesztés: a teljes „Egy foglalkozás íve” rész törölve.
 
 ### E-4
 - **Kérdés:** Így van? Ha adsz otthoni feladatot, milyet?
 - **Válasz:** Házi feladatot, otthoni gyakorlást nem szoktam előírni. Ajánlást teszek/tehetek fejlesztő eszközökre, hozzáállásra.
-- **Állapot:** [C] KÉSZ (GYIK + JSON-LD: „Házi feladatot, otthoni gyakorlást nem írunk elő. Ha hasznosnak látjuk, fejlesztő eszközöket ajánlunk, és elmondjuk, milyen hozzáállással segíthetik otthon a gyermeküket.”; a „Mit visz haza” utolsó pontja is ehhez igazítva) 
+- **Állapot:** [C] KÉSZ (GYIK + JSON-LD: „Házi feladatot, otthoni gyakorlást nem írunk elő. Ha hasznosnak látjuk, fejlesztő eszközöket ajánlunk, és elmondjuk, milyen hozzáállással segíthetik otthon a gyermeküket.”; a „Mit visz haza” utolsó pontja is ehhez igazítva) | (2. kör, 2026-12-29) Szülőkonzultáció: „hogyan lehet otthon könnyebb a tanulás” (az otthoni gyakorlás helyett).
 
 ### E-5
 - **Kérdés:** Így fogalmaznál?
-- **Válasz:** (üres)
-- **Állapot:** [C] NYITOTT (üres válasz, cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) Törlendő!
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Egyéni fejlesztés: a „Mennyi idő múlva lesz eredmény?” kérdés törölve (HTML + JSON-LD). A Kapcsolat oldal hasonló, de más szövegű kérdése („Mennyi idő múlva látszik eredmény?”) és az Egyéni oldal „Reális elvárás” dobozának mondata maradt.
 
 ### E-6
 - **Kérdés:** Ha a szakértői véleményben fejlesztés van előírva, azt kiválthatja vagy kiegészítheti a nálad végzett fejlesztés? Mit írjunk erről?
-- **Válasz:** (üres)
-- **Állapot:** [C] NYITOTT (üres válasz, cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) Igen, természetesen. A Szakértői Bizottság által kiállított szakvélemény képezheti a fejlesztések alapját – kiegészítve a saját megfigyelésekkel, szüksége esetén elvégzett felmérés eredményével.
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Egyéni fejlesztés GYIK + JSON-LD, Margó szövegével (gondolatjel nélkül, „szükség esetén az elvégzett felmérés”), cetli ki.
 
 ### I-1
 - **Kérdés:** Az iskolaelőkészítő jellemzően ősszel indul, vagy bármikor el lehet kezdeni?
@@ -215,13 +216,13 @@
 
 ### I-4
 - **Kérdés:** Végzel iskolaérettségi felmérést? (A szabályokat az indulás előtt még ellenőrizzük, mert 2027/28-tól változás várható.)
-- **Válasz:** (üres)
-- **Állapot:** [C] NYITOTT (üres válasz, cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) Törlendő
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Iskolaelőkészítő: „A hivatalos döntés jelenleg...” mondat és cetlije törölve.
 
 ### I-5
 - **Kérdés:** Így fogalmaznál?
-- **Válasz:** (üres)
-- **Állapot:** [C] NYITOTT (üres válasz, cetli marad; a szöveg összhangban van az I-1-gyel) 
+- **Válasz:** (2. kör, 2026-12-29) Nem!
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. „Nem így fogalmazna”, más szöveget nem adott: a „Mikor érdemes elkezdeni?” kérdés törölve (HTML + JSON-LD). A „bármikor lehet jelentkezni” (I-1) az oldal tetején, a tényeknél áll.
 
 ### MO-1
 - **Kérdés:** Hány gyerek van egy csoportban? (Egy régi Facebook-hirdetés 6 gyereket írt.)
@@ -331,17 +332,17 @@
 ### KU-7
 - **Kérdés:** Így van a különbség a két csoport között?
 - **Válasz:** Kihagyni!
-- **Állapot:** [E] KÉSZ (kihagyni): a nem megerősített különbség-mondat („Az óvodásoknál több a báb...”) és cetlije törölve, az általános első mondat maradt. 
+- **Állapot:** [E] KÉSZ (kihagyni): a nem megerősített különbség-mondat („Az óvodásoknál több a báb...”) és cetlije törölve, az általános első mondat maradt. | (2. kör, 2026-12-29) KÉSZ. Az egész „Mi a különbség az óvodás és a kisiskolás csoport között?” kérdés törölve (HTML + JSON-LD).
 
 ### KU-8
 - **Kérdés:** Ezt írtad: „a meglévő + a mindannyiunkat védő 3 csoportszabály átismétlése”. Úgy értettük, hogy Zafír köszöntése után jön a három szabály átismétlése. Jól értettük?
 - **Válasz:** Kihagyni!
-- **Állapot:** [E] KÉSZ (kihagyni): nem volt cetli; a 3 csoportszabály Margó saját szövegéből van, változatlanul maradt. 
+- **Állapot:** [E] KÉSZ (kihagyni): nem volt cetli; a 3 csoportszabály Margó saját szövegéből van, változatlanul maradt. | (2. kör, 2026-12-29) KÉSZ. „Aztán átismételjük a három csoportszabályt...” mondat törölve.
 
 ### B-1
 - **Kérdés:** Mikor lesz a 2027-es tábor (dátum)?
 - **Válasz:** várhatóan júliusban
-- **Állapot:** [E] RÉSZBEN. „Mikor: 2027-ben várhatóan júliusban”; a pontos dátum a hero-cetliben. 
+- **Állapot:** [E] RÉSZBEN. „Mikor: 2027-ben várhatóan júliusban”; a pontos dátum a hero-cetliben. | (2. kör, 2026-12-29) A záró sávban „az idei” helyett „a következő Barátságtáborról”, „a pontos időpontot”.
 
 ### B-2
 - **Kérdés:** Pontosan hol van a tábor az Öreg-tó partján?
@@ -431,7 +432,7 @@
 ### SZ-6
 - **Kérdés:** Jellemzően hány alkalomra jönnek a szülők?
 - **Válasz:** kihagyni
-- **Állapot:** [E] KÉSZ (kihagyni): az alkalomszám-cetli ki, az általános mondat maradt. 
+- **Állapot:** [E] KÉSZ (kihagyni): az alkalomszám-cetli ki, az általános mondat maradt. | (2. kör, 2026-12-29) KÉSZ. A 4. lépés („Visszatérés, ha kell”) is törölve, 3 lépés maradt.
 
 ### SZ-7
 - **Kérdés:** Így van az első alkalom?
@@ -501,7 +502,7 @@
 ### KA-11
 - **Kérdés:** A „Kedves Szülők! Nehézség, zavar, elakadás? TANÁCSTALANNAK ÉRZIK MAGUKAT? ... kételyeik eloszlatásában is segítségükre lesznek!” szövegedet külön blokként nem tettük be, mert nem találtunk neki jó helyet. A címe és egy mondata ide került. Így jó, vagy hová szeretnéd?
 - **Válasz:** “segítségére Leszek” / Egyes szám első személyben fogalmazzunk!
-- **Állapot:** [E] KÉSZ. Hero: „...a kételyeik eloszlatásában is szívesen segítségükre leszek.” Egyes szám első személy a Kapcsolat oldal Margó-hangú részein (nyitvatartás, e-mail, üzenet, köszönő kártya, lépések, új GYIK-válaszok). A régebbi GYIK-válaszok (indexszel közösek) többes számban maradtak: központi döntés kell, hogy az egész oldal egyes számú legyen-e. 
+- **Állapot:** [E] KÉSZ. Hero: „...a kételyeik eloszlatásában is szívesen segítségükre leszek.” Egyes szám első személy a Kapcsolat oldal Margó-hangú részein (nyitvatartás, e-mail, üzenet, köszönő kártya, lépések, új GYIK-válaszok). A régebbi GYIK-válaszok (indexszel közösek) többes számban maradtak: központi döntés kell, hogy az egész oldal egyes számú legyen-e. | (2. kör, 2026-12-29) KÉSZ. A Kapcsolat oldalon mindenhol egyes szám első személy, ahol Margó a cselekvő (űrlap, GYIK + JSON-LD), a láblécben is („nem tudom felvenni, visszahívom Önöket”). Többes szám ott maradt, ahol közös cselekvésről vagy a kutyás csapatról van szó.
 
 ### Ö-1
 - **Kérdés:** Egy régi katalógusban Piac tér 1. szerepel. Az Alkotmány u. 2. a helyes cím?
@@ -511,7 +512,7 @@
 ### Ö-2
 - **Kérdés:** Mikor lehet téged telefonon hívni? (pl. hétköznap 9-17)
 - **Válasz:** 9-18 között
-- **Állapot:** [A] KÉSZ (lábléc: „Telefonon 9 és 18 óra között hívható. Ha épp foglalkozás van, és nem tudjuk felvenni, visszahívjuk Önöket. Foglalkozások előzetes egyeztetés alapján.” A visszahívás a KA-2 „igen” válaszán alapul) | [E] telefonos elérhetőség 9-18 (lásd KA-2). 
+- **Állapot:** [A] KÉSZ (lábléc: „Telefonon 9 és 18 óra között hívható. Ha épp foglalkozás van, és nem tudjuk felvenni, visszahívjuk Önöket. Foglalkozások előzetes egyeztetés alapján.” A visszahívás a KA-2 „igen” válaszán alapul) | [E] telefonos elérhetőség 9-18 (lásd KA-2). | (2. kör, 2026-12-29) KÉSZ. Egységesen „9 és 18 óra között”, a Kapcsolaton a „Hétköznap” szó nélkül (a JSON-LD-ből a napok is kikerültek).
 
 ### C-1
 - **Kérdés:** Mi a vállalkozás hivatalos neve és formája? (pl. Píri Margaréta egyéni vállalkozó, vagy egy Kft. teljes neve)
@@ -545,8 +546,8 @@
 
 ### FE-1
 - **Kérdés:** Iskolaelőkészítő, egy gyerek arca jól látszik. Van szülői engedély, hogy ez kikerüljön?
-- **Válasz:** (üres)
-- **Állapot:** NYITOTT (üres válasz, a cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) nincs / helyette
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. Nincs engedély: a `8b0d2ecd-...` kép sehol nincs az oldalon (ellenőrizve). A „helyette” után nem érkezett másik kép.
 
 ### FE-2
 - **Kérdés:** Kutyás csoport, gyerekek és egy felnőtt. Van szülői engedély, hogy ez kikerüljön?
@@ -610,18 +611,18 @@
 
 ### FN-1
 - **Kérdés:** Elefántos festmény (anyák napi festéshez küldted). Kicsi a kép, és valószínűleg egy internetes mintakép. Saját ötlet volt, vagy egy internetes minta alapján készült? Helyette szívesen tennénk egy fotót az anyák napi közös festésről (kezek és festmények, arcok nélkül).
-- **Válasz:** (üres)
-- **Állapot:** NYITOTT (üres válasz, a cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) [fotó: gyerek és anyukája hátulról, elefántos naplementét festenek]
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. `anyak-napi-festes-hatulrol` → Galéria „Anyák napi páros festés”; a háttérben lévő idegen arc elmosva. Jobb minőségű eredeti kell.
 
 ### FN-2
 - **Kérdés:** Macskás tusrajz (a Merész Macskához küldted). Aláírt rajz, könyvből vagy munkafüzetből. Könyvből vagy munkafüzetből való? Ha igen, más alkotása, ezért a Merész Macskához inkább saját rajzot vagy illusztrációt tennénk.
-- **Válasz:** rendben
-- **Állapot:** [D] KÉSZ (a hero illusztráció-helyőrző marad, tusrajzra nincs utalás) 
+- **Válasz:** (2. kör, 2026-12-29) rendben
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ (változatlan). A macskás tusrajz nincs az oldalon.
 
 ### FM-1
 - **Kérdés:** Zöld ajtó a Csodabogár-táblával (most fent van az oldalon). Ez az utcai bejárat? Ha nem, kérnénk egy fotót a ház bejáratáról kívülről, hogy a szülők könnyen megtalálják.
 - **Válasz:** ez az utcai bejárat
-- **Állapot:** [E] KÉSZ. Kapcsolat: ajtófotó alt „Az utcai bejárat: zöld faajtó...”, felirat „az utcai bejárat”; a cím-kártyán: „Az utcai bejáratot a zöld ajtóról és a Csodabogár-tábláról ismerik fel.” 
+- **Állapot:** [E] KÉSZ. Kapcsolat: ajtófotó alt „Az utcai bejárat: zöld faajtó...”, felirat „az utcai bejárat”; a cím-kártyán: „Az utcai bejáratot a zöld ajtóról és a Csodabogár-tábláról ismerik fel.” | (2. kör, 2026-12-29) Rólunk: a bejárati fotóhelyre is az ajtófotó került.
 
 ### FM-2
 - **Kérdés:** Mosolygó Zafír katicás pólós gyerekek között (most fent van az oldalon). Ez a táborban készült?
@@ -635,8 +636,8 @@
 
 ### FK-2
 - **Kérdés:** Te és Zafír együtt, például egy csoportfoglalkozáson
-- **Válasz:** (üres)
-- **Állapot:** NYITOTT (üres válasz, a cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) [fotó]
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. `margareta-zafir-csoportban` → Főoldal és Rólunk kollázs. Jobb minőségű eredeti kell.
 
 ### FK-3
 - **Kérdés:** Te a Barátságtáborban, az Öreg-tó partján
@@ -680,8 +681,8 @@
 
 ### FK-11
 - **Kérdés:** Meseterápia a szabadban, a fa alatt
-- **Válasz:** (üres)
-- **Állapot:** NYITOTT (üres válasz, a cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) [fotó]
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. `meseterapia-meseterkep-rajzok` → Galéria (a kép bent készült, ezért nem „a szabadban”; szűrő: Alkotások). Az arc le van vágva. Jobb minőségű eredeti kell.
 
 ### FK-12
 - **Kérdés:** Gyöngyfűzés, befűzős kartonalma (kezek közelről)
@@ -690,13 +691,13 @@
 
 ### FK-13
 - **Kérdés:** Betűkártyák az asztalon
-- **Válasz:** (üres)
-- **Állapot:** NYITOTT (üres válasz, a cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) [fotó]
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. `betukartyak-iras-kez` → Egyéni fejlesztés „Betűk és hangok, játékosan”. Jobb minőségű eredeti kell.
 
 ### FK-14
 - **Kérdés:** Polc a fejlesztő játékokkal, dobozokkal, szakkönyvekkel
-- **Válasz:** (üres)
-- **Állapot:** NYITOTT (üres válasz, a cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) [fotó]
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. `fejleszto-jatekok-polc` → Szülőkonzultáció, Rólunk („a polcok”), Galéria. Jobb minőségű eredeti kell.
 
 ### FK-15
 - **Kérdés:** A színes CSODABOGÁR betűfüzér a falon
@@ -705,8 +706,8 @@
 
 ### FK-16
 - **Kérdés:** Bábozás a kutyás csoportban
-- **Válasz:** (üres)
-- **Állapot:** NYITOTT (üres válasz, a cetli marad) 
+- **Válasz:** (2. kör, 2026-12-29) [fotó]
+- **Állapot:** (2. kör, 2026-12-29) KÉSZ. `babozas-margaretaval` → Galéria „Bábozás a csoportban” (szűrő: Műhely, Zafír nincs a képen). A gyerekarcok levágva vagy elmosva, mert szülői engedélyről nincs szó. Jobb minőségű eredeti kell.
 
 ### FK-17
 - **Kérdés:** Tanévzáró: gyerekrajzok, önarcképek a falon (nevek nélkül)
